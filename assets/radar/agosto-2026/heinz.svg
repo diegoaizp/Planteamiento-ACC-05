@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500"><rect width="1200" height="1500" fill="#ffd650"/><path d="M420 420 h360 q60 0 60 60 v760 q0 80 -80 80 h-320 q-80 0 -80 -80 v-760 q0 -60 60 -60z" fill="#ff5850" stroke="#000" stroke-width="5"/>
+<rect x="470" y="260" width="260" height="170" rx="30" fill="#fff" stroke="#000" stroke-width="5"/>
+<circle cx="600" cy="345" r="54" fill="none" stroke="#000" stroke-width="5"/><path d="M600 345 L640 312" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+<path transform="translate(600 760) scale(1.6)" d="M0 -20 C-30 -60 -90 -30 -60 20 L0 70 L60 20 C90 -30 30 -60 0 -20Z" fill="#fff"/>
+<g font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" fill="#000"><text x="120" y="230">Like</text><text x="530" y="160">Love</text><text x="850" y="230">Crazy Love</text></g>
+<path d="M230 250 Q300 300 470 320 M600 180 V250 M900 250 Q880 300 730 320" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="6 8"/>
+<path transform="translate(200 1350) scale(0.7)" d="M0 -20 C-30 -60 -90 -30 -60 20 L0 70 L60 20 C90 -30 30 -60 0 -20Z" fill="#ff5850"/><path transform="translate(1000 1330) scale(0.9)" d="M0 -20 C-30 -60 -90 -30 -60 20 L0 70 L60 20 C90 -30 30 -60 0 -20Z" fill="#ff5850"/><path transform="translate(1060 640) scale(0.5)" d="M0 -20 C-30 -60 -90 -30 -60 20 L0 70 L60 20 C90 -30 30 -60 0 -20Z" fill="#ff5850"/></svg>

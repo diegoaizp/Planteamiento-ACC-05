@@ -1,0 +1,133 @@
+/* =========================================================================
+   ACC — Grupo ACC (grupo-acc.html) · versión sencilla
+   Se apoya en tokens.css + style.css (nav, menú, .section-title, .statement__text,
+   .hl, .circle-btn, franja y footer), caso.css (bloques), nosotros.css (intro,
+   columnas, titulares, CTA) y talento.css (cifras).
+   Aquí solo va lo propio de la página:
+   · Marcas      bandas a sangre que se apilan al bajar (cada una se fija y la siguiente la tapa).
+                 Versiones anteriores en _backup/: grupo-marcas-selector-2026-11-23 (selector),
+                 grupo-marcas-lista-2026-11-23 (lista) y grupo-marcas-tarjetas-v2-2026-11-23
+                 (tarjetas apiladas de la v2)
+   · Respuesta   «¿Qué significa eso para nuestros clientes?» en la serif grande
+   Tono de cada marca: ACC → coral · Ecommerce → pink · Experience → yellow · Lurnova → lilac · SolidKey → sky
+   La versión anterior (mapa, ejemplo, preguntas) está en _backup/grupo-acc-completa-2026-11-20/
+   ========================================================================= */
+
+.grp {
+}
+
+/* =========================================================================
+   MARCAS — bandas a sangre que se pliegan (referencia: serious.business/service).
+   Cada banda (.grp-svc__item) es una rejilla de 12 columnas:
+     logo grande (1–8, arriba) · imagen 4:3 (9–12, toda la altura)
+     textos abajo (1–8): claim en la serif + descripción | área + capacidades + enlace
+   Franja = padding + logo + padding: lo que queda a la vista de cada banda
+   cuando la siguiente la tapa.
+   Con js (≥810px, sin movimiento reducido) la lista lleva .is-stack: las bandas
+   siguen una debajo de otra y cada una se queda fija arriba (bajo la nav y las
+   franjas de las anteriores) hasta que la siguiente, a la velocidad del scroll,
+   la tapa. Así se lee entera antes de taparse. Al llegar la última, el bloque
+   plegado sigue con la página. js/grupo.js. Móvil / sin js: una debajo de otra.
+   (Antes cada banda subía al doble de velocidad y tapaba la anterior antes de
+   leerla: copia en _backup/grupo-marcas-pliegue-legible-2026-11-25/.)
+   Tono por marca (--tint): ACC → coral · Ecommerce → pink · Experience → yellow
+                            Lurnova → lilac · SolidKey → sky. Tinta negra (AA).
+   ========================================================================= */
+.grp-brands { margin-top: var(--case-gap); }
+.grp-svc {
+  --svc-pad: 24px;            /* aire de la banda (arriba, abajo y bajo el logo) */
+  --svc-logo: 72px;           /* alto del logo = alto de la franja sin aire */
+  grid-column: 1 / -1; position: relative;
+  margin: var(--case-gap-s) calc(-1 * var(--pad)) 0; padding: 0; list-style: none;
+}
+.grp-svc__item {
+  --tint: var(--c-coral);
+  position: relative;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr;
+  column-gap: 40px; row-gap: 40px;
+  padding: var(--svc-pad) var(--pad);
+  background: var(--tint); color: var(--c-black);
+  will-change: transform;
+}
+.grp-svc__item[data-brand="eco"] { --tint: var(--c-pink); }
+.grp-svc__item[data-brand="exp"] { --tint: var(--c-yellow); }
+.grp-svc__item[data-brand="lur"] { --tint: var(--c-lilac); }
+.grp-svc__item[data-brand="sol"] { --tint: var(--c-sky); }
+
+/* Logo como título de la banda */
+.grp-svc__head { grid-column: 1 / 9; grid-row: 1; margin: 0; height: var(--svc-logo); }
+.grp-svc__logo {
+  display: block; height: 100%; width: auto; max-width: 100%;
+  object-fit: contain; object-position: 0 50%; filter: brightness(0);   /* el de ACC es gris en origen */
+}
+.grp-svc__item[data-brand="sol"] .grp-svc__logo { height: 78%; margin-top: 1%; }
+
+/* Imagen a la derecha, esquinas apenas redondeadas */
+.grp-svc__figure { grid-column: 9 / 13; grid-row: 1 / 3; margin: 0; }
+.grp-svc__figure img {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 6px; background: var(--c-fill);
+}
+
+/* Textos bajo el logo (arriba de la banda): claim + descripción | área + capacidades + enlace */
+.grp-svc__texts {
+  grid-column: 1 / 9; grid-row: 2; align-self: start;
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 40px; align-items: start;
+}
+.grp-svc__claim {
+  margin: 0; max-width: 15em; text-wrap: balance;
+  font-family: var(--font-display); font-weight: var(--serif-title-weight, 400);
+  font-size: 32px; line-height: 1.05; letter-spacing: var(--serif-track, -0.03em);
+}
+.grp-svc__desc {
+  margin: 16px 0 0; max-width: 30em;
+  font-size: var(--t-body); font-weight: 500; line-height: 1.35; letter-spacing: var(--track-ui); text-wrap: pretty;
+}
+.grp-svc__area { margin: 0 0 10px; font-size: var(--t-label); font-weight: 600; line-height: 1.2; letter-spacing: var(--track-ui); }
+.grp-svc__list {
+  margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px;
+  font-size: var(--t-small); font-weight: 500; line-height: 1.35; letter-spacing: var(--track-ui);
+}
+.grp-svc__list li { break-inside: avoid; }
+.grp-svc__link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 18px;
+  font-size: var(--t-label); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  color: var(--c-black); text-decoration: none;
+}
+.grp-svc__link-label { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.grp-svc__link .msi { vertical-align: 0; transition: transform var(--dur) var(--ease-out); }
+.grp-svc__link:hover .msi, .grp-svc__link:focus-visible .msi { transform: translateX(5px); }
+.grp-svc__link[target]:hover .msi, .grp-svc__link[target]:focus-visible .msi { transform: translate(3px, -3px); }
+.grp-svc__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+@media (max-width: 1199px) {
+  .grp-svc { --svc-pad: 20px; --svc-logo: 56px; }
+  .grp-svc__item { column-gap: 24px; row-gap: 32px; }
+  .grp-svc__head, .grp-svc__texts { grid-column: 1 / 8; }
+  .grp-svc__figure { grid-column: 8 / 13; }
+  .grp-svc__texts { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .grp-svc__claim { font-size: 26px; }
+  .grp-svc__desc { font-size: var(--t-small); }
+}
+@media (max-width: 809px) {
+  .grp-svc { --svc-pad: 20px; --svc-logo: 36px; }
+  .grp-svc__item { display: flex; flex-direction: column; gap: 20px; padding-bottom: 28px; will-change: auto; }
+  .grp-svc__figure { order: 1; }
+  .grp-svc__texts { order: 2; display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .grp-svc__claim { font-size: calc(7.5vw * var(--serif-head, 1)); }
+}
+
+/* =========================================================================
+   RESPUESTA — «Que somos especialistas…», centrada en la serif grande
+   ========================================================================= */
+.grp-answer {
+  grid-column: 1 / -1; max-width: 18em; margin: var(--case-gap-s) auto 0; text-align: center;
+  font-family: var(--font-display); font-weight: var(--serif-title-weight, 300);
+  font-size: calc(var(--t-statement) * 1.1); line-height: 1; letter-spacing: var(--serif-track, -0.03em);
+  text-wrap: balance;
+}
+@media (max-width: 809px) { .grp-answer { font-size: calc(10vw * var(--serif-head, 1)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .grp-svc__link .msi { transition: none !important; }
+}

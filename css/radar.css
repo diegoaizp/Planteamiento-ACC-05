@@ -1,0 +1,417 @@
+/* =========================================================================
+   ACC — Radar creativo (radar.html)
+   Página independiente (sin menú) para leer la edición de corrido, sin clics.
+   Navegación por «colecciones» a la manera de sidlee.com, con el sistema ACC:
+   · Escritorio y tablet (≥810px): recorrido horizontal. La sección .rdr mide
+     lo que el track ocupa a lo ancho (js) y su .rdr__pin queda fijo (sticky):
+     el scroll vertical, la rueda horizontal, arrastrar y ← → mueven el track.
+   · Cada señal se lee entera en su pieza: imagen (16:9 · 2:3 · 4:5 · 1:1 ·
+     9:16) + titular + texto en columnas que crecen hacia la derecha.
+   · Móvil (<810px): las mismas piezas apiladas en vertical.
+   · Barra inferior fija (.rdr-bar): progreso, dónde estás y sección
+     anterior / siguiente.
+   Datos: js/radar-data.js · comportamiento: js/radar.js
+   ========================================================================= */
+
+.page-radar {
+  --bar-h: 60px;
+  --top: 130px;                                      /* bajo la cabecera */
+  --avail: calc(100svh - var(--top) - var(--bar-h) - 40px);   /* alto útil de cada pieza */
+  --c: var(--c-coral);
+}
+@media (max-width: 809px) { .page-radar { --bar-h: 56px; } }
+
+/* Iconos (mismo criterio que caso.css) */
+.msi {
+  font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal;
+  font-size: 1.2em; line-height: 1; letter-spacing: normal; text-transform: none;
+  display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
+}
+
+/* Píldora contorneada (lenguaje de .footer__pill), en la serif display */
+.rdr-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px;
+  border: 1px solid currentColor; border-radius: 999px;
+  font-family: var(--font-display); font-size: calc(var(--t-tag) * 1.15); font-weight: 400;
+  letter-spacing: var(--track-ui); line-height: 1; white-space: nowrap;
+}
+
+/* =========================================================================
+   CABECERA — logo ACC (donde siempre) + logo Radar creativo a la derecha
+   ========================================================================= */
+/* El logo ACC arranca centrado y se desliza a su sitio con el scroll (js: transform) */
+.page-radar .nav__logo { will-change: transform; }
+.rdr-head__radar { display: block; color: var(--logo-c); line-height: 0; }
+.rdr-head__radar .strip__logo { display: block; height: 26px; margin: 0; }
+@media (max-width: 1023px) { .rdr-head__radar .strip__logo { height: 20px; } }
+@media (max-width: 767px)  { .rdr-head__radar .strip__logo { height: 15px; } }
+
+/* =========================================================================
+   ESCENARIO
+   ========================================================================= */
+.rdr { position: relative; }
+.rdr__pin, .rdr__track { position: relative; }
+
+@media (min-width: 810px) {
+  .rdr.is-h .rdr__pin {
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+    touch-action: pan-y;   /* el gesto horizontal lo traduce js/radar.js */
+    cursor: grab;
+  }
+  .rdr.is-h.is-dragging .rdr__pin { cursor: grabbing; }
+  .rdr.is-h .rdr__track {
+    display: flex; height: 100%; width: max-content;
+    will-change: transform; user-select: none; -webkit-user-select: none;
+  }
+  .rdr.is-h .rdr-sec { display: flex; height: 100%; }
+  .rdr.is-h .rdr-slide { flex: none; height: 100%; }
+  .rdr.is-h.is-dragging a { pointer-events: none; }
+}
+
+/* Entrada de cada pieza al acercarse (js: .is-in en el slide) */
+[data-rdr-in] { opacity: 0; translate: 48px 0; transition: opacity var(--dur-slow) linear, translate var(--dur-slower) var(--ease-out); }
+.is-in [data-rdr-in] { opacity: 1; translate: 0 0; }
+.is-in [data-rdr-in="2"] { transition-delay: 0.08s; }
+.is-in [data-rdr-in="3"] { transition-delay: 0.16s; }
+@media (max-width: 809px) { [data-rdr-in] { translate: 0 32px; } }
+@media (prefers-reduced-motion: reduce) { [data-rdr-in] { opacity: 1; translate: none; transition: none; } }
+.no-js [data-rdr-in] { opacity: 1; translate: none; }
+
+/* =========================================================================
+   1 · PORTADA — titular arriba a la izquierda, carta del mes abajo a la derecha.
+   Mide menos que la pantalla: la portada de la 1.ª sección ya asoma.
+   ========================================================================= */
+.rdr-intro {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px;
+  align-items: end;
+  width: 86vw; padding: var(--top) 56px calc(var(--bar-h) + 40px) var(--pad);
+}
+.rdr-intro__head { grid-column: 1 / 7; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.rdr-intro__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: min(7.4vw, 17svh); line-height: 0.86; letter-spacing: -0.04em;
+}
+.rdr-intro__title span { display: block; white-space: nowrap; }
+.rdr-intro__title span:nth-child(2) { padding-left: 0.9em; }
+.rdr-intro__title span:nth-child(3) { font-style: italic; }
+.rdr-intro__text {
+  grid-column: 7 / 13; display: flex; flex-direction: column; gap: 0.7em;
+  font-size: min(2.35vw, 3.9svh); font-weight: 500; line-height: 1.18;
+  letter-spacing: var(--track-statement); text-wrap: pretty;
+}
+.rdr-intro__text em { font-family: var(--font-display); font-weight: 400; font-size: 1.12em; line-height: 1; letter-spacing: var(--track-tight); }
+
+/* =========================================================================
+   2 · PORTADA DE SECCIÓN («Collection N°1»)
+   ========================================================================= */
+.rdr-cover {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  width: clamp(560px, 50vw, 960px);
+  padding: 140px var(--pad) calc(var(--bar-h) + 40px) 96px;
+  background: var(--c); color: var(--c-black);
+}
+.rdr-cover__sur {
+  position: absolute; left: 40px; top: 50%;
+  font-size: var(--t-tag); font-weight: 500; white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.rdr-cover__top { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 420px; }
+.rdr-cover__intro { font-size: var(--t-case-body); font-weight: 500; line-height: 1.3; }
+.rdr-cover__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: min(9vw, 21svh); line-height: 0.86; letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+/* El color se derrama sobre la primera señal y se recoge con el scroll (js: --bleed 0 → 1) */
+.rdr-cover__bleed {
+  position: absolute; top: 0; bottom: 0; left: calc(100% - 1px); width: 32vw;
+  z-index: -1;   /* siempre por debajo del titular de la portada */
+  background: var(--c); pointer-events: none;
+  clip-path: inset(0 calc(var(--bleed, 1) * 100%) 0 0);
+}
+
+/* =========================================================================
+   3 · SEÑAL — imagen (formato propio) + titular + texto entero en columnas
+   ========================================================================= */
+.rdr-item {
+  display: flex; align-items: flex-start; gap: 64px;
+  padding: var(--top) 6vw calc(var(--bar-h) + 40px);
+}
+.rdr-sec .rdr-item:nth-child(2) { padding-left: 36vw; }   /* sitio para el color derramado */
+.rdr-sec .rdr-item:last-child { padding-right: 8vw; }
+
+/* Formatos: el alto sale del alto útil y el ancho de la proporción */
+.rdr-item__media {
+  position: relative; flex: none; overflow: hidden;
+  height: calc(var(--avail) * var(--mh, 0.7)); aspect-ratio: var(--ar, 16 / 9);
+  background: var(--c-fill);
+}
+/* Hover: marco del color de la sección */
+.rdr-item__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 0 var(--c);
+  transition: box-shadow var(--dur) var(--ease-out);
+}
+@media (hover: hover) {
+  .rdr-item__media:hover::after { box-shadow: inset 0 0 0 14px var(--c); }
+  .rdr.is-dragging .rdr-item__media:hover::after { box-shadow: inset 0 0 0 0 var(--c); }
+}
+.rdr-item__media[data-format="16:9"] { --ar: 16 / 9; --mh: 0.6; }
+.rdr-item__media[data-format="1:1"]  { --ar: 1 / 1;  --mh: 0.72; }
+.rdr-item__media[data-format="4:5"]  { --ar: 4 / 5;  --mh: 0.84; }
+.rdr-item__media[data-format="2:3"]  { --ar: 2 / 3;  --mh: 0.92; }
+.rdr-item__media[data-format="9:16"] { --ar: 9 / 16; --mh: 1; }
+.rdr-item__media img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+/* Ritmo: las imágenes alternan arriba / abajo */
+.rdr-sec .rdr-item:nth-child(odd) .rdr-item__media { align-self: flex-end; }
+
+/* --col: ancho de una columna de texto; el titular ocupa exactamente ese ancho */
+.rdr-item__text { --col: 600px; flex: none; display: flex; flex-direction: column; gap: 24px; height: var(--avail); }
+.rdr-item__head { display: flex; flex-direction: column; gap: 14px; width: var(--col); max-width: 100%; }
+.rdr-item__meta { display: flex; align-items: center; gap: 10px; font-size: var(--t-tag); font-weight: 500; }
+.rdr-item__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 48px; line-height: 0.98; letter-spacing: -0.03em;
+  text-wrap: pretty;   /* llena la columna (balance acortaba las líneas) */
+}
+
+/* Firma de quien recomienda (señales con `by`, p. ej. «Compartir es vivir»):
+   pieza propia entre lo recomendado (imagen) y el texto — qué → quién → por qué.
+   Píldora + retrato 2:3 grande sobre un bloque del color de la sección +
+   nombre a tamaño de titular + cargo. Abajo, a contrapié de la imagen. */
+.rdr-by {
+  flex: none; align-self: flex-end;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+  --ph: min(400px, calc(var(--avail) * 0.6));   /* alto del retrato */
+}
+.rdr-by__photo {
+  position: relative; height: var(--ph); aspect-ratio: 2 / 3;
+  margin: 0 16px 16px 0;
+}
+.rdr-by__photo::before {   /* bloque de color desplazado detrás del retrato */
+  content: ""; position: absolute; inset: 16px -16px -16px 16px; background: var(--c);
+}
+.rdr-by__photo img {
+  position: relative; width: 100%; height: 100%; object-fit: cover;
+  background: var(--c-fill); -webkit-user-drag: none;
+}
+.rdr-by__text { display: flex; flex-direction: column; gap: 6px; }
+.rdr-by__name {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 48px; line-height: 0.95; letter-spacing: -0.03em;
+}
+.rdr-by__role { font-size: var(--t-tag); font-weight: 500; line-height: 1.3; }
+
+/* Texto entero: columnas de 600px que crecen hacia la derecha (js fija el ancho) */
+.rdr-item__body {
+  flex: 1; min-height: 0; width: var(--col);
+  column-width: var(--col); column-gap: 64px; column-fill: auto;
+  font-size: 21px; font-weight: 400; line-height: 1.5; letter-spacing: -0.005em;
+}
+.rdr-item__body > * + * { margin-top: 0.8em; }
+.rdr-item__body > ul { display: flex; flex-direction: column; gap: 0.6em; padding-left: 1.1em; list-style: disc; }
+/* Enlaces de salida: serif regular (sin cursiva ni negrita), ya resaltados
+   con el color de la sección (--c) y subrayados en el color del texto, para
+   que se lean como enlace. box-decoration-break: el resalte sigue los saltos de línea */
+.rdr-item__body a {
+  font-family: var(--font-display); font-weight: 400; font-style: normal;
+  font-size: 1.12em; line-height: 1; letter-spacing: var(--track-ui);
+  color: var(--c-black); background: var(--c);
+  text-decoration: underline; text-decoration-color: currentColor;
+  text-decoration-thickness: 1px; text-underline-offset: 0.14em;
+  padding: 0.02em 0.12em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: text-decoration-thickness var(--dur-fast) var(--ease-out);
+}
+.rdr-item__body a :is(em, i, strong, b) { font-style: normal; font-weight: 400; font-size: 1em; }
+.rdr-item__body :is(em, i) a { font-size: 1em; }   /* dentro de una cursiva serif: sin doble escala */
+.rdr-item__body a:hover { text-decoration-thickness: 2px; }
+.rdr-item__body a:focus-visible { outline: 2px solid var(--c-black); outline-offset: 2px; }
+.rdr-item__body strong { font-weight: 700; }
+.rdr-item__body em { font-family: var(--font-display); font-weight: 400; font-size: 1.12em; line-height: 1; }
+.rdr-item__foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding-top: 0.9em; break-inside: avoid;
+}
+.rdr-tags { display: contents; }
+.rdr-tags li, .rdr-share {
+  padding: 2px 10px; border-radius: 999px; background: var(--c-fill);
+  font-family: var(--font-display); font-size: var(--t-label); font-weight: 400; letter-spacing: var(--track-ui);
+  line-height: 1.5; list-style: none;
+}
+.rdr-share { background: transparent; box-shadow: inset 0 0 0 1px currentColor; cursor: pointer; }
+.rdr-share:hover { background: var(--c-black); color: var(--c-white); }
+
+/* =========================================================================
+   4 · CIERRE DE LA EDICIÓN
+   ========================================================================= */
+.rdr-end {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 28px;
+  width: max(72vw, 760px); padding: var(--top) var(--pad) calc(var(--bar-h) + 40px) 8vw;
+}
+.rdr-end__title {
+  font-family: var(--font-display); font-weight: 400; font-style: italic;
+  font-size: min(10vw, 22svh); line-height: 0.86; letter-spacing: -0.045em;
+}
+.rdr-end__row { display: flex; align-items: center; gap: 48px; }
+.rdr-end__text { max-width: 440px; font-size: var(--t-case-body); font-weight: 500; line-height: 1.3; }
+.rdr-circle {
+  position: relative; display: flex; align-items: center; justify-content: center; flex: none;
+  width: 200px; height: 200px; text-align: center; text-decoration: underline;
+  text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  font-family: var(--font-display); font-size: calc(var(--t-h3) * 1.6); line-height: 1.05; color: var(--c-black);
+}
+.rdr-circle::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 150px; height: 150px;
+  border-radius: 50%; background: var(--c-coral); transition: transform var(--dur-slow) var(--ease-out);
+}
+.rdr-circle:hover::before { transform: scale(1.08); }
+.rdr-circle span { position: relative; }
+.rdr-end__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.rdr-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px;
+  border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; color: var(--c-black);
+  font-size: var(--t-button); font-weight: 500; letter-spacing: var(--track-tight); line-height: 1;
+  text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+.rdr-btn:hover { background: var(--c-black); color: var(--c-white); }
+.rdr-legal {
+  display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px;
+  font-size: var(--t-small); font-weight: 400; color: var(--c-muted);
+}
+.rdr-legal a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* =========================================================================
+   BARRA INFERIOR
+   ========================================================================= */
+.rdr-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  height: var(--bar-h); padding: 0 var(--pad);
+  background: var(--c-page); color: var(--c-black);
+  font-size: var(--t-label); font-weight: 500; letter-spacing: var(--track-tight);
+  transition: translate var(--dur-slow) var(--ease-out);
+}
+.rdr-bar[data-hidden] { translate: 0 100%; }
+.rdr-bar__progress { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--c-line); }
+.rdr-bar__progress span {
+  position: absolute; left: 0; top: -0.5px; width: 100%; height: 2px;
+  background: var(--c-black); transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+.rdr-bar__side { position: relative; display: flex; align-items: center; min-width: 0; }
+.rdr-bar__side--end { justify-content: flex-end; }
+/* La pista ocupa el sitio de «anterior» (que no existe en la portada) y se va al moverse */
+.rdr-bar__hint {
+  position: absolute; left: 0; top: 50%; translate: 0 -50%;
+  display: inline-flex; align-items: center; gap: 8px; color: var(--c-muted); white-space: nowrap;
+  pointer-events: none; transition: opacity var(--dur) linear;
+}
+.rdr-bar__hint .msi { font-size: 18px; }
+.rdr-bar__hint[data-off] { opacity: 0; }
+.rdr-bar__btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; white-space: nowrap; transition: opacity var(--dur) linear; }
+.rdr-bar__btn .msi { transition: translate var(--dur) var(--ease-out); }
+.rdr-bar__btn:hover span:not(.msi) { text-decoration: underline; text-underline-offset: 0.18em; }
+.rdr-bar__btn[data-dir="prev"]:hover .msi { translate: -4px 0; }
+.rdr-bar__btn[data-dir="next"]:hover .msi { translate: 4px 0; }
+.rdr-bar__btn:disabled { opacity: 0; pointer-events: none; }
+
+/* Dónde estás: sección + n/total, en la serif display, sin fondo */
+.rdr-bar__now {
+  display: inline-flex; align-items: baseline; gap: 10px; height: 40px; padding: 0;
+  font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 40px;
+  letter-spacing: var(--track-tight); color: var(--c-black);
+  white-space: nowrap; max-width: 60vw;
+}
+.rdr-bar__now-label { overflow: hidden; text-overflow: ellipsis; }
+.rdr-bar__now-count { color: var(--c-muted); }
+.rdr-bar__now-count:empty { display: none; }
+
+/* Aviso «Enlace copiado» */
+.rdr-toast {
+  position: fixed; left: 50%; bottom: calc(var(--bar-h) + 16px); z-index: 80;
+  padding: 10px 16px; border-radius: 999px; background: var(--c-black); color: var(--c-white);
+  font-size: var(--t-label); font-weight: 500;
+  translate: -50% 12px; opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) linear, translate var(--dur) var(--ease-out);
+}
+.rdr-toast.is-on { opacity: 1; translate: -50% 0; }
+
+/* =========================================================================
+   TABLET (810–1199px)
+   ========================================================================= */
+@media (max-width: 1199px) and (min-width: 810px) {
+  .page-radar { --top: 120px; }
+  .rdr-intro { width: 84vw; column-gap: 32px; }
+  .rdr-intro__head { grid-column: 1 / 6; }
+  .rdr-intro__text { grid-column: 6 / 13; font-size: min(2.7vw, 3.6svh); }
+  .rdr-intro__title { font-size: min(9vw, 15svh); }
+  .rdr-cover { padding-left: 80px; }
+  .rdr-item { gap: 48px; }
+  .rdr-item__text { --col: 480px; }
+  .rdr-by__name { font-size: 42px; }
+  .rdr-item__title { font-size: 42px; }
+  .rdr-item__body { column-gap: 48px; font-size: 19px; }
+}
+@media (max-width: 1199px) and (min-width: 810px) and (orientation: portrait) {
+  .rdr-intro { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 48px; }
+  .rdr-intro__title { font-size: 12vw; }
+  .rdr-intro__text { font-size: 3.6vw; }
+  .rdr-item__media[data-format="16:9"] { --mh: 0.4; }
+  .rdr-item__media[data-format="1:1"]  { --mh: 0.5; }
+  .rdr-item__media[data-format="4:5"]  { --mh: 0.6; }
+  .rdr-item__media[data-format="2:3"]  { --mh: 0.66; }
+  .rdr-item__media[data-format="9:16"] { --mh: 0.72; }
+}
+
+/* =========================================================================
+   MÓVIL (<810px) — piezas apiladas en vertical, texto entero
+   ========================================================================= */
+@media (max-width: 809px) {
+  .page-radar { --top: 96px; }
+  .rdr-intro { display: flex; flex-direction: column; align-items: stretch; gap: 32px; width: auto; padding: 112px var(--pad) 56px; }
+  .rdr-intro__head { gap: 20px; }
+  .rdr-intro { padding-bottom: 40px; }
+  .rdr-intro__title { font-size: 17vw; }
+  .rdr-intro__text { font-size: 19px; line-height: 1.28; }
+  /* Cabecera con fondo para que los logos no pisen el texto al leer en vertical */
+  .rdr-head { padding-bottom: 14px; background: var(--c-page); }
+
+  .rdr-cover { width: auto; min-height: 72svh; padding: 88px var(--pad) 40px; gap: 48px; }
+  .rdr-cover__sur { position: static; transform: none; }
+  .rdr-cover__title { font-size: 19vw; }
+  .rdr-cover__bleed { display: none; }
+
+  .rdr-item { flex-direction: column; align-items: stretch; gap: 24px; padding: 48px var(--pad) 56px !important; }
+  .rdr-item + .rdr-item { border-top: 1px solid var(--c-line); }
+  .rdr-item__media { height: auto; width: min(100%, calc(68svh * (var(--ar-n, 1)))); align-self: center !important; }
+  .rdr-item__media[data-format="16:9"] { --ar-n: 1.778; }
+  .rdr-item__media[data-format="1:1"]  { --ar-n: 1; }
+  .rdr-item__media[data-format="4:5"]  { --ar-n: 0.8; }
+  .rdr-item__media[data-format="2:3"]  { --ar-n: 0.667; }
+  .rdr-item__media[data-format="9:16"] { --ar-n: 0.5625; }
+  .rdr-item__text { height: auto; gap: 18px; }
+  .rdr-item__head { width: auto; }
+  .rdr-item__title { font-size: 36px; }
+  .rdr-by { align-self: stretch; display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 28px; row-gap: 16px; }
+  .rdr-by .rdr-pill { grid-column: 1 / -1; justify-self: start; }
+  .rdr-by__photo { height: auto; width: min(42vw, 180px); margin: 0 12px 12px 0; }
+  .rdr-by__photo::before { inset: 12px -12px -12px 12px; }
+  .rdr-by__name { font-size: 36px; }
+  .rdr-item__body { width: auto !important; column-width: auto; columns: 1; font-size: 19px; line-height: 1.5; }
+
+  .rdr-end { width: auto; padding: 88px var(--pad) 96px; }
+  .rdr-end__title { font-size: 22vw; }
+  .rdr-end__row { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .rdr-circle { width: 170px; height: 170px; margin-left: -10px; }
+  .rdr-circle::before { width: 130px; height: 130px; }
+
+  .rdr-bar { grid-template-columns: auto 1fr auto; column-gap: 8px; }
+  .rdr-bar__hint { display: none; }
+  .rdr-bar__btn span:not(.msi) { display: none; }
+  .rdr-bar__btn { width: 40px; justify-content: center; }
+  .rdr-bar__now { justify-self: center; max-width: 100%; min-width: 0; font-size: 22px; }
+}

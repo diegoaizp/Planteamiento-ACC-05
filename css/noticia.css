@@ -1,0 +1,197 @@
+/* =========================================================================
+   ACC — Noticia (noticia.html) · maqueta de serious.business
+   (serious.business/blog/the-confusion-tax): medidas, columnas y
+   disposición de su plantilla de artículo, con las tipografías de ACC.
+   · Cabecera centrada (máx. 1378 px): «Temática | fecha | lectura» en
+     versalitas, titular en serif (40 → 96 px) y entradilla en sans (18 → 28 px)
+   · Imagen ancha: 1230 px, proporción 1024:535, radio 8 px
+   · Texto en una columna de 918 px (20 → 24 px / 1,3); bloques separados
+     48 → 80 px; intertítulos en serif (32 → 48 px); cita a 1230 px
+   · Sin bloque de autor
+   Cierra con «Más noticias»: la sección de noticias de la home (5 tarjetas)
+   Puntos de corte: los del sistema (810 y 1200 px)
+   Los tamaños serif se multiplican por --serif-head (js/opciones.js)
+   ========================================================================= */
+:root {
+  --nx-hero:   86.125rem;   /* 1378 px: cabecera */
+  --nx-col:    57.375rem;   /* 918 px: columna de texto */
+  --nx-wide:   76.875rem;   /* 1230 px: imagen y cita */
+  --nx-flow:   3rem;        /* entre bloques del texto (80 px en escritorio) */
+  --nx-main:   3rem;        /* de la cabecera al contenido (100 px en escritorio) */
+  --nx-radius: 0.5rem;
+  --nx-h1:     2.5rem;      /* titular */
+  --nx-more:   clamp(2rem, 3.756vw + 1.12rem, 4.75rem);   /* titular «Más noticias» */
+  --nx-muted:  var(--c-meta);
+}
+@media (min-width: 1200px) {
+  :root { --nx-flow: 5rem; --nx-main: 6.25rem; --nx-h1: 6rem; }
+}
+
+/* Entrada: solo fundido, sin subida */
+.nx-page [data-reveal] { --reveal-y: 0px; }
+
+.nx-page { color: var(--c-black); }
+:where(.nx-page) a { color: inherit; }
+
+
+/* =========================================================================
+   NOTICIA · 0. ENTRADA DEL TITULAR — como context.tractorbeam.com
+   El titular aparece palabra a palabra directamente en su sitio, solo con
+   un fundido de opacidad, sin desplazamiento (js/noticia.js). Las palabras
+   que faltan ya ocupan su hueco: las líneas son las definitivas desde el
+   principio.
+   Mientras tanto, el resto de la página está oculto (html.nx-hold, desde el
+   <head>); con el titular entero se suelta y todo aparece con un fundido
+   (html.nx-release, solo mientras dura ese fundido).
+   Del menú se funden sus piezas (.nav > *), no el .nav entero: el logo se
+   pinta con backdrop-filter, y con un padre a media opacidad no tiene fondo
+   que invertir y no se vería hasta el final del fundido
+   ========================================================================= */
+.nx-article__heading.is-typing .nx-word { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+.nx-article__heading.is-typing .nx-word.is-on { opacity: 1; }
+
+html.nx-hold :is(.nav > *, .nx-article__meta, .nx-article__lead, .nx-article__image,
+  .nx-article__body, .nx-more, .strip, .footer) { opacity: 0 !important; }
+html.nx-release :is(.nav > *, .nx-article__meta, .nx-article__lead, .nx-article__image,
+  .nx-article__body, .nx-more, .strip, .footer) { transition: opacity var(--dur-slower) var(--ease-out) !important; }
+
+
+/* =========================================================================
+   NOTICIA · 1. CABECERA — centrada, máx. 1378 px
+   «Temática | fecha | lectura» · titular · entradilla
+   ========================================================================= */
+.nx-article__header {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  max-width: var(--nx-hero); margin: 0 auto;
+  padding: 9.0625rem var(--pad) 0.875rem; box-sizing: content-box;
+  text-align: center;
+}
+@media (min-width: 810px)  { .nx-article__header { gap: 2.8125rem; padding-top: 10.75rem; padding-bottom: 3.4375rem; } }
+@media (min-width: 1200px) { .nx-article__header { padding-top: 12.125rem; } }
+
+/* Versalitas separadas por filetes verticales de 1 px */
+.nx-article__meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+  margin: 0; padding: 0; list-style: none;
+  font-family: var(--font); font-weight: 600;
+  font-size: var(--t-micro); line-height: normal; letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+.nx-article__meta li { display: inline-flex; gap: 0.5rem; }
+.nx-article__meta li + li::before { content: ""; width: 1px; background: currentColor; }
+.nx-article__meta a { text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.nx-article__meta a:hover, .nx-article__meta a:focus-visible { color: var(--nx-muted); }
+
+.nx-article__heading {
+  margin: 1rem 0 0;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: calc(var(--nx-h1) * var(--serif-head, 1)); line-height: 1; letter-spacing: -0.025rem;
+  text-wrap: balance;
+}
+@media (min-width: 810px)  { .nx-article__heading { margin-top: 1.875rem; } }
+@media (min-width: 1200px) { .nx-article__heading { letter-spacing: -0.06rem; } }
+
+/* Entradilla en sans (General Sans), redonda: 18 → 22 → 28 px */
+.nx-article__lead {
+  margin: 0; max-width: 52rem;
+  font-family: var(--font); font-style: normal; font-weight: 500;
+  font-size: 1.125rem; line-height: 1.35; letter-spacing: var(--track-ui);
+  text-wrap: balance;
+}
+@media (min-width: 810px)  { .nx-article__lead { font-size: 1.375rem; } }
+@media (min-width: 1200px) { .nx-article__lead { font-size: 1.75rem; line-height: 1.3; } }
+
+
+/* =========================================================================
+   NOTICIA · 2. IMAGEN — ancha (1230 px), 1024:535, radio 8 px
+   ========================================================================= */
+.nx-article__image {
+  width: min(var(--nx-wide), 100% - 2 * var(--pad));
+  margin: var(--nx-main) auto 0;
+}
+.nx-article__image img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 1024 / 535; object-fit: cover;
+  border-radius: var(--nx-radius); background: var(--c-fill);
+}
+
+
+/* =========================================================================
+   NOTICIA · 3. TEXTO — una columna de 918 px
+   Bloques separados por --nx-flow (48 / 80 px); los párrafos seguidos, por
+   una línea en blanco (en la referencia van en el mismo bloque con <br><br>)
+   ========================================================================= */
+.nx-article__body {
+  max-width: var(--nx-col); margin: var(--nx-flow) auto 0;
+  padding: 0 var(--pad); box-sizing: content-box;
+  font-family: var(--font); font-weight: 400;
+  font-size: var(--t-case-body); line-height: 1.3; letter-spacing: var(--track-ui);
+  text-wrap: pretty;
+}
+
+.nx-article__body > * { margin: 0; }
+.nx-article__body > * + * { margin-top: var(--nx-flow); }
+.nx-article__body > :is(p, ul) + :is(p, ul):not(.nx-outro) { margin-top: 1.3em; }
+
+.nx-article__body a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; transition: color var(--dur-fast) var(--ease-out); }
+.nx-article__body a:hover, .nx-article__body a:focus-visible { color: var(--nx-muted); }
+
+.nx-article__body h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: calc(2rem * var(--serif-head, 1)); line-height: 1.2; letter-spacing: -0.04rem;
+  text-wrap: balance;
+}
+@media (min-width: 1200px) { .nx-article__body h2 { font-size: calc(3rem * var(--serif-head, 1)); letter-spacing: -0.06rem; } }
+
+.nx-article__body ul { padding: 0; list-style: disc inside; }
+.nx-article__body li::marker { font-weight: 700; }
+
+/* Cita: sale de la columna hasta 1230 px, centrada sobre ella */
+.nx-quote {
+  --w: min(var(--nx-wide), 100vw - 2 * var(--pad));
+  width: var(--w); margin-left: calc((100% - var(--w)) / 2); margin-right: calc((100% - var(--w)) / 2);
+  padding: 3.125rem 0;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: calc(2rem * var(--serif-head, 1)); line-height: 1.2; letter-spacing: -0.04rem;
+  text-align: center; text-wrap: balance;
+}
+@media (min-width: 810px)  { .nx-quote { font-size: calc(3rem * var(--serif-head, 1)); } }
+@media (min-width: 1200px) { .nx-quote { font-size: calc(4rem * var(--serif-head, 1)); letter-spacing: -0.08rem; } }
+.nx-quote p { margin: 0; }
+.nx-quote__hl { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+
+/* Cierre: contacto en la cursiva serif (Scto Grotesk no tiene cursiva) */
+.nx-outro { font-family: var(--font-display); font-style: italic; font-size: calc(1em * var(--serif-head, 1)); }
+
+/* Tags y Compartir: en las versalitas de la cabecera */
+.nx-foot {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  font-weight: 600; font-size: var(--t-micro); line-height: 1.4; letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+.nx-foot > div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.nx-foot dt { color: var(--nx-muted); min-width: 7rem; }
+@media (max-width: 809px) { .nx-foot dt { width: 100%; } }
+.nx-foot dd { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; }
+.nx-foot :is(a, button) {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit;
+  text-decoration: none; transition: color var(--dur-fast) var(--ease-out);
+}
+.nx-foot :is(a, button):hover, .nx-foot :is(a, button):focus-visible { color: var(--nx-muted); }
+
+
+/* =========================================================================
+   NOTICIA · 4. MÁS NOTICIAS — la sección de noticias de la home
+   (.news, .news__grid, .card, .circle-btn en style.css). Las tarjetas suben
+   al entrar, como en la home, no solo funden como el resto de la noticia
+   ========================================================================= */
+.nx-page .nx-more [data-reveal] { --reveal-y: 40px; }
+
+/* Titular «Más noticias» mucho menor que el de la home (--nx-more). El selector gana a los tamaños en vw de
+   typo-serif.css; el hueco hasta las tarjetas, acorde al nuevo tamaño */
+html .nx-more .news__head .section-title {
+  font-size: calc(var(--nx-more) * var(--serif-head, 1)); line-height: 1;
+}
+.nx-more .news__head { --page-head-gap: 100px; }
+@media (max-width: 809px) { .nx-more .news__head { --page-head-gap: 56px; } }

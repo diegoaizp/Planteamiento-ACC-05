@@ -1,0 +1,158 @@
+/* =========================================================================
+   ACC — Noticias (noticias.html) y noticia (noticia.html)
+   Referencia: The Brand Identity
+   · Portada  the-brandidentity.com/features — rejilla uniforme de tarjetas:
+              imagen 1:1 → TEMÁTICA (micro, mayúsculas) → titular (sans) →
+              TAGS (micro, mayúsculas, separados por comas, «(+N)» en gris)
+              con los tags empujados abajo para que se alineen en la fila
+   · Noticia  la cabecera header--b de sus artículos, sin la imagen a sangre:
+              detalles (col. 1–2) · titular de palo (col. 3–10) · tags (11–12);
+              entradilla en serif (col. 2–11), una imagen centrada y el texto
+              en columna de lectura (col. 4–9), primer párrafo sangrado
+
+   Escala
+   · Micro (temática, tags de tarjeta, etiquetas)  --t-micro  15 → 12 · 400 · MAYÚSCULAS
+   · Titular de tarjeta     --font          29 → 21 · 500 · lh 1.15
+   · Titular de la noticia  --font             76 → 32 · 500 · lh 1.07
+   · Tags de la noticia     --font             24 → 16 · 400
+   · Entradilla             --font-display  54 → 26 (× --serif-head) · lh 1.12
+   · Texto                  --font-display  28 → 19 (× --serif-head) · lh 1.38
+   ========================================================================= */
+:root { --news-gap: 40px; }
+@media (max-width: 809px) { :root { --news-gap: 16px; } }
+
+/* =========================================================================
+   PIEZAS COMUNES — micro y tags
+   ========================================================================= */
+.news-thumb__tags {
+  font-family: var(--font);
+  font-size: var(--t-micro); font-weight: 400; line-height: 1.35; letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+/* Tags separados por comas (como .tags .tag:not(:last-of-type):after de TBI) */
+.news-tag { display: inline; color: inherit; text-decoration: none; }
+.news-tag:has(+ .news-tag)::after { content: ", "; }
+.news-tags__more { color: var(--c-meta); white-space: nowrap; }
+
+/* =========================================================================
+   PORTADA · 1. TITULAR Y FILTRO (la barra de Proyectos, centrada)
+   ========================================================================= */
+.news-page { padding-bottom: var(--case-gap); }
+.news-page__head { --page-head-gap: 120px; }
+@media (max-width: 809px) { .news-page__head { --page-head-gap: 56px; } }
+
+/* Temáticas: la barra de Proyectos (.projects-bar en css/proyectos.css),
+   centrada — texto --t-ui · 500, gris; la activa en negro y subrayada */
+
+.news-bar {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  margin-bottom: 56px;
+}
+.news-bar__cats {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px;
+  margin: 0; padding: 0; list-style: none;
+}
+.news-bar__btn {
+  font-size: var(--t-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  white-space: nowrap; color: var(--c-muted);
+  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  transition: color var(--dur-fast) linear, text-decoration-color var(--dur-fast) linear;
+}
+.news-bar__btn:hover, .news-bar__btn:focus-visible { color: var(--c-black); }
+.news-bar__btn[aria-pressed="true"] { color: var(--c-black); text-decoration-color: currentColor; }
+
+/* Con ?tag=…: el tag activo debajo, con aspa para quitarlo */
+.news-bar__tag {
+  display: flex; align-items: baseline; gap: 10px; margin: 0;
+  font-size: var(--t-ui); font-weight: 500; line-height: 1.2; color: var(--c-muted);
+}
+.news-bar__tag[hidden] { display: none; }
+/* El aspa, inline-block: no hereda el subrayado del tag */
+.news-bar__tag .material-symbols-outlined {
+  display: inline-block; margin-left: 4px; vertical-align: -0.15em;
+  font-size: 1.1em; line-height: 1; transition: transform var(--dur) var(--ease-out);
+}
+.news-bar__tag .news-bar__btn:hover .material-symbols-outlined { transform: rotate(90deg); }
+
+/* Cambio de filtro: fundido corto mientras se recompone (como .projects-stage) */
+.news-stage { transition: opacity var(--dur-fast) linear, transform var(--dur-fast) var(--ease-out); }
+.news-stage.is-swapping { opacity: 0; transform: translateY(12px); }
+
+.news-empty { font-size: var(--t-case-body); font-weight: 500; text-align: center; }
+.news-empty .news-bar__btn { font-size: inherit; color: var(--c-black); text-decoration-color: currentColor; }
+
+@media (max-width: 809px) {
+  .news-bar { margin-bottom: 40px; }
+  /* Temáticas en una fila con desplazamiento lateral, a sangre (como Proyectos) */
+  .news-bar__cats {
+    flex-wrap: nowrap; justify-content: flex-start; align-self: stretch;
+    overflow-x: auto; scrollbar-width: none;
+    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px;
+  }
+  .news-bar__cats::-webkit-scrollbar { display: none; }
+}
+
+/* =========================================================================
+   PORTADA · 2. REJILLA — 4 columnas (3 en tablet, 2 en móvil)
+   ========================================================================= */
+.news-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--news-gap); row-gap: 80px;
+}
+@media (max-width: 1199px) { .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 64px; } }
+@media (max-width: 809px)  { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+
+/* Tarjeta: columna flexible; los tags (margin-top: auto) bajan al pie */
+.news-thumb {
+  display: flex; flex-direction: column;
+  color: var(--c-black); text-decoration: none;
+}
+.news-thumb__media {
+  margin: 0; aspect-ratio: 1 / 1; overflow: hidden; /* noticias: siempre 1:1 */
+  background: var(--c-fill);
+}
+.news-thumb__media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+.news-thumb__cat {
+  margin-top: 16px;
+  /* La tipografía de los filtros (.news-bar__btn): --t-ui · 500, gris */
+  font-family: var(--font); font-size: var(--t-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  color: var(--c-muted);
+  transition: color var(--dur-fast) linear;
+}
+.news-thumb__title {
+  margin-top: 10px; padding-right: 24px;
+  font-family: var(--font); font-weight: 500;
+  font-size: clamp(21px, 1.65vw, 29px); line-height: 1.15; letter-spacing: var(--track-tight);
+  text-wrap: pretty;
+}
+.news-thumb__tags { margin-top: auto; padding-top: 16px; }
+
+/* Hover: la temática pasa a negro (como el hover de los filtros) y la imagen se acerca */
+.news-thumb:hover .news-thumb__cat, .news-thumb:focus-visible .news-thumb__cat { color: var(--c-black); }
+.news-thumb:hover .news-thumb__media img, .news-thumb:focus-visible .news-thumb__media img { transform: scale(1.05); }
+
+@media (max-width: 809px) {
+  .news-thumb__cat { margin-top: 10px; }
+  .news-thumb__title { margin-top: 6px; padding-right: 0; }
+  .news-thumb__tags { padding-top: 10px; }
+}
+
+/* =========================================================================
+   NOTICIA · 1. CABECERA — «← Noticias», filete y la fila de 12 columnas:
+   detalles (1–2) · titular (3–10) · tags (11–12)
+   ========================================================================= */
+/* Tablet: titular a todo el ancho; detalles y tags debajo, en dos mitades */
+
+/* =========================================================================
+   NOTICIA · 2. CUERPO — entradilla (2–11), imagen centrada y texto (4–9)
+   ========================================================================= *//* Primer párrafo sangrado (article:not(.interview) .body>p:first-of-type en TBI) */
+
+/* =========================================================================
+   NOTICIA · 3. CITA, SIGUIENTE Y MÁS NOTICIAS
+   ========================================================================= */.case-next__client { text-wrap: balance; }

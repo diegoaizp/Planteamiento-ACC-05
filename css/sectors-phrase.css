@@ -1,0 +1,60 @@
+/* =========================================================================
+   SECTORES · FRASE (home) — los sectores dentro de una frase a 62/600 con el
+   subrayado del manifiesto (.hl; en serif, cursiva como allí).
+   · Hover / foco en un sector: la página toma su tono claro (--page-tint), el
+     resto de sectores pasa a --c-muted y sobre la palabra aparece su gif de
+     logos, como los del manifiesto (.hl__gif).
+   · Táctil: el primer toque muestra el gif; el segundo abre el listado.
+   ========================================================================= */
+.sectors-phrase {
+  position: relative; padding: 120px var(--pad) 170px;   /* arriba: aire extra tras Proyectos */
+  background: var(--page-tint, var(--c-page));
+  transition: background-color var(--dur) var(--ease-out);
+}
+/* Frase centrada, más estrecha que el manifiesto: columnas 3–10 */
+.sectors-phrase__text {
+  position: relative; z-index: 1;
+  max-width: calc((100% - 11 * 40px) / 12 * 8 + 7 * 40px); margin-inline: auto;
+  text-align: center; text-wrap: balance;
+  font-size: var(--t-statement); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-statement);   /* antes 600 */
+}
+.sectors-phrase__word {
+  color: inherit; white-space: nowrap;
+  transition: color var(--dur-fast) linear;
+}
+.sectors-phrase.is-active .sectors-phrase__word { color: var(--c-muted); }
+.sectors-phrase.is-active .sectors-phrase__word.is-active { color: var(--c-black); }
+.sectors-phrase__word:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* ---- Gif de logos sobre la palabra ------------------------------------- */
+/* Tamaño, posición y entrada son los de .hl__gif del manifiesto (css/style.css).
+   Aquí solo el contenido: fondo profundo del par y logos en el claro
+   (--gif-bg / --gif-ink desde js/main.js). Corte seco entre logos. */
+.sectors-gif { background: var(--gif-bg); color: var(--gif-ink); }
+.sectors-gif__logo {
+  position: absolute; inset: 20% 22%;
+  background: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+          mask: var(--logo) center / contain no-repeat;
+  visibility: hidden;
+}
+.sectors-gif__logo.is-on { visibility: visible; }
+
+/* Pantallas de menos de 2000px: un poco más ancha, columnas 2–11 */
+@media (min-width: 1200px) and (max-width: 1999px) {
+  .sectors-phrase__text { max-width: calc((100% - 11 * 40px) / 12 * 10 + 9 * 40px); }
+}
+@media (max-width: 1199px) {
+  .sectors-phrase { padding: 100px var(--pad) 130px; }
+  .sectors-phrase__text { margin-left: 0; max-width: none; }
+}
+@media (max-width: 809px) {
+  .sectors-phrase { padding: 64px var(--pad) 100px; }
+  .sectors-phrase__text { line-height: 1.3; }
+  .sectors-phrase__word { white-space: normal; }
+}
+
+/* Aire entre Sectores y Noticias (home): 170 + 170 en desktop, 130 + 130 en tablet, 100 + 100 en móvil */
+.sectors-phrase ~ .news { padding-top: 170px; }
+@media (max-width: 1199px) { .sectors-phrase ~ .news { padding-top: 130px; } }
+@media (max-width: 809px) { .sectors-phrase ~ .news { padding-top: 100px; } }

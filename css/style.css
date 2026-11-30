@@ -1,0 +1,497 @@
+/* =========================================================================
+   ACC — Home y estilos globales
+   Componentes construidos sobre tokens.css
+   ========================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--c-black);
+  /* --page-tint (js): color de la paleta al hacer hover en el manifiesto. Lo comparten el
+     body y todas las secciones blancas, así no se nota el corte entre secciones */
+  background: var(--page-tint, var(--c-page));
+  transition: background-color var(--dur) var(--ease-out);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 3px; }
+[data-theme="dark"], .footer, .case-next, .lock-dialog { --focus-ring: var(--c-white); }
+[data-theme="light"] { --focus-ring: var(--c-black); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Lenis (smooth scroll) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* =========================================================================
+   LOADER
+   Los trazos A–C–C dibujan el logo, que luego se desliza a su sitio mientras
+   entran el reel y la navegación. El scroll nunca se bloquea durante la intro.
+   ========================================================================= */
+.logo-stroke { fill: none; stroke: var(--c-white); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.is-loading .logo-shape { opacity: 0; mask: url(#logo-loader-draw); }
+.is-loading [data-nav-item] { opacity: 0; }
+.is-loading .stage__video video { opacity: 0; }
+.is-loading .nav__logo { pointer-events: none; }
+
+/* =========================================================================
+   NAV — logo + botones blancos con forma (píldora · hexágono · rectángulo)
+   ========================================================================= */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 70;   /* por encima del menú (60) */
+  display: flex; align-items: center; justify-content: space-between;
+  /* --sbw (js/menu.js): ancho de la barra de scroll que desaparece al abrir el menú;
+     se compensa para que los botones no salten a la derecha */
+  padding: var(--nav-top) calc(var(--pad) + var(--sbw, 0px)) 0 var(--pad);
+  pointer-events: none;
+  --logo-c: var(--c-white);
+}
+.nav[data-theme="light"] { --logo-c: var(--c-black); }
+.nav > * { pointer-events: auto; }
+
+/* El logo arranca en el hero (js: transform) y se reduce con el scroll hasta aquí */
+.nav__logo {
+  display: block; width: 114px; color: var(--logo-c);
+  transform-origin: 0 0;
+  transition: color var(--dur) var(--ease-out);
+}
+.nav__logo svg { width: 100%; height: auto; overflow: visible; }
+
+.nav__links { display: flex; gap: 0; }   /* píldoras pegadas entre sí */
+/* Botón con forma (base): nav y botón «Desbloquear» de Proyectos */
+.shape-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: 46px; padding: 12px 14px;
+  font-size: var(--t-label); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
+  text-transform: uppercase; text-decoration: none;
+  /* Blancos sobre el hero; negros al salir de él (js: nav[data-zone]) */
+  color: var(--btn-ink, var(--c-black)); background: var(--btn-bg, var(--c-white));
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+.nav[data-zone="page"] { --btn-bg: var(--c-black); --btn-ink: var(--c-white); }
+.shape-btn:hover { transform: scale(1.08); }
+.shape-btn--pill { border-radius: 999px; }
+/* En la cabecera: tipo frase a --t-ui, sin escala en hover. La página actual va en
+   coral, cuadrada y subrayada (no se indica solo con color) */
+.nav .shape-btn { clip-path: none; border-radius: 99px; padding: 12px 16px; font-size: var(--t-ui); font-weight: 500; text-transform: none; }
+.nav .shape-btn:hover { transform: none; }
+.nav .shape-btn[aria-current="page"] {
+  border-radius: 0; background: var(--c-coral); color: var(--c-black);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em;
+}
+/* Fuera del hero, sobre secciones negras, un contorno blanco de 1px mantiene visibles los botones negros */
+.nav__links > li { transition: filter var(--dur) var(--ease-out); }
+.nav[data-zone="page"][data-theme="dark"] .nav__links > li,
+.nav[data-zone="page"][data-theme="dark"] .nav__burger {
+  filter: drop-shadow(1px 0 0 var(--c-white)) drop-shadow(-1px 0 0 var(--c-white)) drop-shadow(0 1px 0 var(--c-white)) drop-shadow(0 -1px 0 var(--c-white));
+}
+@media (max-width: 1023px) { .nav__logo { width: 74px; } }
+@media (max-width: 767px) { .nav__logo { width: 64px; } }
+
+/* Proyectos · Contacto · hamburguesa, igual en todos los tamaños. La hamburguesa
+   abre el menú (menu.css, fondo coral) y se transforma en «cerrar»: de círculo
+   blanco a cuadrado negro. Con el menú abierto, Proyectos y Contacto se ocultan. */
+.nav__actions { display: flex; align-items: center; }
+
+.nav .nav__burger {
+  position: relative; width: 46px; padding: 0;
+  /* 50% (no 99px) para que el paso a cuadrado se anime en todo su recorrido:
+     de 99px a 23px no cambiaría nada y el cambio se vería de golpe al final */
+  border-radius: 50%;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur) var(--ease-out),
+              color var(--dur) var(--ease-out), border-radius var(--dur) var(--ease-io), filter var(--dur) var(--ease-out);
+}
+/* Abierto: cuadrado negro con icono blanco (sobre el fondo coral del menú) */
+.nav .nav__burger[aria-expanded="true"] { border-radius: 0; background: var(--c-black); color: var(--c-white); }
+/* Con el menú abierto, Proyectos y Contacto se retiran hacia la hamburguesa
+   (que no se mueve: se ocultan sin sacarlos del flujo) */
+.nav__actions > nav {
+  transition: opacity var(--dur-fast) linear, transform var(--dur) var(--ease-out),
+              filter var(--dur) var(--ease-out), visibility 0s linear 0s;
+}
+body:has(.menu.is-open) .nav__actions > nav {
+  opacity: 0; transform: translateX(14px); filter: blur(8px); visibility: hidden; pointer-events: none;
+  transition: opacity var(--dur-fast) linear, transform var(--dur) var(--ease-out),
+              filter var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+}
+
+/* Con el menú abierto: botones blancos sobre negro, sin contorno; el logo de la nav
+   (que en el hero es grande) se oculta y manda el del menú */
+body:has(.menu.is-open) .nav { --btn-bg: var(--c-white); --btn-ink: var(--c-black); --focus-ring: var(--c-black); }
+body:has(.menu.is-open) .nav .nav__links > li,
+body:has(.menu.is-open) .nav .nav__burger { filter: none; }
+.nav .nav__logo { transition: color var(--dur) var(--ease-out), opacity var(--dur-fast) linear; }
+body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
+
+@media (max-width: 809px) {
+  .nav .shape-btn { height: 40px; padding: 10px 12px; }
+  .nav .nav__burger { width: 40px; padding: 0; border-radius: 50%; }
+  .nav .nav__burger[aria-expanded="true"] { border-radius: 0; }
+}
+
+/* =========================================================================
+   ESCENARIO — reel + frase sticky; el manifiesto entra por encima.
+   --hero-blur (js) desenfoca progresivamente; --fade (0/1, con transición)
+   apaga el vídeo y pasa el manifiesto de blanco a negro.
+   ========================================================================= */
+@property --fade { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.stage {
+  position: relative;
+  --fade: 0;
+  transition: --fade 550ms var(--ease-io);
+}
+.stage__sticky {
+  position: sticky; top: 0; z-index: 0;
+  height: 100vh; height: 100svh;
+  margin-bottom: -100vh; margin-bottom: -100svh;
+  overflow: hidden; pointer-events: none;
+}
+.stage__video { position: absolute; inset: 0; background: var(--c-black); opacity: calc(1 - var(--fade)); }
+.stage__video video {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.82) blur(var(--hero-blur, 0px));
+  transform-origin: center;
+}
+.stage__scrim { position: absolute; inset: 0; background: var(--c-scrim); }
+
+/* Espaciador del hero: 75% del alto para que el manifiesto entre antes sobre el reel
+   (empieza a asomar con el primer scroll, sin verse al cargar) */
+.hero { position: relative; z-index: 1; height: 75vh; height: 75svh; }
+@media (max-width: 809px) { .hero { height: 100vh; height: 100svh; } }
+
+/* Frase: centrada en vertical, alineada a la izquierda con su borde izquierdo en el
+   centro de la página y confinada a la mitad derecha. El cuerpo (--claim-fs, js/main.js)
+   es el mayor con el que «Cambian los comportamientos.», la frase más larga del carrusel,
+   cabe en una línea. La frase de cierre es más larga: salta a dos líneas (entre sus dos
+   partes, que nunca se parten) y sigue centrada. */
+.hero__claim {
+  position: absolute; left: 50vw; top: 50%; translate: 0 -50%;
+  color: var(--c-white);
+  width: calc(50vw - var(--pad));
+  font-size: var(--claim-fs, min(var(--t-claim), 3vw)); font-weight: 600; line-height: 1.2; letter-spacing: var(--track-ui);
+  white-space: normal; text-wrap: balance;
+  opacity: calc((1 - var(--fade)) * var(--claim-o, 1));
+  filter: blur(var(--claim-blur, 0px));
+}
+.claim__line { display: inline-grid; overflow: hidden; vertical-align: top; }
+.claim__slot { grid-area: 1 / 1; white-space: nowrap; }
+/* Carrusel continuo: acelera al salir y frena con ease al llegar (easeInOutQuart) */
+.claim__w { display: inline-block; transition: transform var(--claim-dur, 520ms) var(--ease-quart); }
+.claim__slot.is-below .claim__w { transform: translateY(calc(var(--h, 1.2em) * 1.05)); }
+.claim__slot.is-above .claim__w { transform: translateY(calc(var(--h, 1.2em) * -1.05)); }
+
+@media (max-width: 1199px) {
+  .hero__claim {
+    left: var(--pad); top: calc(50% + 16px); translate: none;
+    width: auto; font-size: min(var(--t-claim), 9.5vw); white-space: normal;
+  }
+  .claim__line { display: grid; }
+  .claim__slot { white-space: normal; }
+}
+
+/* =========================================================================
+   MANIFIESTO — palabras clave subrayadas; en hover aparece su gif encima
+   ========================================================================= */
+.statement {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 160px 160px;
+  color: color-mix(in srgb, var(--c-black) calc(var(--txt, var(--fade)) * 100%), var(--c-white));
+  /* Fondo transparente: se ve el del body (blanco o --page-tint en hover) */
+}
+.statement__text {
+  max-width: 1120px; text-align: center; text-wrap: balance;
+  font-size: var(--t-statement); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-statement);   /* antes 600 */
+}
+.hl {
+  position: relative; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em;
+}
+.hl:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 4px; }
+.hl__gif {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  width: 3.4em; aspect-ratio: 3 / 2; overflow: hidden;
+  translate: -50% -50%; scale: 0.6; opacity: 0;
+  transition: opacity var(--dur-fast) linear, scale var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.hl__gif img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.hl__gif img.is-active { opacity: 1; }
+.hl__gif video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hl:hover .hl__gif, .hl:focus-visible .hl__gif, .hl.is-on .hl__gif { opacity: 1; scale: 1; }
+
+@media (max-width: 1199px) { .statement { padding: 160px var(--pad); } }
+@media (max-width: 809px)  { .statement { min-height: 0; padding: 48px var(--pad) 120px; } .statement__text { line-height: 1.3; } }
+
+/* =========================================================================
+   TÍTULO DE SECCIÓN (108 / 700 / MAYÚSCULAS)
+   ========================================================================= */
+.section-title {
+  font-size: var(--t-section); font-weight: 700; line-height: 1.1;
+  text-transform: uppercase; text-align: center;
+}
+/* =========================================================================
+   TARJETA — imagen + textos; hover = zoom suave de la imagen
+   ========================================================================= */
+.card { display: block; text-decoration: none; color: inherit; }
+.card__media { position: relative; overflow: hidden; background: var(--c-fill); aspect-ratio: var(--ratio, 503 / 437); }
+.card__media > img, .card__media > video {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+.card:hover .card__media > img, .card:hover .card__media > video,
+.card:focus-visible .card__media > img, .card:focus-visible .card__media > video { transform: scale(1.05); }
+.card__meta { margin-top: 10px; }
+.card__title { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; }
+/* Proyecto: mismo tamaño y peso que el cliente, solo cambia el color */
+.card__project { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; color: var(--c-meta); }
+.card__tag { font-size: var(--t-tag); font-weight: 400; line-height: 1.6; color: var(--c-meta); }
+/* Proyectos (home y página de Proyectos): marca y título en un peso más gordo.
+   Las noticias mantienen 500. */
+.work .card__title, .work .card__project { font-weight: var(--w-project); }
+
+/* =========================================================================
+   CASOS — título sticky + grid de casos
+   ========================================================================= */
+.work {
+  position: relative; padding: 200px var(--pad) 240px;
+  background: var(--page-tint, var(--c-page));
+  transition: background-color var(--dur) var(--ease-out);
+}
+.work__title { position: sticky; top: var(--sticky-title-top); z-index: 3; pointer-events: none; }
+.work__grid {
+  position: relative; z-index: 1; margin-top: 160px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 40px; row-gap: var(--row-gap); align-items: start;
+}
+.work__grid .card { grid-column: span var(--span, 4); }
+
+/* =========================================================================
+   TITULAR DE PÁGINA INTERIOR (Proyectos, Nosotros) — sticky en su propia
+   posición (top = padding superior de la página) y confinado en .page-head:
+   no se mueve mientras lo siguiente sube por el hueco (::after) y, cuando lo
+   alcanza, lo arrastra hacia arriba. Cada página fija su --page-head-gap.
+   ========================================================================= */
+.page-head { --page-head-top: 200px; --page-head-gap: 120px; }
+.page-head > .section-title { position: sticky; top: var(--page-head-top); z-index: 3; pointer-events: none; }
+.page-head::after { content: ""; display: block; height: var(--page-head-gap); }
+@media (max-width: 809px) { .page-head { --page-head-top: 120px; } }
+/* Home: «Proyectos» se queda fijo y el grid lo arrastra; el hueco lo da --page-head-gap */
+.work__head { --page-head-top: var(--sticky-title-top); --page-head-gap: 220px; }
+.work .work__head + .work__grid { margin-top: 0; }
+@media (max-width: 809px) { .work__head { --page-head-gap: 120px; } }
+@media (max-width: 809px) {
+  .work { padding: 120px var(--pad) 160px; }
+  .work__grid { grid-template-columns: 1fr; margin-top: 80px; }
+  .work__grid .card { grid-column: auto; }
+}
+
+/* Home y Proyectos — 3 columnas iguales (2 en tablet, 1 en móvil). La variedad la dan
+   los formatos de imagen (--ratio: 3/2 horizontal · 1/1 cuadrado · 3/4 vertical) y el
+   parallax: cada tarjeta se desplaza a su velocidad (--py, lo calcula el js) */
+.work__grid--cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work__grid--cases .card { grid-column: auto; translate: 0 var(--py, 0px); }
+@media (max-width: 1199px) { .work__grid--cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 809px) {
+  .work__grid--cases { grid-template-columns: 1fr; }
+  .work__grid--cases .card { translate: none; }
+}
+
+/* CTA circular · coral ACC
+   La caja (220 px) marca dónde parte el texto; el círculo trasero es más
+   pequeño (--circle-size) y centrado, así que el texto puede desbordarlo. */
+.circle-btn {
+  --circle-size: 130px;
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 220px; height: 220px; margin: 140px auto 0; padding: 0 20px; text-align: center;
+  font-size: var(--t-h3); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-tight);
+  color: var(--c-black); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+.circle-btn::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: var(--circle-size); height: var(--circle-size);
+  border-radius: 50%; background: var(--c-coral);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.circle-btn:hover::before { transform: scale(1.08); }
+/* Con ratón: el círculo nace al entrar en su zona (del final del grid / bloque
+   de encima al final de la sección; la marca core.js con .is-near) y crece
+   hasta su tamaño; fuera no se ve. Sin js, en táctil y con «reducir
+   movimiento» se queda siempre visible (core.js no pone .has-circle-zone). */
+.has-circle-zone .circle-btn::before { transform: scale(0); }
+.has-circle-zone .circle-btn.is-near::before,
+.has-circle-zone .circle-btn:focus-visible::before { transform: scale(1); }
+.has-circle-zone .circle-btn:hover::before { transform: scale(1.08); }
+.circle-btn span { position: relative; }
+/* El botón pasa por encima del titular sticky «Proyectos» (z-index 3) cuando se cruzan */
+.work .circle-btn { z-index: 4; }
+@media (max-width: 809px) { .circle-btn { --circle-size: 110px; width: 180px; height: 180px; margin-top: 96px; } }
+
+/* =========================================================================
+   SECTORES (home) — titular sticky; la frase vive en css/sectors-phrase.css
+   ========================================================================= */
+.sectors__head { --page-head-top: var(--sticky-title-top); --page-head-gap: 160px; }
+@media (max-width: 809px) { .sectors__head { --page-head-gap: 80px; } }
+
+/* =========================================================================
+   NOTICIAS — fondo rosa de acento ACC
+   ========================================================================= */
+.news { padding: 200px var(--pad); background: var(--page-tint, var(--c-page)); color: var(--c-black);
+  transition: background-color var(--dur) var(--ease-out); }
+.news .circle-btn::before { background: var(--c-green); }
+.news__head { --page-head-top: var(--sticky-title-top); --page-head-gap: 220px; }
+.news__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+/* Noticias: imagen siempre 1:1 (home, «Más noticias» y rejilla de noticias.html) */
+.news .card__media { --ratio: 1 / 1; background: var(--c-fill); }
+.news .card__tag { color: var(--c-muted); }
+/* Menos tarjetas cuanto más estrecha la pantalla, siempre en una sola fila
+   completa: 5 → 4 (<1440) → 3 (<1200) → 2 apiladas (móvil) */
+@media (max-width: 1439px) { .news__grid { grid-template-columns: repeat(4, 1fr); }
+  .news__grid > :nth-child(n+5) { display: none; } }
+@media (max-width: 1199px) { .news__grid { grid-template-columns: repeat(3, 1fr); }
+  .news__grid > :nth-child(n+4) { display: none; } }
+@media (max-width: 809px)  { .news { padding: 120px var(--pad); } .news__grid { grid-template-columns: 1fr; row-gap: 56px; }
+  .news__grid > :nth-child(n+3) { display: none; }
+  .news__head { --page-head-gap: 120px; } }
+
+/* =========================================================================
+   FRANJA NEWSLETTER (coral, marquee con estrella)
+   ========================================================================= */
+.strip {
+  display: flex; align-items: center; height: var(--strip-h); overflow: hidden;
+  background: var(--c-coral); color: var(--c-black); text-decoration: none;
+}
+.strip__track { display: flex; will-change: transform; }
+.strip__group { display: flex; align-items: center; }
+.strip__item {
+  display: inline-flex; align-items: center; padding-right: 35px;
+  font-size: var(--t-marquee); font-weight: 400; line-height: 1; white-space: nowrap;
+}
+.strip__item strong { font-weight: 600; margin-left: 0.3em; text-transform: uppercase; }
+/* Logo «Radar Creativo» (assets/brand/radar-creativo.svg) como máscara: toma el color del texto
+   y mide lo mismo que las mayúsculas (alto de caja ≈ 0.72em) */
+.strip__logo {
+  --radar-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1164 132'%3E%3Cpath d='M0.358093 2.24609H55.9897C85.1781 2.24609 101.339 15.2985 101.339 39.558C101.339 58.1265 90.6879 70.0717 73.9839 74.6653L107.033 129.808H84.8192L53.6034 77.7925H20.0013V129.808H0.358093V2.24609ZM54.1563 61.2536C70.8604 61.2536 80.9584 55.5529 80.9584 40.1115C80.9584 24.6701 70.8604 18.7849 54.1563 18.7849H20.0013V61.2439H54.1466L54.1563 61.2536ZM175.149 129.817V115.667C167.99 126.874 155.137 131.478 141.731 131.478C125.212 131.478 111.069 122.66 111.069 105.373C111.069 89.1935 123.737 80.7444 140.257 77.8018L174.043 72.1011V68.2456C174.043 56.3004 165.235 51.7068 152.926 51.7068C140.616 51.7068 133.651 56.6694 132.914 66.0411H114.192C115.114 46.5597 131.818 37.3628 152.935 37.3628C177.167 37.3628 192.038 47.4725 192.038 70.0811V129.817H175.149ZM174.043 91.5825V85.8818L145.582 90.6599C134.379 92.6799 129.237 97.089 129.237 105.179C129.237 112.346 135.116 117.124 145.757 117.124C159.89 117.124 174.034 109.034 174.034 91.5728L174.043 91.5825ZM279.428 51.5129V2.24609H297.791V129.808H280.165V116.94C273.559 126.496 262.724 131.459 249.318 131.459C227.289 131.459 208.926 114.551 208.926 84.5906C208.926 54.6303 227.104 37.3535 249.687 37.3535C261.987 37.3535 272.269 41.947 279.428 51.5032V51.5129ZM228.21 84.6003C228.21 102.615 237.387 116.581 254.469 116.581C271.551 116.581 280.544 102.615 280.544 84.6003C280.544 66.5853 271.367 52.4355 254.469 52.4355C237.571 52.4355 228.21 66.4008 228.21 84.6003ZM373.434 129.817V115.667C366.275 126.874 353.422 131.478 340.016 131.478C323.497 131.478 309.353 122.66 309.353 105.373C309.353 89.1935 322.022 80.7444 338.542 77.8018L372.328 72.1011V68.2456C372.328 56.3004 363.52 51.7068 351.211 51.7068C338.901 51.7068 331.936 56.6694 331.199 66.0411H312.467C313.389 46.5597 330.093 37.3628 351.211 37.3628C375.442 37.3628 390.313 47.4725 390.313 70.0811V129.817H373.424H373.434ZM372.338 91.5825V85.8818L343.877 90.6599C332.673 92.6799 327.532 97.089 327.532 105.179C327.532 112.346 333.41 117.124 344.061 117.124C358.195 117.124 372.338 109.034 372.338 91.5728V91.5825ZM463.395 56.1057C460.272 55.9212 457.333 55.9212 454.587 55.9212C440.27 55.9212 429.434 65.4774 429.434 82.3852V129.807H410.887V39.1978H428.513V56.8438C434.391 43.2379 445.77 37.5469 458.438 37.5469C459.544 37.5469 461.009 37.5469 463.395 37.7314V56.1154V56.1057ZM570.804 114.919C588.982 114.919 603.116 103.528 606.424 85.8817H627.173C623.681 114.375 600.914 131.837 570.804 131.837C533.904 131.837 509.119 105.548 509.119 66.0312C509.119 26.5148 533.904 0.225586 570.804 0.225586C600.914 0.225586 623.681 17.687 627.173 46.1808H606.424C603.116 28.5348 588.982 17.1334 570.804 17.1334C547.3 17.1334 529.859 36.2458 529.859 66.0312C529.859 95.8166 547.3 114.929 570.804 114.929V114.919ZM696.21 56.1057C693.087 55.9212 690.147 55.9212 687.402 55.9212C673.084 55.9212 662.249 65.4774 662.249 82.3852V129.807H643.702V39.1978H661.328V56.8438C667.206 43.2379 678.585 37.5469 691.253 37.5469C692.359 37.5469 693.824 37.5469 696.21 37.7314V56.1154V56.1057ZM741.191 37.353C767.265 37.353 784.707 53.7073 784.707 83.8521V90.1063H715.31C715.863 104.072 725.04 116.939 740.832 116.939C752.036 116.939 761.212 111.608 764.151 101.498H783.242C779.206 121.348 762.124 131.458 741.016 131.458C715.679 131.458 696.404 114.366 696.404 84.4056C696.404 54.4454 714.583 37.353 741.2 37.353H741.191ZM765.975 76.5101C765.238 61.0687 754.956 51.697 741.559 51.697C727.426 51.697 717.512 61.6223 715.485 76.5101H765.975ZM860.893 129.817V115.667C853.735 126.874 840.882 131.478 827.476 131.478C810.956 131.478 796.813 122.66 796.813 105.373C796.813 89.1935 809.482 80.7444 826.001 77.8018L859.788 72.1011V68.2456C859.788 56.3004 850.98 51.7068 838.67 51.7068C826.36 51.7068 819.395 56.6694 818.658 66.0411H799.927C800.848 46.5597 817.552 37.3628 838.67 37.3628C862.901 37.3628 877.772 47.4725 877.772 70.0811V129.817H860.884H860.893ZM859.797 91.5825V85.8818L831.336 90.6599C820.133 92.6799 814.991 97.089 814.991 105.179C814.991 112.346 820.87 117.124 831.521 117.124C845.654 117.124 859.797 109.034 859.797 91.5728V91.5825ZM884.581 39.1981H899.452V15.667H917.446V39.1981H942.415V54.8241H917.446V98.9341C917.446 109.413 920.754 114.929 929.931 114.929C933.966 114.929 938.38 114.375 942.415 113.463V129.273C936.905 130.555 930.668 131.109 925.158 131.109C908.085 131.109 899.083 121.183 899.083 102.984V54.8241H884.581V39.1981ZM950.864 5.00391H972.35V23.5724H950.864V5.00391ZM970.876 39.1984V129.817H952.329V39.1984H970.876ZM1024.07 131.283C1017.63 131.283 1011.86 130.167 1006.75 127.923C1001.64 125.68 997.455 122.718 994.215 119.027C990.975 115.337 988.288 110.928 986.164 105.81C984.03 100.692 982.526 95.4283 981.653 90.0287C980.78 84.6291 980.344 78.9186 980.344 72.9072V38.5962H998.183V72.9072C998.183 99.9248 1006.82 113.434 1024.08 113.434C1031.84 113.434 1038.17 109.102 1043.08 100.44C1034.04 98.9051 1026.78 94.7388 1021.31 87.9601C1015.83 81.1717 1013.09 73.15 1013.09 63.8851C1013.09 58.9808 1014.17 54.4649 1016.32 50.3472C1018.48 46.2295 1021.53 42.9373 1025.5 40.4608C1029.47 37.9843 1033.94 36.751 1038.92 36.751C1042.68 36.751 1046.15 37.4211 1049.35 38.771C1052.54 40.1112 1055.27 41.937 1057.5 44.2483C1059.74 46.55 1061.64 49.2206 1063.22 52.2507C1064.8 55.2807 1065.96 58.4855 1066.71 61.8554C1067.45 65.2253 1067.82 68.6632 1067.82 72.1594C1067.82 76.5587 1067.42 81.0066 1066.64 85.5031C1065.85 90.0093 1064.7 94.4863 1063.18 98.9439C1061.67 103.402 1059.67 107.568 1057.21 111.423C1054.74 115.289 1051.94 118.707 1048.84 121.698C1045.72 124.689 1042.04 127.03 1037.78 128.739C1033.52 130.448 1028.95 131.303 1024.09 131.303L1024.07 131.283ZM1039.03 54.5329C1036.47 54.5329 1034.48 55.4263 1033.06 57.223C1031.63 59.0196 1030.91 61.2339 1030.91 63.8851C1030.91 69.5664 1032.53 74.1211 1035.77 77.5493C1039.01 80.9872 1043.43 82.9392 1049 83.4054C1049.77 78.8798 1050.16 75.1214 1050.16 72.14C1050.16 70.2656 1049.97 68.3719 1049.61 66.4781C1049.26 64.5746 1048.67 62.7003 1047.89 60.8454C1047.1 58.9905 1045.94 57.4755 1044.4 56.3004C1042.87 55.1253 1041.08 54.5426 1039.03 54.5426V54.5329ZM1072.76 84.5999C1072.76 55.3778 1091.31 37.3628 1118.11 37.3628C1144.91 37.3628 1163.64 55.3778 1163.64 84.5999C1163.64 113.822 1145.09 131.468 1118.11 131.468C1091.12 131.468 1072.76 113.822 1072.76 84.5999ZM1144.37 84.5999C1144.37 66.4004 1135.19 52.4352 1118.11 52.4352C1101.03 52.4352 1092.03 66.4004 1092.03 84.5999C1092.03 102.799 1101.21 116.58 1118.11 116.58C1135.01 116.58 1144.37 102.615 1144.37 84.5999Z'/%3E%3C/svg%3E");
+  display: inline-block; height: 0.72em; aspect-ratio: 1164 / 132; margin-left: 0.3em; flex: none;
+  background: currentColor;
+  -webkit-mask: var(--radar-logo) center / contain no-repeat;
+          mask: var(--radar-logo) center / contain no-repeat;
+}
+/* Estrella de 8 rayos (Noun Project · Mol Media) que gira sin parar, del alto de la tipografía (1em), en sentido antihorario */
+.strip__dot {
+  width: 1em; height: 1em; font-size: var(--t-marquee); margin-right: 35px; flex: none; background: var(--c-black);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6.15 6.6 88 88'%3E%3Cpath d='m48.305 51.375-35.668 5.4844c-3.4531 0-6.2539-2.8008-6.2539-6.2539 0-3.4492 2.8008-6.2539 6.2539-6.2539l35.668 5.4883-29.102-21.34c-2.4414-2.4414-2.4414-6.4023 0-8.8438 2.4414-2.4375 6.4023-2.4375 8.8438 0l21.336 29.102-5.4844-35.668c0-3.4492 2.8008-6.25 6.2539-6.25 3.4492 0 6.25 2.8008 6.25 6.25l-5.4844 35.668 21.34-29.102c2.4414-2.4375 6.4023-2.4375 8.8438 0 2.4375 2.4414 2.4375 6.4023 0 8.8438l-29.102 21.34 35.668-5.4883c3.4492 0 6.25 2.8047 6.25 6.2539 0 3.4531-2.8008 6.2539-6.25 6.2539l-35.668-5.4844 29.102 21.336c2.4375 2.4414 2.4375 6.4023 0 8.8438-2.4414 2.4414-6.4023 2.4414-8.8438 0l-21.34-29.102 5.4844 35.668c0 3.4531-2.8008 6.2539-6.25 6.2539-3.4531 0-6.2539-2.8008-6.2539-6.2539l5.4844-35.668-21.336 29.102c-2.4414 2.4414-6.4023 2.4414-8.8438 0-2.4414-2.4414-2.4414-6.4023 0-8.8438z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6.15 6.6 88 88'%3E%3Cpath d='m48.305 51.375-35.668 5.4844c-3.4531 0-6.2539-2.8008-6.2539-6.2539 0-3.4492 2.8008-6.2539 6.2539-6.2539l35.668 5.4883-29.102-21.34c-2.4414-2.4414-2.4414-6.4023 0-8.8438 2.4414-2.4375 6.4023-2.4375 8.8438 0l21.336 29.102-5.4844-35.668c0-3.4492 2.8008-6.25 6.2539-6.25 3.4492 0 6.25 2.8008 6.25 6.25l-5.4844 35.668 21.34-29.102c2.4414-2.4375 6.4023-2.4375 8.8438 0 2.4375 2.4414 2.4375 6.4023 0 8.8438l-29.102 21.34 35.668-5.4883c3.4492 0 6.25 2.8047 6.25 6.2539 0 3.4531-2.8008 6.2539-6.25 6.2539l-35.668-5.4844 29.102 21.336c2.4375 2.4414 2.4375 6.4023 0 8.8438-2.4414 2.4414-6.4023 2.4414-8.8438 0l-21.34-29.102 5.4844 35.668c0 3.4531-2.8008 6.2539-6.25 6.2539-3.4531 0-6.2539-2.8008-6.2539-6.2539l5.4844-35.668-21.336 29.102c-2.4414 2.4414-6.4023 2.4414-8.8438 0-2.4414-2.4414-2.4414-6.4023 0-8.8438z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  animation: strip-spin 4s linear infinite;
+}
+@keyframes strip-spin { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .strip__dot { animation: none; } }
+
+/* =========================================================================
+   FOOTER — compacto
+   ========================================================================= */
+.footer {
+  display: flex; flex-direction: column; gap: 72px;
+  padding: 80px var(--pad) var(--pad);
+  background: var(--c-black); color: var(--c-white);
+  font-size: var(--t-body); line-height: 1.6;
+}
+.footer__cols { display: flex; gap: 120px; flex-wrap: wrap; }
+.footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.footer__pill {
+  display: inline-block; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px;
+  line-height: 1.5;
+}
+.footer__col a { text-decoration: underline; text-underline-offset: 2px; }
+.footer__col p { margin: 0; }
+/* Certificaciones y partners oficiales (PNG blancos sobre transparente, sin invert).
+   Asociadas al bloque Grupo ACC (.footer__group): una sola línea bajo su logo. */
+.footer__certs {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 20px;
+  margin-top: 8px;
+}
+.footer__cert {
+  display: block; flex: none; height: 22px; width: auto; object-fit: contain; opacity: 0.85;
+  transition: opacity var(--dur-fast);
+}
+.footer__cert--seal { height: 30px; }
+.footer__cert--lockup { height: 27px; }
+.footer__cert-link {
+  display: inline-flex; align-items: center; text-decoration: none;
+}
+.footer__cert-link:hover .footer__cert,
+.footer__cert-link:focus-visible .footer__cert { opacity: 1; }
+.footer__cert-link:focus-visible { outline: 2px solid var(--c-white); outline-offset: 4px; }
+/* Opciones de previsualización */
+.footer__options { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-top: -32px; font-size: var(--t-micro); line-height: 1.4; }
+.footer__options-btn { background: none; border: 0; padding: 0; color: var(--c-meta-inv); font: inherit; cursor: pointer; transition: color var(--dur-fast); }
+.footer__options-btn:hover, .footer__options-btn:focus-visible { color: var(--c-white); }
+.footer__options-panel { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--c-white); }
+.footer__options-panel label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.footer__options-panel[hidden] { display: none; }
+.footer__options-panel input { accent-color: var(--c-white); margin: 0; }
+.footer__options-group { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: 0 0 6px; padding: 0; border: 0; min-width: 0; }
+.footer__options-group legend { float: left; width: 100%; padding: 0; margin-bottom: 2px; text-align: right; color: var(--c-meta-inv); }
+/* Acceso directo a index-2.html: píldora con contorno, se rellena en hover */@media (max-width: 809px) {
+  .footer__options { align-items: flex-start; margin-top: -24px; }
+  .footer__options-panel, .footer__options-group { align-items: flex-start; }
+  .footer__options-group legend { text-align: left; }
+}
+.footer__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
+.footer__group { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
+/* Ajuste óptico: a 22.9 / 18.75 px el claim ocupa el mismo ancho que el logo de Grupo ACC (220 / 180 px) */
+.footer__group > img { display: block; width: 220px; height: auto; }
+.footer__logo { display: block; width: 180px; }   /* header: 114px */
+.footer__logo img { display: block; width: 100%; height: auto; }
+.footer__logo.footer__logo--meta { position: relative; width: min(15vw, 45vh); }
+.footer__logo--meta canvas { position: absolute; width: 121.0526%; height: 163.1579%; left: -10.5263%; top: -31.57895%; pointer-events: none; }
+.footer__logo--meta.metalogo-ready img { visibility: hidden; }
+.footer__credits { text-align: right; }
+@media (max-width: 809px) {
+  .footer { padding-top: 64px; gap: 56px; font-size: var(--t-small); }
+  .footer__cols { gap: 40px; }
+  .footer__certs { gap: 14px; justify-content: flex-start; }
+  .footer__cert { height: 18px; }
+  .footer__cert--seal { height: 25px; }
+  .footer__cert--lockup { height: 22px; }
+  .footer__credits { text-align: left; }
+  .footer__group { margin-left: 0; align-items: flex-start; text-align: left; }
+  .footer__group > img { width: 180px; }
+  .footer__logo { width: 150px; }
+}
+
+/* =========================================================================
+   Reveal
+   ========================================================================= */
+[data-reveal] { opacity: 0; transform: translateY(var(--reveal-y, 40px)); transition: opacity var(--dur-slower) var(--ease-out), transform var(--dur-slower) var(--ease-out); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* =========================================================================
+   TARJETAS DE PROYECTO · móvil: cliente + proyecto a 24 px (home y Proyectos)
+   ========================================================================= */
+@media (max-width: 809px) {
+  .work .card__title, .work .card__project { font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: var(--track-tight); }
+  .work .card__meta { margin-top: 14px; }
+  .work .card__project { font-weight: 500; }
+}
+
+/* Titulares de página (data-title-fusion) · fusión de contornos bajo el puntero,
+   como la frase del hero de la home (js/title-fusion.js envuelve el texto en este span) */
+.title-fusion__shift { display: inline-block; }

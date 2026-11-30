@@ -1,0 +1,148 @@
+/* =========================================================================
+   TIPOGRAFÍA SECUNDARIA · serif de --font-display (Nib Pro, DaVinci o Editorial Old)
+   Siempre activa: cada página lleva html[data-typo="serif"].
+   Un solo nivel de reglas: cada pieza declara aquí su resultado final.
+   · Titulares grandes  → peso --serif-title-weight (300) · interletrado --serif-track
+   · Piezas de interfaz → peso 400 (botón circular, franja, palabras .hl)
+   Ajustes rápidos: las variables de este primer bloque.
+   ========================================================================= */
+html[data-typo="serif"] {
+  --serif-title: 1.5;          /* × titulares de sección y de bloque */
+  --serif-big:   1.25;         /* × nombres de servicio, valores, fases */
+  --serif-head:  1.08;         /* × extra de todos los titulares serif (1 = sin extra) */
+  --serif-title-weight: 300;   /* Light si la fuente lo tiene (Nib Pro lo sirve en Regular) */
+  --serif-track: -0.04em;      /* interletrado de titulares (js/main.js lo replica en fitClaim) */
+  --t-claim: 130px;            /* tope del claim del hero (js/main.js ajusta al ancho) */
+  /* Titulares de página y de sección de la home: 126 px a 1728 px de ancho */
+  --title-fluid: calc(100vw * 126 / 1728);
+  --home-title: 0.75;          /* × titulares de la home en móvil */
+}
+
+/* Interletrado base de la sans, de especificidad 0: solo afecta a lo que no
+   declara el suyo (manifiesto, párrafos…) */
+:where(html[data-typo="serif"]) :where(body, body *) { letter-spacing: var(--track-tight); }
+
+/* ---- Familia serif ------------------------------------------------------ */
+html[data-typo="serif"] :is(
+  .section-title, .hero__claim, .case-hero__client, .case-block__label,
+  .about-value__title, .sub-step__title, .tal-job__title,
+  .circle-btn, .strip__item
+) { font-family: var(--font-display); }
+/* Tipo frase en los titulares que en sans iban en mayúsculas */
+html[data-typo="serif"] :is(.section-title, .case-hero__client, .case-block__label) { text-transform: none; }
+
+/* Titulares grandes: Light y --serif-track */
+html[data-typo="serif"] :is(
+  .section-title, .hero__claim, .case-hero__client, .case-block__label,
+  .about-value__title, .sub-step__title, .tal-job__title
+) { font-weight: var(--serif-title-weight); letter-spacing: var(--serif-track); }
+/* La frase del hero y el nombre del cliente van partidos en spans (palabras / letras) */
+html[data-typo="serif"] :is(.hero__claim, .case-hero__client) * { letter-spacing: inherit; }
+
+/* Piezas de interfaz en serif: Regular */
+html[data-typo="serif"] :is(.circle-btn, .strip__item) { font-weight: 400; letter-spacing: -0.022em; }
+
+/* ---- Tamaños · escritorio ---------------------------------------------- */
+html[data-typo="serif"] .section-title {
+  font-size: calc(var(--t-section) * var(--serif-title) * var(--serif-head)); line-height: 0.85;
+}
+html[data-typo="serif"] .about-value__title {
+  font-size: calc(var(--t-list) * var(--serif-big) * var(--serif-head)); line-height: 0.95;
+}
+html[data-typo="serif"] .sub-step__title {
+  font-size: calc(var(--t-case-title) * var(--serif-big) * var(--serif-head)); line-height: 0.95;
+}
+html[data-typo="serif"] .tal-job__title { font-size: calc(var(--t-value) * 1.2 * var(--serif-head)); line-height: 0.95; }
+html[data-typo="serif"] .case-block__label {   /* «El reto», «La solución»… */
+  font-size: calc(var(--t-label) * 2.6 * var(--serif-head)); line-height: 0.95;
+}
+html[data-typo="serif"] .case-hero__client { line-height: 0.85; }
+/* Descriptivo bajo el nombre del cliente («Refinar una identidad…»), en sans */
+html[data-typo="serif"] .case-hero__headline {
+  font-size: calc(var(--t-case-head) * 0.9); line-height: 0.9; letter-spacing: -0.03em;
+}
+
+/* Hero de la home: js/main.js (fitClaim) ajusta el cuerpo al ancho disponible */
+html[data-typo="serif"] .hero__claim { line-height: 1.05; }
+/* La máscara de cada línea (overflow: hidden) recortaba ascendentes y descendentes:
+   aire alrededor compensado con margen negativo. --h es el alto provisional de la
+   línea hasta que js/main.js lo mide (la frase no asoma mientras se dibuja el logo) */
+html[data-typo="serif"] .claim__line {
+  padding: 0.16em 0.06em 0.22em; margin: -0.16em -0.06em -0.22em;
+  --h: 1.5em;
+}
+
+/* Botones circulares y franja «Radar creativo» */
+html[data-typo="serif"] .circle-btn {
+  font-size: calc(var(--t-h3) * 1.4); line-height: 1.05; letter-spacing: -0.015em;
+}
+html[data-typo="serif"] .strip__item { font-size: calc(var(--t-marquee) * 1.3); }
+html[data-typo="serif"] .strip__item strong {
+  font-family: var(--font); font-weight: 400; font-style: normal; text-transform: none;
+  font-size: var(--hl-sans-scale);
+}
+
+/* ---- Palabras destacadas: Scto Grotesk A en redonda ----------------------
+   .hl (manifiesto, sectores, intros de página, citas), franja «Radar creativo» y
+   <em> de los textos en serif de Grupo v2 / v3. Peso e interletrado, los del texto.
+   Dentro de un texto en serif, la sans sube a --hl-sans-scale para igualar la altura
+   de x (Editorial New 0.530 / Scto Grotesk A 0.491 ≈ 1.08); en texto sans, 1em. */
+html[data-typo="serif"] {
+  --hl-sans-scale: 1.08em;
+  --hl-track: -0.05em;   /* interletrado de las palabras destacadas (.hl); antes -0.01em */
+}
+/* Con otra sans (opción «Sans»), la misma igualación: DM Sans 0.504 → 1.05; General Sans 0.527 → 1 */
+html[data-typo="serif"][data-sans="dm"]      { --hl-sans-scale: 1.05em; }
+html[data-typo="serif"][data-sans="general"] { --hl-sans-scale: 1em; }
+html[data-typo="serif"] .hl { font-family: var(--font); font-style: normal; font-size: 1em; letter-spacing: var(--hl-track); }
+html[data-typo="serif"] :is(
+  .statement__text, .sectors-phrase__text, .about-change__quote
+) .hl { font-size: var(--hl-sans-scale); }
+
+/* ---- Tamaños · tablet y móvil (en vw, para que llenen el ancho) -------- */
+@media (min-width: 810px) {
+  /* js/caso.js lo reduce con scale() si no cabe */
+  html[data-typo="serif"] .case-hero__client { font-size: calc(clamp(64px, 14vw, 240px) * var(--serif-head)); }
+}
+@media (max-width: 1199px) {
+  html[data-typo="serif"] .section-title { font-size: calc(17vw * var(--serif-head)); line-height: 0.84; }
+  html[data-typo="serif"] .hero__claim { font-size: calc(12vw * var(--serif-head)); line-height: 1.02; }
+  html[data-typo="serif"] .case-block__label { font-size: calc(9vw * var(--serif-head)); }
+  html[data-typo="serif"] .about-value__title { font-size: calc(9vw * var(--serif-head)); }
+}
+@media (max-width: 809px) {
+  html[data-typo="serif"] .section-title { font-size: calc(25vw * var(--serif-head)); line-height: 0.82; }
+  html[data-typo="serif"] .sub-head .section-title { font-size: calc(19vw * var(--serif-head)); }
+  html[data-typo="serif"] .hero__claim { font-size: calc(13.5vw * var(--serif-head)); line-height: 1.02; }
+  html[data-typo="serif"] .case-hero__client { font-size: calc(24vw * var(--serif-head)); }
+  html[data-typo="serif"] .case-block__label { font-size: calc(12vw * var(--serif-head)); }
+  html[data-typo="serif"] .about-value__title { font-size: calc(13vw * var(--serif-head)); }
+  html[data-typo="serif"] .tal-job__title { font-size: calc(9vw * var(--serif-head)); }
+  html[data-typo="serif"] .sub-step__title { font-size: calc(11vw * var(--serif-head)); }
+  html[data-typo="serif"] .circle-btn { font-size: 7vw; }
+  html[data-typo="serif"] .strip__item { font-size: 26px; }
+}
+
+/* ---- Titulares de página (Proyectos, Nosotros, Grupo ACC, Servicios, Noticias,
+   Talento, Contacto) y de sección de la home (Proyectos, Sectores, Noticias):
+   mismo cuerpo, proporcional al ancho de ventana (≥810). En móvil se limita a lo
+   que cabe a lo ancho («Proyectos» y «Servicios» ocupan ~3.8em). */
+html[data-typo="serif"] :is(
+  h1.section-title:is(#projects-title, #about-title, #group-title, #svc-title, #news-title, #tal-title, #ct-title),
+  h2.section-title:is(#work-title, #sectors-phrase-title, #news-title)
+) { font-size: var(--title-fluid); }
+@media (max-width: 809px) {
+  html[data-typo="serif"] h1.section-title:is(#projects-title, #about-title, #group-title, #svc-title, #news-title, #tal-title, #ct-title) {
+    font-size: min(calc(25vw * var(--serif-head)), calc((100vw - 2 * var(--pad)) / 3.85));
+  }
+  html[data-typo="serif"] h2.section-title:is(#work-title, #sectors-phrase-title, #news-title) {
+    font-size: calc(25vw * var(--serif-head) * var(--home-title));
+  }
+}
+
+/* ---- Nib Pro: palabras destacadas en redonda ----------------------------
+   (Las .hl, la franja y los <em> de Grupo ya van en sans redonda con todas las
+   combinaciones; queda para los <em> serif de Radar.) */
+html[data-serif="nib"] :is(
+  .hl, .strip__item strong, .rdr-intro__text em, .rdr-item__body em, .g2-answer__half em
+) { font-style: normal; }

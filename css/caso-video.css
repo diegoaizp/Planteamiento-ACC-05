@@ -1,0 +1,168 @@
+/* =========================================================================
+   ACC — Vídeo de caso y escenas por capítulos (js/caso-video.js)
+   Ficha de caso de Euskadiko Orkestra · Arriaga.
+   ========================================================================= */
+
+/* Vídeos: botón «con sonido» con el lenguaje de los controles del reel de la home
+   (css/home-reel.css · .reel-ctrl__btn): píldora de velo blanco translúcido con
+   desenfoque del fondo e icono de línea fina, centrada sobre el vídeo.
+   Hover: blanco sólido. Foco: negro con icono blanco y contorno de alto contraste */
+.case-video__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 54px;
+  color: var(--c-veil-ink);
+  background: var(--c-veil);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-io), background-color var(--dur-fast) var(--ease-io), opacity var(--dur-fast) linear;
+}
+
+.case-video__play svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: miter;
+}
+
+@media (hover: hover) {
+  .case-video__play:hover { background: var(--c-white); }
+}
+
+.case-video__play:focus-visible {
+  background: var(--c-veil-ink);
+  color: var(--c-white);
+  outline: 2px solid var(--c-veil-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--c-white);
+}
+
+.case-video.is-engaged .case-video__play { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 809px) {
+  .case-video__play { width: 60px; height: 40px; }
+  .case-video__play svg { width: 20px; height: 20px; }
+}
+
+/* Escenas audiovisuales: reproductor único + selector de capítulos.
+   Capítulo: miniatura, número y título. Inactivos al 50 %; hover y activo, al 100 % */
+.case-chapters {
+  margin-top: var(--case-gap-s);
+}
+
+.case-chapters__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-chapter {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-black);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity var(--dur-fast) linear;
+}
+
+.case-chapter:hover,
+.case-chapter.is-active {
+  opacity: 1;
+}
+
+.case-chapter:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--focus-ring, var(--c-black));
+  outline-offset: 4px;
+}
+
+.case-chapter__thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--c-fill);
+}
+
+.case-chapter__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-chapter__num {
+  margin-top: 16px;
+  font-size: var(--t-ui-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--track-tight);
+  text-transform: uppercase;
+  color: var(--c-meta);
+}
+
+.case-chapter__title {
+  margin-top: 4px;
+  font-size: var(--t-ui);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--track-ui);
+  text-wrap: pretty;
+}
+
+/* Tablet: 3 + 3 */
+@media (max-width: 1199px) {
+  .case-chapters__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+
+/* Móvil: fila deslizable a sangre */
+@media (max-width: 809px) {
+  .case-chapters__list {
+    display: flex;
+    gap: 16px;
+    margin: 20px calc(var(--pad) * -1) 0;
+    padding: 0 var(--pad) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+    scrollbar-width: none;
+  }
+  .case-chapters__list::-webkit-scrollbar {
+    display: none;
+  }
+  .case-chapters__list li {
+    flex: 0 0 58%;
+    scroll-snap-align: start;
+  }
+  .case-chapter__num {
+    margin-top: 12px;
+  }
+}
+/* Resultados: cifras con interletrado más cerrado */
+.case-kpi__num {
+  letter-spacing: -0.045em;
+}

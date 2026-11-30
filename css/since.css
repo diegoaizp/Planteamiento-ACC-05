@@ -1,0 +1,20 @@
+/* =========================================================================
+   SINCE 1990 (home) — línea en la serif de --font-display (Nib Pro por defecto) al cuerpo del manifiesto
+   (--t-statement), en gris #a4a4a4, al final de la hoja del manifiesto
+   (.phero-sheet), entre el manifiesto y Proyectos.
+   ========================================================================= */
+.since {
+  margin: 0; padding: 0 var(--pad) 200px;   /* aire hasta Proyectos (antes 40px → 120px) */
+  text-align: center;
+  font-family: var(--font-display); font-weight: 400;   /* Regular 400 */
+  font-size: var(--t-statement); line-height: 1.2; letter-spacing: 0;
+  color: #a4a4a4;
+}
+@media (max-width: 809px) { .since { padding-bottom: 104px; } }   /* antes 24px → 64px */
+
+/* Fade reversible: visible solo mientras el texto está en la franja central
+   del viewport (entre el 20 % y el 80 % de la altura). js/main.js añade
+   .since--fx y alterna .is-in. */
+.since--fx { opacity: 0; transition: opacity 1s var(--ease-out); }
+.since--fx.is-in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .since--fx { opacity: 1; transition: none; } }

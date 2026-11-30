@@ -1,0 +1,19 @@
+/* Clientes: una sola fila de 7 logos que se van sustituyendo uno a uno (ref. instrument.com) */
+.client-swap {
+  --cols: 7; --cell-h: 120px; --logo-h: 56px;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr);
+}
+.client-swap > li, .client-swap__cell {
+  position: relative; height: var(--cell-h); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.client-swap img {
+  height: calc(var(--logo-h) * var(--f, 1)); width: auto; max-width: 80%; max-height: 70%;
+  object-fit: contain; filter: brightness(0);
+}
+.client-swap__cell img { position: absolute; will-change: transform, opacity; }
+/* sin JS: se ven todos, en varias filas */
+.client-swap:not(.is-ready) > li { height: var(--cell-h); }
+@media (max-width: 1199px) { .client-swap { --cell-h: 100px; --logo-h: 44px; } }
+@media (max-width: 809px) { .client-swap { --cols: 4; --cell-h: 80px; --logo-h: 30px; } }

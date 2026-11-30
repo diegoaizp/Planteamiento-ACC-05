@@ -1,0 +1,158 @@
+/* =========================================================================
+   HOME · REEL QUE ASOMA — solo index-2.html (home anterior al hero «Parker»;
+   la versión previa tenía el reel a pantalla completa desde el principio).
+   Fondo gris con el logo y la frase. El reel (.stage__video[data-reel]) asoma
+   por abajo, en la columna del logo; js/main.js lo sube y lo abre con el
+   scroll (transform + clip-path) hasta llenar todo el viewport. Después se
+   aguanta un momento y entra el manifiesto como en la versión a pantalla completa:
+   al entrar, --hero-blur lo desenfoca y --reel-dim lo oscurece (con el scroll);
+   al pasar de la mitad, .is-out lo apaga solo y rápido (--reel-out → --fade).
+   ========================================================================= */
+.stage--reel {
+  --reel-bg: #d6d6d6;                  /* fondo de la home */
+  --reel-intro-bg: var(--c-coral);     /* fondo mientras se dibuja el logo */
+}
+
+
+/* Fondo gris: se apaga con el vídeo cuando entra el manifiesto */
+.stage--reel .stage__bg {
+  position: absolute; inset: 0;
+  background: var(--reel-bg);
+  opacity: calc(1 - var(--fade));
+}
+
+/* Frase sobre gris: en negro. Queda por debajo del reel, que la tapa al subir */
+.stage--reel .hero__claim { color: var(--c-black); }
+/* Desktop: la frase arranca algo antes de la mitad para que el cierre quepa en una
+   línea (--claim-left y --claim-w los calcula js/main.js con la fuente real) */
+@media (min-width: 1200px) {
+  .stage--reel .hero__claim {
+    left: var(--claim-left, 50vw);
+    width: var(--claim-w, calc(50vw - var(--pad)));
+  }
+}
+
+/* Caja del reel con el tamaño final (todo el viewport). El js la baja hasta que
+   solo asoma y recorta sus lados (clip-path) mientras está en la columna del logo */
+.stage--reel .stage__video {
+  inset: 0; z-index: 1;
+  will-change: transform, clip-path;
+}
+
+/* Salida del vídeo: automática y rápida. js/main.js pone .is-out cuando el texto del
+   manifiesto pasa de la mitad de la pantalla (y lo quita al volver a subir); a partir
+   de ahí --reel-out va de 0 a 1 por transición, sin depender del scroll:
+   desenfoque extra + vídeo y fondo gris apagados (--fade) + texto de blanco a negro. */
+@property --reel-out { syntax: '<number>'; inherits: true; initial-value: 0; }
+.stage--reel {
+  --reel-out: 0;
+  --fade: var(--reel-out);
+  transition: --reel-out 420ms var(--ease-io);
+}
+.stage--reel.is-out { --reel-out: 1; }
+
+/* Al entrar el manifiesto (scroll, --reel-dim y --hero-blur): desenfoque + oscurecido */
+.stage--reel .stage__video video {
+  filter: brightness(calc(1 - var(--reel-dim, 0) * 0.4)) blur(calc(var(--hero-blur, 0px) + var(--reel-out) * 40px));
+  will-change: transform;
+}
+/* El velo solo aparece cuando el manifiesto (blanco) entra sobre el vídeo */
+.stage--reel .stage__scrim { opacity: var(--reel-dim, 0); }
+/* El texto sigue en blanco hasta que el vídeo ya casi no se ve (sin grises ilegibles) */
+.stage--reel .statement {
+  color: color-mix(in srgb, var(--c-black) calc(clamp(0, (var(--reel-out) - 0.55) / 0.3, 1) * 100%), var(--c-white));
+}
+
+/* ---- Controles del reel ----------------------------------------------------
+   Dos píldoras en la esquina inferior derecha del vídeo: velo blanco translúcido
+   con desenfoque del fondo e iconos de línea fina. Hover: blanco sólido.
+   Foco: negro con icono blanco y contorno de alto contraste. Llegan con el reel
+   al abrirse y desaparecen cuando se apaga el vídeo (.is-faded, js).
+   Mismo botón que el play de los vídeos de las fichas de caso. */
+.reel-ctrl {
+  position: absolute; right: 30px; bottom: 30px; z-index: 2;
+  display: flex; gap: 4px;
+  pointer-events: auto;   /* .stage__sticky no recibe eventos */
+  transition: opacity var(--dur) linear, visibility 0s linear 0s;
+}
+.stage--reel.is-faded .reel-ctrl { opacity: 0; visibility: hidden; transition: opacity var(--dur) linear, visibility 0s linear 0.4s; }
+.reel-ctrl__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 75px; height: 50px; border-radius: 54px;
+  color: var(--c-veil-ink);
+  background: var(--c-veil);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  transition: color var(--dur-fast) var(--ease-io), background-color var(--dur-fast) var(--ease-io);
+}
+.reel-ctrl__btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: miter; }
+@media (hover: hover) {
+  .reel-ctrl__btn:hover { background: var(--c-white); }
+}
+.reel-ctrl__btn:focus-visible {
+  background: var(--c-veil-ink); color: var(--c-white);
+  outline: 2px solid var(--c-veil-ink); outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--c-white);
+}
+/* Icono según el estado (js): data-state="on" = reproduciendo / con sonido */
+.reel-ctrl__btn .reel-ctrl__off { display: none; }
+.reel-ctrl__btn[data-state="off"] .reel-ctrl__on { display: none; }
+.reel-ctrl__btn[data-state="off"] .reel-ctrl__off { display: block; }
+@media (max-width: 809px) {
+  .reel-ctrl { right: 16px; bottom: 16px; }
+  .reel-ctrl__btn { width: 60px; height: 40px; }
+  .reel-ctrl__btn svg { width: 20px; height: 20px; }
+}
+
+/* Los espaciadores del escenario quedan por encima del sticky: que no tapen los
+   controles. El texto del manifiesto sigue siendo seleccionable y con sus gifs */
+.stage--reel .hero, .stage--reel .statement { pointer-events: none; }
+.stage--reel .statement__text { pointer-events: auto; }
+
+/* Proyectos más cerca del manifiesto (≈200 px entre el texto y el titular; 140 en móvil).
+   No se recorta el manifiesto: su hueco inferior (padding-bottom: 160px + 30svh, más
+   abajo) mantiene el escenario fijo hasta que el vídeo se apaga. Proyectos sube sobre
+   ese hueco vacío (margen negativo = el hueco). Fondo transparente (el body tiene el
+   mismo, también con --page-tint) para no tapar el vídeo, y el titular aparece con la
+   salida del vídeo (.is-out) para no verse encima de él. */
+.stage--reel ~ .work { background: transparent; margin-top: calc(-160px - 30vh); margin-top: calc(-160px - 30svh); }
+@media (max-width: 809px) { .stage--reel ~ .work { margin-top: calc(-140px - 30vh); margin-top: calc(-140px - 30svh); } }
+.stage--reel ~ .work .work__head .section-title { transition: opacity var(--dur) var(--ease-io); }
+.stage--reel:not(.is-out) ~ .work .work__head .section-title { opacity: 0; }
+
+/* Recorrido del escenario: apertura del reel + pausa + entrada del manifiesto
+   (los tramos están en js/main.js: REEL_GROW y REEL_HOLD) */
+.stage--reel .hero { height: 160vh; height: 160svh; }
+@media (max-width: 809px) { .stage--reel .hero { height: 190vh; height: 190svh; } }
+
+/* Intro: el logo se dibuja sobre coral; al desplazarse a su sitio el fondo pasa
+   al gris (js/main.js anima el cambio con el mismo ritmo que el logo) */
+.is-loading .stage--reel .stage__bg { background: var(--reel-intro-bg); }
+/* El reel espera fuera de pantalla y sube a su sitio mientras el logo se coloca */
+.is-loading .stage--reel .stage__video { translate: 0 100vh; }
+.is-loading .stage--reel .stage__video video { opacity: 1; }
+
+/* Más recorrido tras el manifiesto: el reel sigue fijo hasta que el texto llega a REEL_OUT_AT (js) */
+.stage--reel .statement { padding-bottom: calc(160px + 30svh); }
+
+/* ---- Invitación a hacer scroll (solo ≥1200, cuando el reel asoma en la mitad izquierda) ----
+   Va en la mitad derecha, bajo la frase, centrada (horizontal y vertical) en la franja del reel que asoma
+   (--reel-peek y --claim-left los pone js/main.js). Se apaga al empezar a hacer scroll. */
+.reel-cue { display: none; }
+@media (min-width: 1200px) {
+  .reel-cue {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    position: absolute; z-index: 1;
+    left: var(--claim-left, 50vw); right: var(--pad);
+    bottom: 0; height: var(--reel-peek, 135px);
+    color: var(--c-meta); pointer-events: none;
+    opacity: var(--cue-o, 1);
+    animation: cue-in var(--dur-slower) var(--ease-out) 0.5s both;   /* entra con el resto de elementos al acabar la intro */
+  }
+  .reel-cue__label { font-size: var(--t-label); font-weight: 500; letter-spacing: var(--track-caps); text-transform: uppercase; }
+  .reel-cue__arrow { display: inline-flex; width: 56px; height: 56px; border: 1.5px solid currentColor; border-radius: 50%; align-items: center; justify-content: center; color: var(--c-black); }
+  .reel-cue__arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; animation: cue-bob 1.8s var(--ease-io) infinite; }
+  .is-loading .reel-cue { animation: none; opacity: 0; }
+}
+@keyframes cue-in { from { opacity: 0; transform: translateY(12px); } to { opacity: var(--cue-o, 1); transform: none; } }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .reel-cue__arrow svg { animation: none; } .reel-cue { animation: none; } }

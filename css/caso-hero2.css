@@ -1,0 +1,189 @@
+/* =========================================================================
+   ACC — Ficha de caso · Hero 2 (brutus.html)
+   Titular arriba + dos columnas: entradilla y ficha a la izquierda, imagen
+   principal a la derecha. El hero queda fijado (sticky) mientras se hace
+   scroll; la imagen sube POR ENCIMA de todo (titular, entradilla, ficha) y
+   crece hasta ocupar la pantalla entera. Al terminar, la página continúa.
+
+   - .case-hero2         → alto = pantalla + recorrido de la animación
+   - .case-hero2__pin    → caja sticky de 100vh a sangre
+   - .case-hero2__slot   → hueco de la columna derecha: posición de partida
+   - .case-hero2__media  → la imagen real; js/caso-hero2.js la lleva del hueco
+                           a pantalla completa (left/top/width/height)
+   ========================================================================= */
+:root {
+  --hero2-run: 120vh;
+  /* Margen de la imagen respecto al borde de la ventana (el del 04): la imagen
+     llega hasta aquí por la derecha y por abajo aunque el contenedor del 05
+     (1600 px) deje más margen, y al crecer ocupa la pantalla con este margen */
+  --hero2-edge: 40px;
+}
+
+/* recorrido del scroll mientras crece */
+
+.case-hero.case-hero2 {
+  padding-top: 0;
+  height: calc(100vh + var(--hero2-run));
+}
+
+.case-hero2__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--pad));
+  /* Todo el ancho de la ventana, como en el 04: el hero no usa el contenedor de
+     1600 px sino el margen --hero2-edge a los lados y abajo */
+  padding: 180px var(--hero2-edge) var(--hero2-edge);
+}
+
+@media (max-width: 1023px) {
+  .case-hero2__pin {
+    padding-top: 144px;
+  }
+}
+
+/* Contenido (volver, titular, fila): js lo desplaza hacia arriba lo mismo que
+   el scroll, así que sube con la página aunque el pin esté fijado */
+.case-hero2__content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+/* La fila ocupa lo que queda de pantalla (menos el margen inferior): imagen y
+   columna izquierda comparten alto, con la ficha alineada abajo */
+.case-hero2__row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: stretch;
+  /* Hueco marca → fila: baja la imagen (más corta) y, con ella, la entradilla,
+     que arranca a la altura del borde superior de la imagen */
+  margin-top: 120px;
+}
+
+@media (max-width: 1023px) {
+  .case-hero2__row {
+    margin-top: 80px;
+  }
+}
+
+.case-hero2__intro {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.case-hero2__intro .case-hero__headline {
+  grid-column: auto;
+}
+
+.case-hero2__slot {
+  grid-column: 7 / -1;
+}
+
+/* La imagen: absoluta dentro del pin, encima de todo (la nav sigue por encima) */
+.case-hero2__media {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  overflow: hidden;
+  background: var(--c-fill);
+  will-change: left, top, width, height;
+}
+
+.case-hero2__media>img,
+.case-hero2__media>video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: scale;
+}
+
+/* Sin JS todavía (o móvil / movimiento reducido): imagen en su sitio y sin fijar */
+.case-hero2:not(.is-live) .case-hero2__media {
+  position: static;
+}
+
+@media (max-width: 809px) {
+  .case-hero.case-hero2 {
+    height: auto;
+    padding-top: 96px;
+  }
+
+  .case-hero2__pin {
+    position: static;
+    display: block;
+    height: auto;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case-hero2__content {
+    display: block;
+  }
+
+  .case-hero2__row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    margin-top: 32px;
+  }
+
+  .case-hero2__intro {
+    grid-column: 1 / -1;
+    gap: 32px;
+  }
+
+  .case-hero2__slot {
+    display: none;
+  }
+
+  .case-hero2__media {
+    position: static;
+    margin-top: 40px;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.reduce-hero2 .case-hero.case-hero2 {
+  height: auto;
+  padding-top: 208px;
+}
+
+.reduce-hero2 .case-hero2__pin {
+  position: static;
+  display: block;
+  height: auto;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+
+.reduce-hero2 .case-hero2__content {
+  display: block;
+}
+
+.reduce-hero2 .case-hero2__row {
+  grid-template-rows: auto;
+}
+
+.reduce-hero2 .case-hero2__slot {
+  display: none;
+}
+
+.reduce-hero2 .case-hero2__media {
+  position: static;
+  margin-top: 56px;
+  aspect-ratio: 16 / 9;
+}

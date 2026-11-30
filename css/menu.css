@@ -1,0 +1,385 @@
+/* =========================================================================
+   ACC — Menú editorial a pantalla completa (todas las páginas)
+   Lo monta y gestiona js/menu.js sobre .nav / [data-menu].
+   · Cabecera (≥1024): logo · titulares centrados · Contacto. Con el scroll
+     (.nav.is-compact) los titulares suben y se apagan y entra la hamburguesa.
+     En < 1024 no hay titulares: Contacto + hamburguesa.
+   · Overlay: titulares a pantalla completa; debajo de Servicios, los servicios
+     principales solo en tipografía; pie con contacto, dirección y redes.
+   · Logo de la nav: invertido según lo que tiene detrás, siempre blanco o negro.
+   ========================================================================= */
+
+/* ---- Cabecera ----------------------------------------------------------- */
+/* Proyectos sale de los botones: ahora es un titular más */
+.nav__links > li:has(a[href*="proyectos.html"]) { display: none; }
+
+.nav__center {
+  position: absolute; left: 50%; top: var(--nav-top); translate: -50% 0;
+  display: flex; align-items: center; height: 46px;
+  font-family: var(--font);
+}
+.nav__center ul { display: flex; gap: 32px; }
+.nav__center a {
+  display: inline-block;
+  font-size: var(--t-ui); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
+  color: var(--logo-c); text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  transition: color var(--dur) var(--ease-out), text-decoration-color var(--dur-fast) linear,
+              opacity var(--dur) linear var(--cd, 0ms), transform var(--dur-slow) var(--ease-out) var(--cd, 0ms);
+}
+.nav__center a:hover, .nav__center a:focus-visible,
+.nav__center a[aria-current="page"] { text-decoration-color: currentColor; }
+/* Entrada en cascada (al volver arriba), salida en orden inverso */
+.nav__center li:nth-child(1) a { --cd: 0ms;   --co: 160ms; }
+.nav__center li:nth-child(2) a { --cd: 40ms;  --co: 120ms; }
+.nav__center li:nth-child(3) a { --cd: 80ms;  --co: 80ms; }
+.nav__center li:nth-child(4) a { --cd: 120ms; --co: 40ms; }
+.nav__center li:nth-child(5) a { --cd: 160ms; --co: 0ms; }
+.nav.is-compact .nav__center { pointer-events: none; }
+.nav.is-compact .nav__center a {
+  --cd: var(--co);
+  opacity: 0; transform: translateY(-14px);
+}
+/* Con el menú abierto, los titulares de la cabecera se ocultan por completo */
+body:has(.menu.is-open) .nav__center {
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+
+/* Hamburguesa: arriba del todo no ocupa sitio; con el scroll (o con el menú abierto) se despliega junto a Contacto */
+@media (min-width: 1024px) {
+  .nav .nav__burger {
+    transition: width var(--dur-slow) var(--ease-io), opacity var(--dur-fast) linear, scale var(--dur-slow) var(--ease-out),
+                visibility 0s linear 0s,
+                transform var(--dur-fast) var(--ease-out), background-color var(--dur) var(--ease-out),
+                color var(--dur) var(--ease-out), border-radius var(--dur) var(--ease-io), filter var(--dur) var(--ease-out);
+  }
+  .nav:not(.is-compact) .nav__burger:not([aria-expanded="true"]) {
+    width: 0; opacity: 0; scale: 0.4; visibility: hidden; pointer-events: none;
+    transition: width var(--dur-slow) var(--ease-io) 0.1s, opacity var(--dur-fast) linear, scale var(--dur) var(--ease-io),
+                visibility 0s linear calc(var(--dur-slow) + 0.1s);
+  }
+}
+@media (max-width: 1023px) { .nav__center { display: none; } }
+
+/* Contacto y hamburguesa: sin el contorno blanco que se añade sobre secciones oscuras */
+.nav[data-zone][data-theme] .nav__links > li,
+.nav[data-zone][data-theme] .nav__burger { filter: none; }
+
+/* ---- Logo: se invierte según lo que tiene justo detrás, siempre blanco o negro ---- */
+html:not(.is-loading) .nav__logo {
+  /* --logo-inv (js/main.js): en la home el logo está maquetado grande y reducido con
+     scale; el desenfoque se multiplica para que en pantalla siga midiendo 40px */
+  -webkit-backdrop-filter: blur(calc(40px * var(--logo-inv, 1))) grayscale(1) invert(1) contrast(100);
+  backdrop-filter: blur(calc(40px * var(--logo-inv, 1))) grayscale(1) invert(1) contrast(100);
+  -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 38"%3E%3Cpath fill="black" d="M81.2002 19C81.2002 7.58944 88.3312 0 98.472 0C106.924 0 112.945 5.20178 114 12.9485H109.459C109.039 10.3479 107.693 7.98883 105.673 6.30999C103.652 4.63115 101.093 3.74672 98.472 3.82111C91.2916 3.82111 85.6891 9.65939 85.6891 19C85.6891 28.3406 91.2916 34.1789 98.472 34.1789C101.093 34.2532 103.652 33.3687 105.673 31.6896C107.694 30.0106 109.039 27.6513 109.459 25.0504H114C112.945 32.7982 106.924 38 98.472 38C88.3312 38 81.2002 30.4084 81.2002 19ZM41.0602 19C41.0602 7.58944 48.1913 0 58.3321 0C66.7837 0 72.8022 5.20178 73.8601 12.9485H69.3175C68.8993 10.3474 67.5545 7.98757 65.5336 6.30847C63.5127 4.62938 60.9533 3.7454 58.3321 3.82111C51.1485 3.82111 45.5492 9.65939 45.5492 19C45.5492 28.3406 51.1485 34.1789 58.3321 34.1789C60.9531 34.253 63.5117 33.3683 65.5323 31.6893C67.5529 30.0102 68.898 27.6511 69.3175 25.0504H73.8601C72.8022 32.7982 66.7837 38 58.3321 38C48.1913 38 41.0602 30.4084 41.0602 19ZM33.6172 37.4152L29.4024 26.8016H8.59549L4.38284 37.4152H0L14.8935 0.582667H18.9989L10.0915 23.0322H27.9075L18.9989 0.582667H23.1023L37.999 37.4152H33.6172Z"/%3E%3C/svg%3E') center / 100% 100% no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 38"%3E%3Cpath fill="black" d="M81.2002 19C81.2002 7.58944 88.3312 0 98.472 0C106.924 0 112.945 5.20178 114 12.9485H109.459C109.039 10.3479 107.693 7.98883 105.673 6.30999C103.652 4.63115 101.093 3.74672 98.472 3.82111C91.2916 3.82111 85.6891 9.65939 85.6891 19C85.6891 28.3406 91.2916 34.1789 98.472 34.1789C101.093 34.2532 103.652 33.3687 105.673 31.6896C107.694 30.0106 109.039 27.6513 109.459 25.0504H114C112.945 32.7982 106.924 38 98.472 38C88.3312 38 81.2002 30.4084 81.2002 19ZM41.0602 19C41.0602 7.58944 48.1913 0 58.3321 0C66.7837 0 72.8022 5.20178 73.8601 12.9485H69.3175C68.8993 10.3474 67.5545 7.98757 65.5336 6.30847C63.5127 4.62938 60.9533 3.7454 58.3321 3.82111C51.1485 3.82111 45.5492 9.65939 45.5492 19C45.5492 28.3406 51.1485 34.1789 58.3321 34.1789C60.9531 34.253 63.5117 33.3683 65.5323 31.6893C67.5529 30.0102 68.898 27.6511 69.3175 25.0504H73.8601C72.8022 32.7982 66.7837 38 58.3321 38C48.1913 38 41.0602 30.4084 41.0602 19ZM33.6172 37.4152L29.4024 26.8016H8.59549L4.38284 37.4152H0L14.8935 0.582667H18.9989L10.0915 23.0322H27.9075L18.9989 0.582667H23.1023L37.999 37.4152H33.6172Z"/%3E%3C/svg%3E') center / 100% 100% no-repeat;
+}
+html:not(.is-loading) .nav__logo svg { opacity: 0; }
+html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--c-white);
+}
+
+/* ---- Overlay ------------------------------------------------------------- */
+.menu {
+  position: fixed; inset: 0; z-index: 60;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+  --menu-bg: var(--c-coral);
+  --menu-ink: var(--c-black);
+  --menu-hot: var(--c-black);
+  --menu-dim: rgba(0, 0, 0, 0.78);
+  --menu-line: var(--c-line);
+  --focus-ring: var(--c-black);
+  --menu-gap: 40px;
+
+  display: flex; flex-direction: column; padding: 0 var(--pad);
+  background: var(--menu-bg); color: var(--menu-ink);
+  font-family: var(--font);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.menu.is-open { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease-out); }
+.menu.is-leaving {
+  opacity: 1; visibility: visible; pointer-events: none;
+  translate: 0 -100%;
+  transition: translate var(--dur-slow) var(--ease-io);
+}
+.menu a { color: inherit; text-decoration: none; }
+
+/* Barra superior (logo) */
+.menu__top {
+  position: absolute; top: 0; left: var(--pad); right: var(--pad);
+  height: auto; padding: var(--nav-top) 0 0; margin: 0;
+  background: none; pointer-events: none; z-index: 2;
+}
+.menu__logo { display: flex; align-items: center; height: 46px; width: 114px; color: var(--menu-ink); pointer-events: auto; }
+.menu__logo svg { width: 100%; height: auto; }
+@media (max-width: 1023px) { .menu__logo { width: 74px; } }
+@media (max-width: 767px)  { .menu__logo { width: 64px; } }
+
+/* ---- Máscara de entrada: el contenido sube desde abajo ------------------ */
+.menu__mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+@supports (overflow: clip) { .menu__mask { overflow-x: visible; overflow-y: clip; } }
+.menu__mask > * { display: inline-block; transform: translateY(110%); }
+.menu.is-open .menu__mask > * {
+  transform: none;
+  transition: transform var(--dur-slower) var(--ease-out) var(--d, 0ms), color var(--dur-fast) linear 0s,
+              text-decoration-color var(--dur-fast) linear 0s;
+}
+.menu [data-menu-fade] { opacity: 0; }
+.menu.is-open [data-menu-fade] { opacity: 1; transition: opacity var(--dur-slow) var(--ease-out) var(--d, 0ms); }
+
+/* ---- Contenido editorial ------------------------------------------------ */
+.menu__stack.mb {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box;
+  padding-top: var(--pad); padding-bottom: var(--pad);
+  transition: translate var(--dur-fast) var(--ease-out), opacity var(--dur-fast) linear;
+}
+
+.mb__list {
+  --fs: min(12vw, 12svh, 220px); list-style: none; margin: 0; padding: 0; text-align: center;
+  flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+}
+.mb__item { display: flex; flex-direction: column; align-items: center; }
+.mb__title {
+  display: inline-block;
+  font-family: var(--font-display); font-size: var(--fs); font-weight: 400; line-height: 0.98; letter-spacing: var(--track-ui);
+  transition: color var(--dur-fast) linear, opacity var(--dur) var(--ease-out);
+}
+.mb__title .menu__mask { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mb__title:hover, .mb__title:focus-visible { color: var(--menu-hot); }
+.mb__title[aria-current="page"] .menu__mask > span {
+  text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em;
+}
+.mb__list:has(.mb__title:hover) .mb__title:not(:hover) { opacity: 0.56; }
+
+/* Servicios principales, solo tipografía, debajo de «Servicios» */
+.mb__svcs {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px;
+  margin: 0; padding: 0;
+  list-style: none;
+  min-height: 0; overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) linear;
+}
+.mb__svcs li { margin: 4px 0; font-size: clamp(18px, 1.75vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: var(--track-tight); }
+.mb__svcs-wrap {
+  --svc-hold: 0.35s; --svc-open: 0.5s;
+  display: grid; grid-template-rows: 0fr; width: 100%;
+  transition: grid-template-rows var(--dur) var(--ease-io);
+}
+.mb__item--svc:hover .mb__svcs-wrap,
+.mb__item--svc:focus-within .mb__svcs-wrap { grid-template-rows: 1fr; }
+.mb__item--svc:hover .mb__svcs-wrap {
+  transition: grid-template-rows var(--svc-open) var(--ease-io) var(--svc-hold);
+}
+.mb__item--svc:focus-within .mb__svcs-wrap {
+  transition: grid-template-rows var(--svc-open) var(--ease-io);
+}
+.mb__item--svc:hover .mb__svcs,
+.mb__item--svc:focus-within .mb__svcs { opacity: 1; pointer-events: auto; }
+.mb__item--svc:hover .mb__svcs {
+  transition: opacity var(--dur-fast) ease calc(var(--svc-hold) + 0.12s);
+}
+.mb__item--svc:focus-within .mb__svcs { transition: opacity var(--dur-fast) ease 0.12s; }
+@media (hover: none) {
+  .mb__svcs-wrap { grid-template-rows: 1fr; }
+  .mb__svcs { opacity: 1; pointer-events: auto; }
+}
+.mb__svcs a {
+  color: var(--menu-dim);
+  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  transition: color var(--dur-fast) linear, text-decoration-color var(--dur-fast) linear;
+}
+.mb__svcs a:hover, .mb__svcs a:focus-visible { color: var(--menu-hot); text-decoration-color: currentColor; }
+
+/* Pie: línea que se dibuja + contacto · dirección · redes */
+.mb__foot {
+  position: relative;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--menu-gap);
+  align-items: end; padding-top: 22px;
+}
+.mb__foot::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--menu-line); transform: scaleX(0); transform-origin: left center;
+}
+.menu.is-open .mb__foot::before { transform: scaleX(1); transition: transform var(--dur-slower) var(--ease-out) var(--d, 0ms); }
+.mb__contact { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; gap: 0 32px; font-size: var(--t-h3); font-weight: 500; line-height: 1.3; }
+.mb__addr { grid-column: 6 / span 4; font-size: var(--t-body); font-weight: 500; line-height: 1.5; color: var(--menu-dim); }
+.mb__social { grid-column: 10 / span 3; justify-self: end; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: var(--t-body); font-weight: 500; }
+.mb__contact a, .mb__social a {
+  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  transition: color var(--dur-fast) linear, text-decoration-color var(--dur-fast) linear;
+}
+.mb__social a { text-decoration-color: currentColor; text-underline-offset: 3px; }
+.mb__contact a:hover, .mb__contact a:focus-visible,
+.mb__social a:hover, .mb__social a:focus-visible { color: var(--menu-hot); text-decoration-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__mask > *, .nav__center a, .mb__foot::before { transform: none !important; transition: none !important; }
+}
+
+/* ---- Tablet --------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .mb__list { --fs: min(14vw, 12svh, 170px); }
+  .mb__contact { grid-column: 1 / span 6; }
+  .mb__addr { grid-column: 7 / span 6; }
+  .mb__social { grid-column: 1 / -1; justify-self: start; margin-top: 16px; }
+}
+
+/* ---- Móvil ---------------------------------------------------------------- */
+@media (max-width: 809px) {
+  .menu__logo { width: 64px; height: 40px; }
+  .mb__list { --fs: min(18vw, 11.5svh, 100px); }
+  .mb__svcs { gap: 2px 16px; margin-top: 8px; }
+  .mb__svcs li { font-size: var(--t-body); }
+  .mb__foot { grid-template-columns: 1fr; row-gap: 14px; }
+  .mb__contact, .mb__addr, .mb__social { grid-column: 1 / -1; }
+  .mb__contact { flex-direction: column; font-size: var(--t-ui); }
+  .mb__social { margin-top: 0; }
+}
+
+/* =========================================================================
+   Titulares en una sola línea (menú C de 03 Planteamiento, fijo en todas las páginas)
+   A partir de forgooddesignlab.com. Las reglas llevan :root delante para
+   imponerse a las de arriba y a las de style.css.
+   · Hamburguesa: dos líneas que al abrir se juntan en el centro y giran hasta la X.
+   · Overlay: telón coral que baja desde arriba; todos los titulares en una sola
+     línea, centrados, entrando en cascada. Servicios se despliega bajo su titular.
+   · Móvil: los titulares se apilan en columna, centrados.
+   ========================================================================= */
+
+/* ---- Hamburguesa: dos líneas ↔ cruz ------------------------------------- */
+:root .nav__burger .material-symbols-outlined { display: none; }
+:root .nav .nav__burger,
+:root .nav .nav__burger[aria-expanded="true"] { border-radius: 50%; }
+:root .nav__burger::before,
+:root .nav__burger::after {
+  --gap: 3.5px;                          /* media separación entre líneas */
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 18px; height: 1.5px; margin: -0.75px 0 0 -9px;
+  background: currentColor; border-radius: 1px;
+  /* Cerrar: primero se deshace el giro y después se separan */
+  transition: rotate 0.22s var(--ease-io) 0s, translate 0.26s var(--ease-out) 0.16s;
+}
+:root .nav__burger::before { translate: 0 calc(var(--gap) * -1); }
+:root .nav__burger::after  { translate: 0 var(--gap); }
+:root .nav__burger:not([aria-expanded="true"]):hover::before,
+:root .nav__burger:not([aria-expanded="true"]):hover::after { --gap: 5px; }
+:root .nav__burger[aria-expanded="true"]::before,
+:root .nav__burger[aria-expanded="true"]::after {
+  translate: 0 0;
+  transition: translate 0.2s var(--ease-io) 0s, rotate 0.32s var(--ease-out) 0.16s;
+}
+:root .nav__burger[aria-expanded="true"]::before { rotate: 45deg; }
+:root .nav__burger[aria-expanded="true"]::after  { rotate: -45deg; }
+
+@media (max-width: 809px) {
+  :root .nav .nav__burger { width: 40px; }
+  :root .nav__burger::before,
+  :root .nav__burger::after { width: 16px; margin-left: -8px; }
+}
+
+/* ---- Overlay: telón que baja desde arriba ------------------------------- */
+:root .menu {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dur-slow) var(--ease-io), visibility 0s linear var(--dur-slow);
+}
+:root .menu.is-open {
+  clip-path: inset(0);
+  transition: clip-path var(--dur-slow) var(--ease-io);
+}
+/* Cierre forzando el scroll (js/menu.js): sale subiendo entero, sin recorte */
+:root .menu.is-leaving { clip-path: inset(0); }
+
+/* ---- Titulares en una sola línea ---------------------------------------- */
+:root .mb__list {
+  /* Cabe la fila entera (6 titulares) en el ancho disponible */
+  --fs: clamp(30px, 3.4vw, 84px);
+  flex-direction: row; flex-wrap: wrap;
+  justify-content: center; align-content: center; align-items: baseline;
+  gap: 0.15em 0.7em;
+  font-size: var(--fs);   /* para que los em del gap vayan con el cuerpo */
+}
+/* Servicios: al hacer hover en «Servicios» se despliegan en columna justo debajo,
+   sin mover el resto de titulares. El desplegable cuelga del propio <li>. */
+:root .mb__item--svc { position: relative; }
+:root .mb__svcs-wrap {
+  --svc-hold: 0.12s; --svc-open: 0.45s;
+  position: absolute; top: 100%; left: 50%; translate: -50% 0;
+  width: max-content; max-width: 90vw; z-index: 3;
+}
+:root .mb__svcs {
+  flex-direction: column; flex-wrap: nowrap; align-items: center;
+  gap: 0; padding-top: 14px;
+}
+:root .mb__svcs li { font-size: clamp(18px, 1.6vw, 26px); margin: 3px 0; white-space: nowrap; }
+/* Con «Servicios» abierto, el resto de titulares se atenúa */
+:root .mb__list:has(.mb__item:hover) .mb__item:not(:hover) .mb__title { opacity: 0.56; }
+/* Táctil y móvil: sin hover, los servicios van desplegados bajo el titular */
+@media (hover: none), (max-width: 809px) {
+  :root .mb__svcs-wrap { position: static; translate: none; width: 100%; }
+  :root .mb__svcs { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px 16px; padding-top: 6px; }
+  :root .mb__svcs li { font-size: var(--t-body); }
+}
+
+/* Subrayado en hover (además de atenuar el resto) */
+:root .mb__title .menu__mask > span {
+  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 0.05em; text-underline-offset: 0.12em;
+}
+:root .mb__title:hover .menu__mask > span,
+:root .mb__title:focus-visible .menu__mask > span,
+:root .mb__title[aria-current="page"] .menu__mask > span { text-decoration-color: currentColor; }
+
+/* Entrada: los titulares suben cuando el telón ya va por la mitad */
+:root .menu.is-open .mb__title .menu__mask > * {
+  transition: transform var(--dur-slower) var(--ease-out) calc(var(--d, 0ms) + 220ms),
+              color var(--dur-fast) linear 0s, text-decoration-color var(--dur-fast) linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .menu { clip-path: none; opacity: 0; transition: opacity var(--dur) linear, visibility 0s linear var(--dur); }
+  :root .menu.is-open { opacity: 1; transition: opacity var(--dur) linear; }
+  :root .nav__burger::before,
+  :root .nav__burger::after { transition: none; }
+}
+
+/* ---- Tablet: si no cabe, la fila parte en dos, centrada ------------------ */
+@media (max-width: 1023px) {
+  :root .mb__list { --fs: clamp(34px, 6vw, 64px); }
+}
+
+/* ---- Móvil: en columna ---------------------------------------------------- */
+@media (max-width: 809px) {
+  :root .mb__list {
+    --fs: min(12vw, 7.5svh, 56px);
+    flex-direction: column; align-items: center; gap: 0.12em;
+  }
+}
+
+/* =========================================================================
+   Dos niveles de peso en los titulares (js/menu.js)
+   · Nivel 1: Proyectos · Nosotros · Servicios, al cuerpo de siempre (--fs).
+   · Nivel 2 (.mb__item--sm): Grupo ACC · Talento · Noticias, en una fila
+     debajo y a la mitad de cuerpo. .mb__break fuerza el salto de fila.
+   ========================================================================= */
+:root .mb__break { flex-basis: 100%; height: 0; margin-top: 0.2em; }
+:root .mb__item--sm .mb__title { font-size: max(20px, calc(var(--fs) * 0.5)); }
+:root .mb__item--sm { transition: opacity var(--dur-fast) linear; }
+/* El desplegable de Servicios cuelga sobre la segunda fila: mientras está
+   abierto, la fila pequeña se retira para que no se pisen */
+@media (hover: hover) and (min-width: 810px) {
+  :root .mb__list:has(.mb__item--svc:hover) .mb__item--sm,
+  :root .mb__list:has(.mb__item--svc:focus-within) .mb__item--sm {
+    opacity: 0; pointer-events: none;
+  }
+}
+/* Móvil (columna): el salto es solo un respiro entre niveles */
+@media (max-width: 809px) {
+  :root .mb__break { flex-basis: auto; margin-top: 0.25em; }
+}

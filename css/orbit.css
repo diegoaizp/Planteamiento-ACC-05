@@ -1,0 +1,66 @@
+/* =========================================================================
+   NOSOTROS · GRUPO ACC en órbita (planteamiento 05)
+   Referencia: bloque «location» de basar.studio/studio (.framer-fxlso6): un
+   texto centrado (titular serif, entradilla corta y píldora) y cinco imágenes
+   que giran en elipse a su alrededor.
+   · Con ratón: las imágenes aparecen y empiezan a orbitar al entrar el puntero
+     en la franja; al salir de la sección se recogen hacia el centro y desaparecen.
+   · Táctil: se encienden cuando la sección ocupa media pantalla.
+   · Reducir movimiento: aparecen y desaparecen sin girar.
+   Posición, escala y opacidad las pone js/orbit.js en cada imagen.
+   ========================================================================= */
+.orbit {
+  position: relative;
+  padding: 40px var(--pad);
+  overflow: clip;
+}
+.orbit__stage {
+  position: relative;
+  width: 100%; max-width: var(--container); margin-inline: auto;
+  height: clamp(720px, 80vw, 1060px);   /* más alto que basar (820 px) para que la órbita no pise el texto arriba y abajo */
+}
+
+/* ---- Contenido centrado ------------------------------------------------- */
+.orbit__content {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;   /* por delante de la órbita */
+  width: min(78%, 760px);
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  text-align: center;
+}
+.orbit__title {
+  margin: 0;
+  font-family: var(--font-display); font-size: var(--fs-display); font-weight: 400;
+  line-height: 1.1; letter-spacing: 0; text-wrap: balance;
+}
+.orbit__text {   /* mismo cuerpo que la entradilla de «Cambiar» (.about-change__lead) */
+  max-width: 30em; margin: 0;
+  font-size: var(--fs-text); font-weight: 500; line-height: 1.3; letter-spacing: 0; text-wrap: pretty;
+}
+.orbit__text + .orbit__text { margin-top: -16px; }
+.orbit__cta {
+  display: inline-flex; align-items: center;
+  padding: 18px 26px; border-radius: 99px;
+  font-size: var(--fs-label); font-weight: 500; line-height: 1; text-decoration: none;
+  color: var(--c-black); background: var(--c-sky);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.orbit__cta:hover, .orbit__cta:focus-visible { background: var(--c-blue); }
+
+/* ---- Imágenes en órbita -------------------------------------------------- */
+.orbit__ring { position: absolute; inset: 0; z-index: 1;   /* por detrás del texto y la píldora */
+  margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.orbit__item {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--w) * var(--k, 1)); aspect-ratio: var(--r);
+  margin: 0; overflow: hidden; background: var(--c-fill);
+  opacity: 0; will-change: transform, opacity;
+  transform: translate(-50%, -50%) scale(0);
+}
+.orbit__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 809px) {
+  .orbit { padding-block: 24px; }
+  .orbit__stage { height: 820px; }
+  .orbit__content { width: 84%; gap: 22px; }
+  .orbit__text + .orbit__text { margin-top: -10px; }
+}
