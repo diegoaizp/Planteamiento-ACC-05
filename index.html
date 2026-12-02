@@ -299,21 +299,9 @@
       <section class="phero" data-phero data-theme="light" aria-label="Introducción">
         <!-- Carrusel por palabras: js/hero-parker.js rehace las líneas (2 en desktop, 3 en móvil).
              Sin js se queda la pregunta final. -->
-        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-          <defs><filter id="phero-fusion" x="-15%" y="-40%" width="130%" height="180%" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="2" data-claim-grow/>
-            <feGaussianBlur stdDeviation="2" result="rounded" data-claim-blur/>
-            <feImage x="0" y="0" width="1" height="1" result="spot" data-claim-spot href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%202%202%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22r%22%3E%3Cstop%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.5625%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.25%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.0625%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%222%22%20height%3D%222%22%20fill%3D%22url%28%23r%29%22%2F%3E%3C%2Fsvg%3E"/>
-            <feComponentTransfer in="spot" result="influence"><feFuncA type="linear" slope="1.15879"/></feComponentTransfer>
-            <feComposite in="rounded" in2="influence" operator="arithmetic" data-claim-mix k2="1" k3="0" k4="-1"/>
-            <feComponentTransfer result="shaped"><feFuncA type="linear" slope="12" intercept="0" data-claim-edge/></feComponentTransfer>
-            <feFlood flood-color="#1b1b1c"/><feComposite in2="shaped" operator="in"/>
-            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter></defs>
-        </svg>
         <h1 class="phero__copy" data-phero-copy
           aria-label="Cambian las tecnologías. Cambian los canales. Cambian los comportamientos. Cambian las reglas. ¿Por qué seguir haciendo lo mismo?">
-          <span class="phero__shift" data-phero-shift style="--claim-filter: url(#phero-fusion)">
+          <span class="phero__shift" data-phero-shift>
             <span class="phero__line" aria-hidden="true"><span class="phero__slot">¿Por qué seguir</span></span>
             <span class="phero__line" aria-hidden="true"><span class="phero__slot">haciendo lo mismo?</span></span>
           </span>
@@ -380,7 +368,7 @@
     <section class="work" id="proyectos" data-theme="light" aria-labelledby="work-title">
       <!-- Titular fijo en su posición hasta que el grid lo alcanza y lo arrastra hacia arriba (.page-head) -->
       <div class="page-head work__head">
-        <h2 class="section-title" id="work-title" data-title-fusion>Proyectos</h2>
+        <h2 class="section-title" id="work-title">Proyectos</h2>
       </div>
 
       <div class="work__grid work__grid--cases" data-cases-grid>
@@ -497,7 +485,7 @@
     <section class="news" id="noticias" data-theme="light" aria-labelledby="news-title">
       <!-- Titular fijo en su posición hasta que el grid lo alcanza y lo arrastra hacia arriba (.page-head) -->
       <div class="page-head news__head">
-        <h2 class="section-title" id="news-title" data-title-fusion>Noticias</h2>
+        <h2 class="section-title" id="news-title">Noticias</h2>
       </div>
 
       <div class="news__grid">
@@ -627,7 +615,6 @@
   <script src="./js/core.js"></script>
   <script src="./js/main.js"></script>
   <script src="./js/hero-parker.js"></script>
-  <script src="./js/title-fusion.js"></script>
 </body>
 
 </html>

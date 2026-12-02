@@ -9,9 +9,6 @@
      html[data-serif="nib"] · DaVinci → html[data-serif="davinci"].
    · Sans (--font, tokens.css): Scto Grotesk A (por defecto, sin atributo) ·
      DM Sans → html[data-sans="dm"] · General Sans → html[data-sans="general"].
-   · Titulares sin desenfoque en hover → html[data-fusion="off"]
-     (js/hero-parker.js y js/title-fusion.js no aplican el filtro de fusión).
-     Activada por defecto: solo se desactiva si se desmarca (se guarda 'on').
    Se guardan en localStorage, así que valen para todas las páginas.
    ========================================================================= */
 (() => {
@@ -40,9 +37,7 @@
     },
   ];
   // Casillas sí / no (def: marcada si no hay nada guardado; se guarda on / off)
-  const TOGGLES = [
-    { key: 'acc-fusion', attr: 'data-fusion', on: 'off', off: 'on', def: true, label: 'Titulares sin desenfoque en hover' },
-  ];
+  const TOGGLES = [];
   const isOn = o => { const v = read(o.key); return v === null ? !!o.def : v === o.on; };
 
   const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };

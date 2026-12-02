@@ -6,8 +6,6 @@
      haciendo lo mismo?»), fija (sticky) mientras el reel en miniatura, debajo,
      sube con el scroll por ENCIMA de ella.
    · Después, la hoja del manifiesto sube y tapa el hero (telón).
-   · La frase está quieta y funde sus contornos bajo el puntero (filtro SVG
-     #phero-fusion en index.html).
    · Notas (.pnote): componente disponible para palabras con data-notes (ahora
      sin uso: el carrusel ya muestra esas frases).
    · Clic en el reel: se abre a pantalla completa (FLIP) con sonido.
@@ -44,7 +42,6 @@
   color: var(--c-black); text-align: center;
 }
 .phero__shift { display: block; }
-.phero__shift.is-fusing { filter: var(--claim-filter); }
 
 /* Carrusel por palabras (js): cada línea es una máscara; las palabras entran desde
    abajo y salen por arriba (easeInOutQuart, como el claim de index-2.html).

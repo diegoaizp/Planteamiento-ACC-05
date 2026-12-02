@@ -3,7 +3,7 @@
    Siempre activa: cada página lleva html[data-typo="serif"].
    Un solo nivel de reglas: cada pieza declara aquí su resultado final.
    · Titulares grandes  → peso --serif-title-weight (300) · interletrado --serif-track
-   · Piezas de interfaz → peso 400 (botón circular, franja, palabras .hl)
+   · Piezas de interfaz → peso 400 (franja, palabras .hl). El botón circular va en sans
    Ajustes rápidos: las variables de este primer bloque.
    ========================================================================= */
 html[data-typo="serif"] {
@@ -26,8 +26,10 @@ html[data-typo="serif"] {
 html[data-typo="serif"] :is(
   .section-title, .hero__claim, .case-hero__client, .case-block__label,
   .about-value__title, .sub-step__title, .tal-job__title,
-  .circle-btn, .strip__item
+  .strip__item
 ) { font-family: var(--font-display); }
+/* Los CTA circulares (.circle-btn: «¿Hablamos?», «Más proyectos», «Todas las noticias»…)
+   van en Scto Grotesk A: toman su estilo de style.css (--t-h3, 500) */
 /* Tipo frase en los titulares que en sans iban en mayúsculas */
 html[data-typo="serif"] :is(.section-title, .case-hero__client, .case-block__label) { text-transform: none; }
 
@@ -40,7 +42,7 @@ html[data-typo="serif"] :is(
 html[data-typo="serif"] :is(.hero__claim, .case-hero__client) * { letter-spacing: inherit; }
 
 /* Piezas de interfaz en serif: Regular */
-html[data-typo="serif"] :is(.circle-btn, .strip__item) { font-weight: 400; letter-spacing: -0.022em; }
+html[data-typo="serif"] .strip__item { font-weight: 400; letter-spacing: -0.022em; }
 
 /* ---- Tamaños · escritorio ---------------------------------------------- */
 html[data-typo="serif"] .section-title {
@@ -72,10 +74,7 @@ html[data-typo="serif"] .claim__line {
   --h: 1.5em;
 }
 
-/* Botones circulares y franja «Radar creativo» */
-html[data-typo="serif"] .circle-btn {
-  font-size: calc(var(--t-h3) * 1.4); line-height: 1.05; letter-spacing: -0.015em;
-}
+/* Franja «Radar creativo» */
 html[data-typo="serif"] .strip__item { font-size: calc(var(--t-marquee) * 1.3); }
 html[data-typo="serif"] .strip__item strong {
   font-family: var(--font); font-weight: 400; font-style: normal; text-transform: none;
@@ -119,7 +118,6 @@ html[data-typo="serif"] :is(
   html[data-typo="serif"] .about-value__title { font-size: calc(13vw * var(--serif-head)); }
   html[data-typo="serif"] .tal-job__title { font-size: calc(9vw * var(--serif-head)); }
   html[data-typo="serif"] .sub-step__title { font-size: calc(11vw * var(--serif-head)); }
-  html[data-typo="serif"] .circle-btn { font-size: 7vw; }
   html[data-typo="serif"] .strip__item { font-size: 26px; }
 }
 

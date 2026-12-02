@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-typo="serif" data-team-peek="b">
+<html lang="es" data-typo="serif" data-team="grid">
 
 <head>
   <meta charset="utf-8" />
@@ -28,8 +28,10 @@
   <link rel="stylesheet" href="./css/nosotros.css" />
   <link rel="stylesheet" href="./css/client-swap.css" />
   <!-- 05 · Sistema de tamaños y contenedores (referencia basar.studio) -->
-  <link rel="stylesheet" href="./css/orbit.css" />
   <link rel="stylesheet" href="./css/sistema-05.css" />
+  <!-- Acordeón de las marcas del grupo (el de Grupo ACC; va después del sistema 05: usa su escala) -->
+  <link rel="stylesheet" href="./css/acordeon.css" />
+  <script>document.documentElement.classList.add('g3-js')</script>
   <script src="./js/favicon-marquee.js" defer></script>
 </head>
 
@@ -245,7 +247,7 @@
       <header class="about-hero" data-theme="light">
         <!-- Titular sticky en su posición hasta que la frase lo arrastra (.page-head) -->
         <div class="page-head about-head">
-          <h1 class="section-title" id="about-title" data-title-fusion>Nosotros</h1>
+          <h1 class="section-title" id="about-title">Nosotros</h1>
         </div>
 
         <p class="statement__text about-hero__statement">
@@ -347,27 +349,185 @@
       </section>
 
       <!-- ===================================================================
-           4. GRUPO ACC en órbita (05), justo debajo de «Cambiar» — como el
-              bloque «location» de basar.studio/studio: texto centrado y cinco imágenes (una por marca del grupo) que aparecen y
-              giran alrededor al entrar el ratón en la franja; al salir, desaparecen.
-              css/orbit.css · js/orbit.js
+           4. GRUPO ACC (2 dic. 2026: sin la órbita), justo debajo de «Cambiar»
+              — titular y texto centrados y, debajo, las 5 marcas en el acordeón
+              de Grupo ACC (css/acordeon.css · js/acordeon.js). Grupo ACC sale
+              del menú de momento: su contenido vive aquí
            =================================================================== -->
-      <section class="orbit about-anchor" id="grupo" data-orbit data-theme="light" aria-labelledby="grupo-title">
-        <div class="orbit__stage">
-          <ul class="orbit__ring" aria-hidden="true">
-            <li class="orbit__item" style="--w: 210px; --r: 1.14"><img src="./assets/grupo/acc-2.jpg" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 189px; --r: 0.98"><img src="./assets/grupo/eco-portatil.webp" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 197px; --r: 0.85"><img src="./assets/grupo/exp-projekt.webp" style="object-position: 80% 50%" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 188px; --r: 0.78"><img src="./assets/grupo/lur-adopcion.webp" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 210px; --r: 1"><img src="./assets/grupo/sol-enterprise.webp" alt="" loading="lazy" decoding="async" /></li>
-          </ul>
-          <div class="orbit__content">
-            <h2 class="orbit__title" id="grupo-title">Somos ACC.<br />Y somos Grupo ACC.</h2>
-            <p class="orbit__text">ACC forma parte de Grupo ACC, un ecosistema de empresas que conecta conocimiento y
-              capacidades en comunicación, marketing, ecommerce, tecnología, datos, inteligencia artificial, sistemas y
-              ciberseguridad.</p>
-            <a class="orbit__cta" href="./grupo-acc.html">Grupo ACC</a>
+      <section class="about-group about-anchor" id="grupo" data-theme="light" aria-labelledby="grupo-title">
+        <div class="about-group__head">
+          <h2 class="about-group__title" id="grupo-title" data-reveal>Somos ACC.<br />Y somos Grupo ACC.</h2>
+          <p class="about-group__text" data-reveal>ACC forma parte de Grupo ACC, un ecosistema de empresas que conecta conocimiento y
+            capacidades en comunicación, marketing, ecommerce, tecnología, datos, inteligencia artificial, sistemas y
+            ciberseguridad.</p>
+        </div>
+        <div class="g3-brands g3-brands--right about-group__brands">
+        <div class="g3-brands__list" data-acordeon>
+        <article class="g3-brand" id="acc" data-brand="acc">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="acc-btn" aria-expanded="true" aria-controls="acc-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="ACC">ACC</span></span></span>
+              <span class="g3-brand__area g3-label">Comunicación y marketing digital</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="acc-panel" role="region" aria-labelledby="acc-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/acc-4.jpg" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/logo.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Comunicación y marketing para construir marcas y hacer crecer negocios.</p>
+                  <p class="g3-text g3-brand__desc">Estrategia, creatividad, comunicación y marketing digital trabajando de forma integrada para ayudar a empresas e instituciones a conectar con sus públicos y alcanzar sus objetivos.</p>
+                  <div>
+                    <h4 class="g3-label" id="acc-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="acc-caps">
+                    <li>Estrategia de marca</li>
+                    <li>Branding</li>
+                    <li>Creatividad</li>
+                    <li>Comunicación</li>
+                    <li>Contenidos</li>
+                    <li>Campañas</li>
+                    <li>Medios</li>
+                    <li>Marketing digital</li>
+                    <li>Social media</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </article>
+        <article class="g3-brand" id="acc-ecommerce" data-brand="eco">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="acc-ecommerce-btn" aria-expanded="true" aria-controls="acc-ecommerce-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="ACC Ecommerce">ACC Ecommerce</span></span></span>
+              <span class="g3-brand__area g3-label">Ecommerce</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="acc-ecommerce-panel" role="region" aria-labelledby="acc-ecommerce-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/eco-portatil.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/acc-ecommerce.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Especialistas en crear, desarrollar y hacer crecer negocios digitales.</p>
+                  <p class="g3-text g3-brand__desc">Acompañamos todo el ciclo de un proyecto ecommerce, desde la experiencia de usuario y el desarrollo hasta la captación y la optimización.</p>
+                  <div>
+                    <h4 class="g3-label" id="acc-ecommerce-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="acc-ecommerce-caps">
+                    <li>Estrategia ecommerce</li>
+                    <li>UX/UI</li>
+                    <li>Desarrollo</li>
+                    <li>Integraciones</li>
+                    <li>Captación</li>
+                    <li>Analítica</li>
+                    <li>Optimización</li>
+                    </ul>
+                  </div>
+                  <a class="g3-more" href="https://ecommerce.acc.com.es/es" target="_blank" rel="noopener"><span class="g3-more__label">Conoce ACC Ecommerce</span><span class="msi" aria-hidden="true">arrow_outward</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="acc-experience" data-brand="exp">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="acc-experience-btn" aria-expanded="true" aria-controls="acc-experience-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="ACC Experience">ACC Experience</span></span></span>
+              <span class="g3-brand__area g3-label">Experiencias de marca</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="acc-experience-panel" role="region" aria-labelledby="acc-experience-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/exp-projekt.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/acc-experience.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Creamos experiencias para acercar las marcas a las personas.</p>
+                  <p class="g3-text g3-brand__desc">Diseñamos y producimos espacios, activaciones y eventos donde creatividad y ejecución trabajan juntas para hacer tangible la marca.</p>
+                  <div>
+                    <h4 class="g3-label" id="acc-experience-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="acc-experience-caps">
+                    <li>Espacios de marca</li>
+                    <li>Stands</li>
+                    <li>Showrooms</li>
+                    <li>Activaciones</li>
+                    <li>Patrocinios</li>
+                    <li>Experiencias de producto</li>
+                    <li>Eventos</li>
+                    </ul>
+                  </div>
+                  <a class="g3-more" href="./servicios.html#experience"><span class="g3-more__label">Conoce ACC Experience</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="lurnova" data-brand="lur">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="lurnova-btn" aria-expanded="true" aria-controls="lurnova-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Lurnova">Lurnova</span></span></span>
+              <span class="g3-brand__area g3-label">Inteligencia artificial</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="lurnova-panel" role="region" aria-labelledby="lurnova-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/lur-adopcion.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/lurnova.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Inteligencia artificial aplicada a problemas reales.</p>
+                  <p class="g3-text g3-brand__desc">Ayudamos a las organizaciones a identificar dónde puede aportar valor la IA y a convertirla en soluciones que mejoran procesos, conocimiento y productividad.</p>
+                  <div>
+                    <h4 class="g3-label" id="lurnova-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="lurnova-caps">
+                    <li>Consultoría IA</li>
+                    <li>Formación</li>
+                    <li>Automatización inteligente</li>
+                    <li>Agentes IA</li>
+                    <li>Soluciones RAG</li>
+                    <li>Modelos IA privados</li>
+                    </ul>
+                  </div>
+                  <a class="g3-more" href="https://www.lurnova.ai/es" target="_blank" rel="noopener"><span class="g3-more__label">Conoce Lurnova</span><span class="msi" aria-hidden="true">arrow_outward</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="solidkey" data-brand="sol">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="solidkey-btn" aria-expanded="true" aria-controls="solidkey-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="SolidKey">SolidKey</span></span></span>
+              <span class="g3-brand__area g3-label">Tecnología, sistemas y ciberseguridad</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="solidkey-panel" role="region" aria-labelledby="solidkey-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/sol-enterprise.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/solidkey.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Tecnología para trabajar mejor y avanzar con seguridad.</p>
+                  <p class="g3-text g3-brand__desc">Sistemas, infraestructuras, ciberseguridad y desarrollo para construir entornos tecnológicos eficientes, seguros y preparados para evolucionar.</p>
+                  <div>
+                    <h4 class="g3-label" id="solidkey-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="solidkey-caps">
+                    <li>Transformación digital</li>
+                    <li>Ciberseguridad</li>
+                    <li>Infraestructuras IT</li>
+                    <li>Cloud y hosting</li>
+                    <li>Modern Workplace</li>
+                    <li>Desarrollo de software</li>
+                    </ul>
+                  </div>
+                  <a class="g3-more" href="https://www.solidkey.es/" target="_blank" rel="noopener"><span class="g3-more__label">Conoce SolidKey</span><span class="msi" aria-hidden="true">arrow_outward</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        </div>
         </div>
       </section>
 
@@ -848,9 +1008,8 @@
   <script src="./js/core.js"></script>
   <script src="./js/caso.js"></script>
   <script src="./js/nosotros.js"></script>
-  <script src="./js/title-fusion.js"></script>
   <script src="./js/client-swap.js"></script>
-  <script src="./js/orbit.js"></script>
+  <script src="./js/acordeon.js"></script>
 </body>
 
 </html>

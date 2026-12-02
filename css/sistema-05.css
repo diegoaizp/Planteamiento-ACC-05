@@ -168,6 +168,9 @@ html[data-typo="serif"] .case-related h2.section-title#related-title {   /* «M�
 @media (min-width: 1680px) { [data-page="home"] .work { --fs-card: 30px; } }
 @media (max-width: 809px)  { [data-page="home"] .work { --fs-card: 19px; } }
 [data-page="home"] .work :is(.card__title, .card__project) { font-size: var(--fs-card); }
+/* «Más proyectos» más pegado al grid (140 → 48 px; 96 → 32 en móvil) */
+[data-page="home"] .work .circle-btn { margin-top: 48px; }
+@media (max-width: 809px) { [data-page="home"] .work .circle-btn { margin-top: 32px; } }
 
 /* Proyectos y Noticias: grids a todo el ancho de la página, como en el 04 (no se
    ciñen al contenedor de 1600): mismo margen que la cabecera */

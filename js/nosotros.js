@@ -101,7 +101,9 @@
      3. PERSONAS (prueba) — foto flotante que sigue al cursor sobre la lista
      ----------------------------------------------------------------------- */
   const team = document.querySelector('.about-team');
-  if (team && matchMedia('(hover: hover)').matches) {
+  /* html[data-team="grid"] (nosotros.html): grid clásico con fotos, sin foto flotante */
+  const isGrid = document.documentElement.getAttribute('data-team') === 'grid';
+  if (team && !isGrid && matchMedia('(hover: hover)').matches) {
     const peek = document.createElement('div');
     peek.className = 'about-peek';
     peek.setAttribute('aria-hidden', 'true');

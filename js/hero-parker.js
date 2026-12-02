@@ -8,8 +8,7 @@
       el reel en miniatura se ve entero en el primer pantallazo.
    2) Scroll (≥810): el hero está fijo (sticky); el reel sube al ritmo de la
       página por encima de la frase. La hoja del manifiesto lo tapa después.
-   3) Ratón: la frase se queda quieta y funde sus contornos bajo el puntero
-      (filtro #phero-fusion); el reel se desplaza ±12px según la altura del puntero.
+   3) Ratón: el reel se desplaza ±12px según la altura del puntero.
    5) Reel: clic → se abre a pantalla completa (FLIP) con sonido. Esc, clic
       fuera o hacer scroll hacia abajo lo devuelve a su sitio.
    6) Intro: logo, frase (las palabras suben en su máscara), reel (sube desde fuera de pantalla) y
@@ -203,14 +202,6 @@
     const availH = hero.clientHeight - padTop - gap - media.offsetHeight - bottomRoom;
     const byHeight = availH / copy.getBoundingClientRect().height * 100;
     const fs = Math.max(1, Math.min(innerWidth * .09, byWidth, byHeight > 0 ? byHeight : Infinity));
-    const sigma = fs * .028;
-    hero.querySelector('[data-claim-grow]').setAttribute('radius', fs * .042);
-    hero.querySelector('[data-claim-blur]').setAttribute('stdDeviation', sigma);
-    // Borde de la mancha: pendiente proporcional al desenfoque. Con σ × 2,6 la
-    // rampa era tan suave que las zonas «a medio fundir» salían grises (sombra
-    // junto a las letras); σ × 5 deja el borde casi binario con algo de antialias
-    // (con 255 el corte era duro y se dentaba)
-    hero.querySelector('[data-claim-edge]').setAttribute('slope', Math.max(12, sigma * 5).toFixed(2));
     hero.style.setProperty('--phero-fs', fs.toFixed(2) + 'px');
     lines.forEach(setH);
     // Franja libre bajo el reel, donde se centra la invitación a hacer scroll
@@ -240,30 +231,6 @@
      ----------------------------------------------------------------------- */
   let ptrT = 0;
   const cur = { media: 0 };
-  const spot = hero.querySelector('[data-claim-spot]');
-  const mix = hero.querySelector('[data-claim-mix]');
-  let engagement = 0;
-  let hoverPoint = null, localX = 0, localY = 0;
-  const spotPos = { x: NaN, y: NaN, r: 0 };
-  // Tamaño e intensidad del hover: radio del círculo (fracción del ancho de
-  // ventana) y cuánto engordan las letras dentro de él (máx. ~0,9)
-  const FUSE_RADIUS = .065;     // antes .09
-  const FUSE_STRENGTH = .48;    // antes .68 (y antes .82)
-  copy.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    if (!engagement) {
-      const box = shift.getBoundingClientRect();
-      localX = e.clientX - box.left;
-      localY = e.clientY - box.top;
-    }
-    hoverPoint = {x:e.clientX, y:e.clientY};
-  });
-  function releaseClaim() {
-    hoverPoint = null;
-  }
-  copy.addEventListener('pointerleave', releaseClaim);
-  copy.addEventListener('pointercancel', releaseClaim);
-  window.addEventListener('blur', releaseClaim);
   if (!reduced) {
     hero.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse' || !finePointer.matches) return;
@@ -431,8 +398,6 @@
      ----------------------------------------------------------------------- */
   let covered = false;
   claimPaused = () => covered || lbOpen || document.hidden;
-  // «Opciones» del pie → html[data-fusion="off"]: sin fusión/desenfoque bajo el puntero
-  const fusionOff = () => root.getAttribute('data-fusion') === 'off';
   const tick = dt => {
     dt = dt || 1 / 60;
     // 2 · El reel sube con la página mientras la frase se queda fija
@@ -440,30 +405,6 @@
     if (!lbOpen) {
       scrollEl.style.transform = !isMobile() && !reduced ? `translate3d(0, ${(-y).toFixed(2)}px, 0)` : '';
       if (cueEl) hero.style.setProperty('--cue-o', clamp(1 - y / CUE_FADE, 0, 1).toFixed(3));
-      if (hoverPoint && !covered && !fusionOff()) {
-        const box = shift.getBoundingClientRect();
-        const step = reduced ? 1 : 1 - Math.exp(-dt / .109);
-        localX += (hoverPoint.x - box.left - localX) * step;
-        localY += (hoverPoint.y - box.top - localY) * step;
-        const radius = innerWidth * FUSE_RADIUS;
-        // Solo se toca el filtro si la mancha se mueve: cada cambio obliga a
-        // recalcular dilatación + desenfoque sobre toda la frase
-        if (Math.abs(localX - spotPos.x) > .1 || Math.abs(localY - spotPos.y) > .1 || radius !== spotPos.r) {
-          spotPos.x = localX; spotPos.y = localY; spotPos.r = radius;
-          spot.setAttribute('width', 2 * radius);
-          spot.setAttribute('height', 2 * radius);
-          spot.setAttribute('x', (localX - radius).toFixed(1));
-          spot.setAttribute('y', (localY - radius).toFixed(1));
-        }
-      }
-      if (hoverPoint || engagement > 0) {
-        const active = hoverPoint && !covered && !fusionOff();
-        engagement = reduced ? Number(Boolean(active)) :
-          clamp(engagement + (active ? dt / .12 : -dt / .32), 0, 1);
-        const eased = engagement * engagement * (3 - 2 * engagement);
-        mix.setAttribute('k3', (FUSE_STRENGTH * eased).toFixed(4));
-        shift.classList.toggle('is-fusing', engagement > 0);
-      }
       const kMedia = 1 - Math.exp(-dt / .24);
       cur.media += (12 * ptrT - cur.media) * kMedia;
       par.style.transform = `translate3d(0, ${cur.media.toFixed(2)}px, 0)`;

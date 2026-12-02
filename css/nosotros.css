@@ -207,6 +207,56 @@ html[data-team-peek="b"] .about-peek {
   .about-peek { display: none; }
 }
 
+/* GRID CLÁSICO (nosotros.html → html[data-team="grid"]). La lista tipográfica
+   de arriba queda para nosotros-2.html. Tarjeta: foto 3:4 sobre --c-fill,
+   nombre en negro y cargo en --c-meta debajo, alineados a la izquierda.
+   7 por fila (5 en tablet, 3 en móvil). Hover: zoom suave de la foto */
+/* A sangre: anula el padding lateral de .about para ocupar todo el viewport.
+   Gap mínimo entre fotos; el texto lleva su propio margen para no tocar el borde */
+html[data-team="grid"] .about-team {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-inline: calc(-1 * var(--pad));
+  column-gap: 4px; row-gap: 48px; text-align: left;
+}
+html[data-team="grid"] .about-member__name,
+html[data-team="grid"] .about-member__role { padding-inline: 16px; }
+/* El cargo reserva siempre 2 líneas: si uno largo salta de línea, el espacio
+   entre filas no cambia y las fotos de la fila siguiente no se mueven */
+html[data-team="grid"] .about-member__role { min-height: calc(2 * 1.15em); }
+/* Tarjeta en columna: el nombre ocupa solo las líneas que necesita (no se
+   reserva hueco para que salte); el cargo sí reserva 2 líneas (ver arriba) */
+html[data-team="grid"] .about-member {
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0;
+}
+html[data-team="grid"] .about-member__photo {
+  display: block; width: 100%; aspect-ratio: 3 / 4; margin: 0 0 12px;
+  overflow: hidden; background: var(--c-fill);
+}
+html[data-team="grid"] .about-member__photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 0;
+  transition: scale var(--dur) var(--ease-out);
+}
+html[data-team="grid"] .about-member__name,
+html[data-team="grid"] .about-member__role {
+  font-size: var(--t-ui); letter-spacing: var(--track-ui); text-align: left;
+}
+@media (hover: hover) {
+  html[data-team="grid"] .about-member:hover .about-member__photo img { scale: 1.05; }
+}
+@media (max-width: 1199px) {
+  html[data-team="grid"] .about-team { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 809px) {
+  html[data-team="grid"] .about-team { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2px; row-gap: 32px; }
+  html[data-team="grid"] .about-member__name,
+  html[data-team="grid"] .about-member__role { padding-inline: 10px; }
+  html[data-team="grid"] .about-member__photo { width: 100%; aspect-ratio: 3 / 4; margin-bottom: 10px; }
+  html[data-team="grid"] .about-member__photo img { object-position: 50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-team="grid"] .about-member__photo img { transition: none; }
+}
+
 /* =========================================================================
    7. CLIENTES — franja negra de logos de la home + CTA circular
    ========================================================================= */
@@ -337,9 +387,26 @@ html[data-typo="serif"] .about-change__quote .hl {
   .about-change__label, .about-change__body { flex: none; width: 100%; }
 }
 
-/* Grupo ACC va dentro del <article> (que ya lleva el margen lateral): la órbita
-   recupera el ancho completo para que las imágenes giren a sangre */
-.about > .orbit { margin-inline: calc(var(--pad) * -1); }
+/* Grupo ACC (2 dic. 2026: sin la órbita) — titular serif y texto centrados,
+   como estaban en la órbita, y debajo el acordeón de las marcas
+   (css/acordeon.css). El aire de arriba lo da «Cambiar» (170 px abajo);
+   el de abajo, el margen de Valores (--case-gap) */
+.about-group__head {
+  max-width: 760px; margin-inline: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  text-align: center;
+}
+.about-group__title {
+  margin: 0;
+  font-family: var(--font-display); font-size: var(--fs-display); font-weight: 400;
+  line-height: 1.1; letter-spacing: 0; text-wrap: balance;
+}
+.about-group__text {   /* mismo cuerpo que la entradilla de «Cambiar» (.about-change__lead) */
+  max-width: 30em; margin: 0;
+  font-size: var(--fs-text); font-weight: 500; line-height: 1.3; letter-spacing: 0; text-wrap: pretty;
+}
+.about-group__brands { margin-top: clamp(64px, 6vw, 120px); }
+@media (max-width: 809px) { .about-group__head { gap: 22px; } }
 
 /* =========================================================================
    4. GRUPO ACC (versión B) — titular partido en la serif de titulares

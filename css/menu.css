@@ -383,3 +383,11 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 @media (max-width: 809px) {
   :root .mb__break { flex-basis: auto; margin-top: 0.25em; }
 }
+
+/* =========================================================================
+   2 dic. 2026
+   · Titulares del menú en sans (antes serif, --font-display).
+   · Pie (contacto · dirección · redes) pegado al borde inferior.
+   ========================================================================= */
+:root .mb__title { font-family: var(--font); font-weight: 400; letter-spacing: var(--track-tight); }
+:root .menu__stack.mb { padding-bottom: min(var(--pad), 32px); }

@@ -492,6 +492,3 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
   .work .card__project { font-weight: 500; }
 }
 
-/* Titulares de página (data-title-fusion) · fusión de contornos bajo el puntero,
-   como la frase del hero de la home (js/title-fusion.js envuelve el texto en este span) */
-.title-fusion__shift { display: inline-block; }
