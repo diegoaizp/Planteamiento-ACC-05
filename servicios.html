@@ -18,7 +18,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,arrow_back,arrow_forward,arrow_outward,check,close,menu&display=block" rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
@@ -27,6 +26,9 @@
   <link rel="stylesheet" href="./css/servicios.css" />
   <!-- 05 · Sistema de tamaños y contenedores (referencia basar.studio) -->
   <link rel="stylesheet" href="./css/sistema-05.css" />
+  <!-- Acordeón de servicios: el de las marcas de Grupo ACC (va después del sistema 05: usa su escala) -->
+  <link rel="stylesheet" href="./css/acordeon.css" />
+  <script>document.documentElement.classList.add('g3-js')</script>
   <script src="./js/favicon-marquee.js" defer></script>
 </head>
 
@@ -218,7 +220,7 @@
            =================================================================== -->
       <header class="svc-hero" data-theme="light">
         <div class="page-head svc-head">
-          <h1 class="section-title" id="svc-title" data-title-fusion>Servicios</h1>
+          <h1 class="section-title" id="svc-title">Servicios</h1>
         </div>
 
         <p class="statement__text svc-hero__statement">
@@ -227,244 +229,431 @@
       </header>
 
       <!-- ===================================================================
-           2. SERVICIOS EN ACORDEÓN — los 7 a la vista, uno por fila (filete
-              30% como las ofertas de Talento). Cada fila es un botón: píldora,
-              nombre en serif, nº de especialidades y «+» (gira a «×» abierto).
-              Se pueden abrir varios a la vez; «Desplegar todo» los abre todos.
-              Abierto: especialidades (24 / 500) + «Ver proyectos de…» (cols
-              2–7) y vídeo 4:5 (cols 9–11). Un #ancla (menú, otras páginas)
+           2. SERVICIOS EN ACORDEÓN (2 dic. 2026) — el acordeón de «Nuestras
+              marcas» de Grupo ACC (css/acordeon.css · js/acordeon.js): filas
+              con filete, nombre a la izquierda, nº de especialidades en
+              etiqueta y «+». Uno abierto a la vez. Abierto: subservicios (a su
+              vez desplegables, con texto pendiente salvo Estrategia de marca) y
+              «Ver proyectos de…» a la izquierda, vídeo del servicio a la derecha
+              (assets/video/servicios-*.mp4). Un #ancla (menú, otras páginas)
               abre su servicio. El tinte cream (data-svc-tint) se mantiene
               mientras la lista cruza el centro de la pantalla (servicios.js)
            =================================================================== -->
-      <div class="svc-acc" data-svc-acc>
-        <div class="svc-acc__bar">
-          <button class="svc-acc__all" type="button" data-svc-all aria-pressed="false">
-            <span class="svc-acc__all-label">Desplegar todo</span><span class="msi" aria-hidden="true">add</span>
-          </button>
+      <section class="g3-brands g3-brands--svc svc-list" aria-label="Servicios">
+        <div class="g3-brands__list" data-acordeon>
+        <article class="g3-brand" id="branding" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-branding" aria-expanded="true" aria-controls="svc-branding-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Branding">Branding</span></span></span>
+              <span class="g3-brand__area g3-label">5 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-branding-panel" role="region" aria-labelledby="svc-branding">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-branding-1" aria-expanded="true" aria-controls="sub-branding-1-panel"><span class="g3-sub__name">Estrategia de marca</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-branding-1-panel" role="region" aria-labelledby="sub-branding-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text">Auditoría y análisis competitivo, investigación con clientes y equipos, propósito, posicionamiento y valores, y plataforma y relato de marca.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-branding-2" aria-expanded="true" aria-controls="sub-branding-2-panel"><span class="g3-sub__name">Naming</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-branding-2-panel" role="region" aria-labelledby="sub-branding-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-branding-3" aria-expanded="true" aria-controls="sub-branding-3-panel"><span class="g3-sub__name">Sistemas de identidad visual</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-branding-3-panel" role="region" aria-labelledby="sub-branding-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-branding-4" aria-expanded="true" aria-controls="sub-branding-4-panel"><span class="g3-sub__name">Diseño de packaging</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-branding-4-panel" role="region" aria-labelledby="sub-branding-4">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-branding-5" aria-expanded="true" aria-controls="sub-branding-5-panel"><span class="g3-sub__name">Herramientas y formación (Brand Manual, Brand Center…)</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-branding-5-panel" role="region" aria-labelledby="sub-branding-5">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=branding"><span class="g3-more__label">Ver proyectos de Branding</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-branding.mp4" poster="./assets/video/servicios-branding.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="comunicacion" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-comunicacion" aria-expanded="true" aria-controls="svc-comunicacion-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Comunicación">Comunicación</span></span></span>
+              <span class="g3-brand__area g3-label">6 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-comunicacion-panel" role="region" aria-labelledby="svc-comunicacion">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-comunicacion-1" aria-expanded="true" aria-controls="sub-comunicacion-1-panel"><span class="g3-sub__name">Dirección creativa y producción de campañas</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-comunicacion-1-panel" role="region" aria-labelledby="sub-comunicacion-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-comunicacion-2" aria-expanded="true" aria-controls="sub-comunicacion-2-panel"><span class="g3-sub__name">Planificación y compra de medios</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-comunicacion-2-panel" role="region" aria-labelledby="sub-comunicacion-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-comunicacion-3" aria-expanded="true" aria-controls="sub-comunicacion-3-panel"><span class="g3-sub__name">Diseño gráfico</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-comunicacion-3-panel" role="region" aria-labelledby="sub-comunicacion-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-comunicacion-4" aria-expanded="true" aria-controls="sub-comunicacion-4-panel"><span class="g3-sub__name">Relaciones Públicas &amp; PR</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-comunicacion-4-panel" role="region" aria-labelledby="sub-comunicacion-4">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-comunicacion-5" aria-expanded="true" aria-controls="sub-comunicacion-5-panel"><span class="g3-sub__name">Branded content</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-comunicacion-5-panel" role="region" aria-labelledby="sub-comunicacion-5">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-comunicacion-6" aria-expanded="true" aria-controls="sub-comunicacion-6-panel"><span class="g3-sub__name">Employer branding</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-comunicacion-6-panel" role="region" aria-labelledby="sub-comunicacion-6">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=comunicacion"><span class="g3-more__label">Ver proyectos de Comunicación</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-comunicacion.mp4" poster="./assets/video/servicios-comunicacion.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="experience" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-experience" aria-expanded="true" aria-controls="svc-experience-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Experience">Experience</span></span></span>
+              <span class="g3-brand__area g3-label">3 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-experience-panel" role="region" aria-labelledby="svc-experience">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-experience-1" aria-expanded="true" aria-controls="sub-experience-1-panel"><span class="g3-sub__name">Diseño de espacios y producción de eventos</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-experience-1-panel" role="region" aria-labelledby="sub-experience-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-experience-2" aria-expanded="true" aria-controls="sub-experience-2-panel"><span class="g3-sub__name">Diseño y producción de stands</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-experience-2-panel" role="region" aria-labelledby="sub-experience-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-experience-3" aria-expanded="true" aria-controls="sub-experience-3-panel"><span class="g3-sub__name">Activaciones y experiencias de marca</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-experience-3-panel" role="region" aria-labelledby="sub-experience-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=experience"><span class="g3-more__label">Ver proyectos de Experience</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-experience.mp4" poster="./assets/video/servicios-experience.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="rrss" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-rrss" aria-expanded="true" aria-controls="svc-rrss-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="RRSS">RRSS</span></span></span>
+              <span class="g3-brand__area g3-label">3 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-rrss-panel" role="region" aria-labelledby="svc-rrss">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-rrss-1" aria-expanded="true" aria-controls="sub-rrss-1-panel"><span class="g3-sub__name">Planificación de estrategias para marcas B2B y B2C</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-rrss-1-panel" role="region" aria-labelledby="sub-rrss-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-rrss-2" aria-expanded="true" aria-controls="sub-rrss-2-panel"><span class="g3-sub__name">Creación y producción de contenidos</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-rrss-2-panel" role="region" aria-labelledby="sub-rrss-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-rrss-3" aria-expanded="true" aria-controls="sub-rrss-3-panel"><span class="g3-sub__name">Gestión de comunidades, medición y análisis</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-rrss-3-panel" role="region" aria-labelledby="sub-rrss-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=rrss"><span class="g3-more__label">Ver proyectos de RRSS</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-social-media.mp4" poster="./assets/video/servicios-social-media.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="media" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-media" aria-expanded="true" aria-controls="svc-media-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Media">Media</span></span></span>
+              <span class="g3-brand__area g3-label">4 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-media-panel" role="region" aria-labelledby="svc-media">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-media-1" aria-expanded="true" aria-controls="sub-media-1-panel"><span class="g3-sub__name">Planificación y compra de medios</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-media-1-panel" role="region" aria-labelledby="sub-media-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-media-2" aria-expanded="true" aria-controls="sub-media-2-panel"><span class="g3-sub__name">Programática</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-media-2-panel" role="region" aria-labelledby="sub-media-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-media-3" aria-expanded="true" aria-controls="sub-media-3-panel"><span class="g3-sub__name">SEM</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-media-3-panel" role="region" aria-labelledby="sub-media-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-media-4" aria-expanded="true" aria-controls="sub-media-4-panel"><span class="g3-sub__name">Social ads</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-media-4-panel" role="region" aria-labelledby="sub-media-4">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=media"><span class="g3-more__label">Ver proyectos de Media</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-media.mp4" poster="./assets/video/servicios-media.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="ecommerce" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-ecommerce" aria-expanded="true" aria-controls="svc-ecommerce-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="E-commerce">E-commerce</span></span></span>
+              <span class="g3-brand__area g3-label">6 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-ecommerce-panel" role="region" aria-labelledby="svc-ecommerce">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-ecommerce-1" aria-expanded="true" aria-controls="sub-ecommerce-1-panel"><span class="g3-sub__name">Estrategia e-commerce</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-ecommerce-1-panel" role="region" aria-labelledby="sub-ecommerce-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-ecommerce-2" aria-expanded="true" aria-controls="sub-ecommerce-2-panel"><span class="g3-sub__name">Diseño y desarrollo de plataformas de venta</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-ecommerce-2-panel" role="region" aria-labelledby="sub-ecommerce-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-ecommerce-3" aria-expanded="true" aria-controls="sub-ecommerce-3-panel"><span class="g3-sub__name">Optimización de la conversión (CRO)</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-ecommerce-3-panel" role="region" aria-labelledby="sub-ecommerce-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-ecommerce-4" aria-expanded="true" aria-controls="sub-ecommerce-4-panel"><span class="g3-sub__name">Integración de plataformas y sistemas</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-ecommerce-4-panel" role="region" aria-labelledby="sub-ecommerce-4">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-ecommerce-5" aria-expanded="true" aria-controls="sub-ecommerce-5-panel"><span class="g3-sub__name">Automatización y fidelización</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-ecommerce-5-panel" role="region" aria-labelledby="sub-ecommerce-5">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-ecommerce-6" aria-expanded="true" aria-controls="sub-ecommerce-6-panel"><span class="g3-sub__name">Analítica y crecimiento</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-ecommerce-6-panel" role="region" aria-labelledby="sub-ecommerce-6">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=ecommerce"><span class="g3-more__label">Ver proyectos de E-commerce</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-ecommerce.mp4" poster="./assets/video/servicios-ecommerce.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="mkt-digital" data-svc data-theme="light">
+          <h2 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="svc-mkt-digital" aria-expanded="true" aria-controls="svc-mkt-digital-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Mkt. Digital">Mkt. Digital</span></span></span>
+              <span class="g3-brand__area g3-label">6 especialidades</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="g3-brand__panel" id="svc-mkt-digital-panel" role="region" aria-labelledby="svc-mkt-digital">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <div class="g3-brand__body">
+                  <ul class="g3-subs" data-subs>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-mkt-digital-1" aria-expanded="true" aria-controls="sub-mkt-digital-1-panel"><span class="g3-sub__name">Consultoría del ecosistema digital</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-mkt-digital-1-panel" role="region" aria-labelledby="sub-mkt-digital-1">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-mkt-digital-2" aria-expanded="true" aria-controls="sub-mkt-digital-2-panel"><span class="g3-sub__name">Diseño web</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-mkt-digital-2-panel" role="region" aria-labelledby="sub-mkt-digital-2">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-mkt-digital-3" aria-expanded="true" aria-controls="sub-mkt-digital-3-panel"><span class="g3-sub__name">SEO</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-mkt-digital-3-panel" role="region" aria-labelledby="sub-mkt-digital-3">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-mkt-digital-4" aria-expanded="true" aria-controls="sub-mkt-digital-4-panel"><span class="g3-sub__name">GEO</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-mkt-digital-4-panel" role="region" aria-labelledby="sub-mkt-digital-4">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-mkt-digital-5" aria-expanded="true" aria-controls="sub-mkt-digital-5-panel"><span class="g3-sub__name">CRM y automatización</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-mkt-digital-5-panel" role="region" aria-labelledby="sub-mkt-digital-5">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                    <li class="g3-sub">
+                      <h3 class="g3-sub__h"><button class="g3-sub__head" type="button" id="sub-mkt-digital-6" aria-expanded="true" aria-controls="sub-mkt-digital-6-panel"><span class="g3-sub__name">Analítica</span><span class="g3-sub__icon" aria-hidden="true"></span></button></h3>
+                      <div class="g3-sub__panel" id="sub-mkt-digital-6-panel" role="region" aria-labelledby="sub-mkt-digital-6">
+                        <div class="g3-sub__inner"><div class="g3-sub__content">
+                          <p class="g3-sub__text g3-sub__text--tbd">Texto pendiente: breve descripción de la especialidad.</p>
+                        </div></div>
+                      </div>
+                    </li>
+                  </ul>
+                  <a class="g3-more" href="./proyectos.html?categoria=mkt-digital"><span class="g3-more__label">Ver proyectos de Mkt. Digital</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <figure class="g3-brand__media g3-brand__media--video" aria-hidden="true"><video src="./assets/video/servicios-mkt-digital.mp4" poster="./assets/video/servicios-mkt-digital.jpg" muted loop playsinline preload="none" data-lazy-video></video></figure>
+              </div>
+            </div>
+          </div>
+        </article>
         </div>
-
-        <section class="svc-acc__item" id="branding" data-svc data-svc-item data-theme="light" aria-labelledby="svc-branding">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-branding" aria-expanded="false" aria-controls="svc-branding-panel">
-              <span class="case-block__index">01</span>
-              <span class="svc-acc__name">Branding</span>
-              <span class="svc-acc__count">5 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-branding-panel" role="region" aria-labelledby="svc-branding">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li><a class="svc-acc__link" href="./servicio-estrategia-de-marca.html"><span class="svc-acc__link-label">Estrategia de marca</span></a></li>
-                  <li>Naming</li>
-                  <li>Sistemas de identidad visual</li>
-                  <li>Diseño de packaging</li>
-                  <li>Herramientas y formación (Brand Manual, Brand Center…)</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=branding"><span class="svc__more-label">Ver proyectos de Branding</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-branding.mp4" poster="./assets/video/servicios-branding.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="svc-acc__item" id="comunicacion" data-svc data-svc-item data-theme="light" aria-labelledby="svc-comunicacion">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-comunicacion" aria-expanded="false" aria-controls="svc-comunicacion-panel">
-              <span class="case-block__index">02</span>
-              <span class="svc-acc__name">Comunicación</span>
-              <span class="svc-acc__count">6 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-comunicacion-panel" role="region" aria-labelledby="svc-comunicacion">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li>Dirección creativa y producción de campañas</li>
-                  <li>Planificación y compra de medios</li>
-                  <li>Diseño gráfico</li>
-                  <li>Relaciones Públicas &amp; PR</li>
-                  <li>Branded content</li>
-                  <li>Employer branding</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=comunicacion"><span class="svc__more-label">Ver proyectos de Comunicación</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-comunicacion.mp4" poster="./assets/video/servicios-comunicacion.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="svc-acc__item" id="experience" data-svc data-svc-item data-theme="light" aria-labelledby="svc-experience">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-experience" aria-expanded="false" aria-controls="svc-experience-panel">
-              <span class="case-block__index">03</span>
-              <span class="svc-acc__name">Experience</span>
-              <span class="svc-acc__count">3 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-experience-panel" role="region" aria-labelledby="svc-experience">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li>Diseño de espacios y producción de eventos</li>
-                  <li>Diseño y producción de stands</li>
-                  <li>Activaciones y experiencias de marca</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=experience"><span class="svc__more-label">Ver proyectos de Experience</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-experience.mp4" poster="./assets/video/servicios-experience.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="svc-acc__item" id="rrss" data-svc data-svc-item data-theme="light" aria-labelledby="svc-rrss">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-rrss" aria-expanded="false" aria-controls="svc-rrss-panel">
-              <span class="case-block__index">04</span>
-              <span class="svc-acc__name">RRSS</span>
-              <span class="svc-acc__count">3 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-rrss-panel" role="region" aria-labelledby="svc-rrss">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li>Planificación de estrategias para marcas B2B y B2C</li>
-                  <li>Creación y producción de contenidos</li>
-                  <li>Gestión de comunidades, medición y análisis</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=rrss"><span class="svc__more-label">Ver proyectos de RRSS</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-social-media.mp4" poster="./assets/video/servicios-social-media.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="svc-acc__item" id="media" data-svc data-svc-item data-theme="light" aria-labelledby="svc-media">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-media" aria-expanded="false" aria-controls="svc-media-panel">
-              <span class="case-block__index">05</span>
-              <span class="svc-acc__name">Media</span>
-              <span class="svc-acc__count">4 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-media-panel" role="region" aria-labelledby="svc-media">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li>Planificación y compra de medios</li>
-                  <li>Programática</li>
-                  <li>SEM</li>
-                  <li>Social ads</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=media"><span class="svc__more-label">Ver proyectos de Media</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-media.mp4" poster="./assets/video/servicios-media.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="svc-acc__item" id="ecommerce" data-svc data-svc-item data-theme="light" aria-labelledby="svc-ecommerce">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-ecommerce" aria-expanded="false" aria-controls="svc-ecommerce-panel">
-              <span class="case-block__index">06</span>
-              <span class="svc-acc__name">E-commerce</span>
-              <span class="svc-acc__count">6 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-ecommerce-panel" role="region" aria-labelledby="svc-ecommerce">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li>Estrategia e-commerce</li>
-                  <li>Diseño y desarrollo de plataformas de venta</li>
-                  <li>Optimización de la conversión (CRO)</li>
-                  <li>Integración de plataformas y sistemas</li>
-                  <li>Automatización y fidelización</li>
-                  <li>Analítica y crecimiento</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=ecommerce"><span class="svc__more-label">Ver proyectos de E-commerce</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-ecommerce.mp4" poster="./assets/video/servicios-ecommerce.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="svc-acc__item" id="mkt-digital" data-svc data-svc-item data-theme="light" aria-labelledby="svc-mkt-digital">
-          <h2 class="svc-acc__heading">
-            <button class="svc-acc__btn" type="button" id="svc-mkt-digital" aria-expanded="false" aria-controls="svc-mkt-digital-panel">
-              <span class="case-block__index">07</span>
-              <span class="svc-acc__name">Mkt. Digital</span>
-              <span class="svc-acc__count">6 especialidades</span>
-              <span class="svc-acc__icon msi" aria-hidden="true">add</span>
-            </button>
-          </h2>
-          <div class="svc-acc__panel" id="svc-mkt-digital-panel" role="region" aria-labelledby="svc-mkt-digital">
-            <div class="svc-acc__clip">
-              <div class="svc-acc__inner">
-                <ul class="svc-acc__list">
-                  <li>Consultoría del ecosistema digital</li>
-                  <li>Diseño web</li>
-                  <li>SEO</li>
-                  <li>GEO</li>
-                  <li>CRM y automatización</li>
-                  <li>Analítica</li>
-                </ul>
-                <a class="svc__more svc-acc__more" href="./proyectos.html?categoria=mkt-digital"><span class="svc__more-label">Ver proyectos de Mkt. Digital</span><span class="msi" aria-hidden="true">arrow_forward</span></a>
-                <!-- Placeholder: vídeo de ambiente -->
-                <figure class="case-media svc-acc__media">
-                  <div class="case-media__frame">
-                    <video src="./assets/video/servicios-mkt-digital.mp4" poster="./assets/video/servicios-mkt-digital.jpg"
-                      muted loop playsinline preload="none" data-lazy-video aria-hidden="true"></video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      </section>
 
     </article>
 
@@ -552,9 +741,9 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
   <script src="./js/menu.js"></script>
   <script src="./js/core.js"></script>
-  <script src="./js/title-fusion.js"></script>
   <script src="./js/caso.js"></script>
   <script src="./js/servicios.js"></script>
+  <script src="./js/acordeon.js"></script>
 </body>
 
 </html>

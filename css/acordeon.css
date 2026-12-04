@@ -1,0 +1,238 @@
+/* =========================================================================
+   ACC — Acordeón (componente compartido, 2 dic. 2026)
+   Sale de «Nuestras marcas» de Grupo ACC (grupo-acc.html, lenguaje de
+   basar.studio) y se usa en:
+   · grupo-acc.html   marcas: foto con logo a la izquierda, ficha a la derecha
+                      (lógica y tinte de página en js/grupo-v3.js)
+   · nosotros.html    las mismas marcas, debajo de «Somos ACC. Y somos Grupo ACC.»,
+                      con la foto a la derecha y más pequeña (.g3-brands--right)
+   · servicios.html   los 7 servicios: subservicios a la izquierda y
+                      placeholder a la derecha (.g3-brands--svc)
+   En nosotros y servicios la lógica va en js/acordeon.js ([data-acordeon]).
+   Filas con filete, nombre a la izquierda, área en etiqueta y «+» que pasa a
+   «−»; panel con grid-template-rows 0fr → 1fr. Sin js (sin .g3-js en
+   <html>), todo abierto.
+   Variables: hereda --g3-gap / --g3-line / --g3-ease de .g3 (Grupo ACC, que
+   cambia la línea a blanco con el azul marino); fuera de .g3 usa los valores
+   por defecto. Va después de sistema-05.css (usa su escala --fs-*).
+   ========================================================================= */
+
+.g3-brands {
+  font-family: var(--font); font-weight: 400;   /* como .g3: Regular, sin negritas */
+  --acc-gap: var(--g3-gap, 20px);
+  --acc-line: var(--g3-line, var(--c-line));
+  --acc-ease: var(--g3-ease, cubic-bezier(0.58, 0, 0.56, 1));
+}
+@media (max-width: 809px) { .g3-brands { --acc-gap: var(--g3-gap, 12px); } }
+
+/* ---- Tipos del componente ---------------------------------------------- */
+.g3-label {
+  margin: 0; font-family: var(--font); font-weight: 400;
+  font-size: var(--fs-mini); line-height: 1.2;
+  letter-spacing: var(--track-mini); text-transform: uppercase;
+}
+.g3-text { margin: 0; font-size: var(--fs-text); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+
+/* ---- Texto que rueda (nombres de la lista) ------------------------------ */
+.g3-roll { display: inline-flex; overflow: hidden; height: 1.2em; line-height: 1.2; vertical-align: top; }
+.g3-roll > span {
+  position: relative; display: inline-block;
+  transition: transform var(--dur) var(--ease-io);
+}
+.g3-roll > span::after {
+  content: attr(data-t); position: absolute; left: 0; top: 100%; white-space: nowrap;
+}
+:is(a, button):is(:hover, :focus-visible) .g3-roll > span { transform: translateY(-100%); }
+
+/* ---- Enlace con flecha (el «Ver proyectos de…» de Servicios, .svc__more).
+   Tipografía de la interfaz (20 / 500); en hover se subraya solo el texto y
+   la flecha avanza (→ hacia la derecha, ↗ en diagonal si sale del sitio). */
+.g3-more {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  color: var(--c-black); text-decoration: none;
+}
+.g3-more .msi { vertical-align: 0; text-decoration: none; transition: transform var(--dur) var(--ease-out); }
+.g3-more:is(:hover, :focus-visible) .msi { transform: translateX(6px); }
+.g3-more[target="_blank"]:is(:hover, :focus-visible) .msi { transform: translate(3px, -3px); }
+
+/* =========================================================================
+   LISTA
+   ========================================================================= */
+.g3-brands__head { padding-bottom: var(--sp-24); }   /* .case-block__head */
+.g3-brands__list { border-bottom: 1px solid var(--acc-line); }
+.g3-brand { border-top: 1px solid var(--acc-line); scroll-margin-top: 110px; }
+.g3-brand__h { margin: 0; font: inherit; }
+.g3-brand__head {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--acc-gap);
+  align-items: center; padding: clamp(18px, 1.8vw, 28px) 0;
+}
+.g3-brand__head:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+/* Nosotros y Servicios: con una marca/servicio desplegado, los demás se atenúan
+   (vuelven al pasar por encima o con el foco), como los subservicios */
+:is(.page-about, .page-services) .g3-brand__head { transition: opacity var(--dur) var(--acc-ease); }
+:is(.page-about, .page-services) .g3-brands__list:has(.g3-brand.is-open) .g3-brand:not(.is-open) .g3-brand__head:not(:hover, :focus-visible) { opacity: 0.4; }
+/* Servicios: al pasar por encima de un servicio, el resto se atenúa (como las
+   candidaturas abiertas de Talento, .tc-joblist) */
+@media (hover: hover) {
+  .page-services .g3-brands__list:has(.g3-brand__head:hover) .g3-brand__head:not(:hover) { opacity: 0.45; }
+}
+.g3-brand__name { grid-column: 1 / 7; font-size: var(--fs-title); line-height: 1.2; }
+.g3-brand__area {
+  grid-column: 7 / 12; color: var(--c-meta);
+  /* mismo cuerpo e interletrado que la etiqueta de bloque (.case-block__label) */
+  font-size: var(--fs-label); letter-spacing: var(--track-caps);
+}
+.g3-brand__icon { grid-column: 12 / 13; justify-self: end; position: relative; width: 22px; height: 22px; }
+.g3-brand__icon::before, .g3-brand__icon::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor;
+  transition: transform var(--dur) var(--ease-io);
+}
+.g3-brand__icon::after { transform: rotate(90deg); }
+.g3-brand.is-open .g3-brand__icon::after { transform: rotate(0deg); }
+
+/* Panel: grid-template-rows 0fr → 1fr. Sin js, todos abiertos */
+.g3-brand__panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-slow) var(--ease-io); }
+.g3-js .g3-brand:not(.is-open) .g3-brand__panel { grid-template-rows: 0fr; }
+.g3-brand__inner { min-height: 0; overflow: hidden; }
+.g3-brand__card {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--acc-gap);
+  padding-bottom: clamp(32px, 3vw, 48px);
+  opacity: 1; transition: opacity var(--dur) var(--acc-ease);
+}
+.g3-js .g3-brand:not(.is-open) .g3-brand__card { opacity: 0; }
+/* Apertura desde un #ancla al cargar: sin animación (js/acordeon.js) */
+.g3-brands.is-instant * { transition: none !important; }
+
+/* Foto oscurecida con el logo de la marca encima, en blanco */
+.g3-brand__media {
+  position: relative; grid-column: 1 / 6; margin: 0; overflow: hidden; border-radius: var(--radius);
+  aspect-ratio: 4 / 3; background: var(--c-black);
+}
+.g3-brand__media > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+.g3-brand__media::after { content: ""; position: absolute; inset: 0; background: var(--c-overlay); }
+.g3-brand__logo {
+  position: absolute; z-index: 1; inset: 0; margin: auto;
+  width: auto; max-width: 70%; height: clamp(28px, 3vw, 46px);
+  filter: brightness(0) invert(1);
+}
+.g3-brand__logo[src$="logo.svg"] { height: clamp(40px, 4.4vw, 68px); }
+
+.g3-brand__body {
+  grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-start;
+  gap: clamp(20px, 2vw, 28px); padding-top: clamp(4px, 0.6vw, 10px);
+}
+.g3-brand__claim {
+  margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-title-l); line-height: 1.1; text-wrap: pretty;
+}
+/* Nosotros: el titular de cada marca baja un paso (title-l → title) */
+.page-about .g3-brand__claim { font-size: var(--fs-title); }
+.g3-brand__desc { max-width: 34em; }
+.g3-tags { list-style: none; margin: var(--sp-12) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+.g3-tags li {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 var(--sp-12); border-radius: var(--radius-pill);
+  font-size: var(--fs-mini); letter-spacing: var(--track-mini); text-transform: uppercase;
+  background: var(--c-fill);
+}
+.g3-brand__body .g3-more { margin-top: auto; padding-top: var(--sp-8); }
+
+@media (max-width: 1199px) {
+  .g3-brand__name { grid-column: 1 / 12; }
+  .g3-brand__area { grid-column: 1 / 12; grid-row: 2; margin-top: var(--sp-4); }
+  .g3-brand__icon { grid-row: 1; }
+  .g3-brand__media { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .g3-brand__body { grid-column: 1 / -1; padding-top: var(--sp-24); }
+}
+@media (max-width: 809px) {
+  .g3-brand__icon { width: 18px; height: 18px; }
+}
+
+/* =========================================================================
+   VARIANTE SERVICIOS (.g3-brands--svc) — subservicios a la izquierda
+   (cols 1–6) y placeholder a la derecha (cols 7–12). En tablet y móvil, los
+   subservicios primero y el placeholder debajo.
+   ========================================================================= */
+.g3-brands--svc .g3-brand__body { grid-column: 1 / 6; grid-row: 1; padding-top: 0; }
+.g3-brands--svc .g3-brand__media { grid-column: 7 / 13; grid-row: 1; }
+
+/* Subservicios: segundo nivel de acordeón dentro del servicio abierto. Lista
+   sin filetes; cada fila es un botón (nombre + «+» pequeño que pasa a «−»)
+   y despliega su texto y, si tiene página propia, el enlace con flecha.
+   Uno abierto a la vez por servicio (js/acordeon.js, [data-subs]). Sin js,
+   todos abiertos. */
+.g3-subs { list-style: none; margin: 0; padding: 0; width: 100%; }   /* sin filetes entre subservicios */
+.g3-sub__h { margin: 0; font: inherit; }
+.g3-sub__head {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16);
+  padding: var(--sp-12) 0;
+  font-size: var(--fs-text); font-weight: 500; line-height: 1.4; text-wrap: pretty;
+}
+.g3-sub__head:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* Con un subservicio desplegado, el resto baja de opacidad (vuelve al pasar
+   por encima o con el foco) */
+.g3-sub__head { transition: opacity var(--dur) var(--acc-ease); }
+.g3-subs:has(.g3-sub.is-open) .g3-sub:not(.is-open) .g3-sub__head:not(:hover, :focus-visible) { opacity: 0.35; }
+.g3-sub__head:is(:hover, :focus-visible) .g3-sub__name {
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+.g3-sub__icon { flex: none; position: relative; width: 14px; height: 14px; }
+.g3-sub__icon::before, .g3-sub__icon::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor;
+  transition: transform var(--dur) var(--ease-io);
+}
+.g3-sub__icon::after { transform: rotate(90deg); }
+.g3-sub.is-open .g3-sub__icon::after { transform: rotate(0deg); }
+
+.g3-sub__panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur) var(--ease-io); }
+.g3-js .g3-sub:not(.is-open) .g3-sub__panel { grid-template-rows: 0fr; }
+.g3-sub__inner { min-height: 0; overflow: hidden; }
+.g3-sub__content {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-16);
+  padding: 0 0 var(--sp-20);
+  opacity: 1; transition: opacity var(--dur) var(--acc-ease);
+}
+.g3-js .g3-sub:not(.is-open) .g3-sub__content { opacity: 0; }
+.g3-sub__text { margin: 0; max-width: 30em; font-size: var(--fs-ui); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.g3-sub__text--tbd { color: var(--c-meta); }   /* texto provisional, pendiente de documentación */
+
+/* Placeholder: caja gris con su etiqueta, a la espera de imagen o vídeo */
+
+/* Vídeo del servicio (Servicios): a sangre en la caja, sin velo oscuro */
+.g3-brand__media--video { background: var(--c-fill); }
+.g3-brand__media--video::after { content: none; }
+.g3-brand__media--video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 1199px) {
+  .g3-brands--svc .g3-brand__body { grid-column: 1 / -1; padding-top: 0; }
+  .g3-brands--svc .g3-brand__media { grid-column: 1 / -1; grid-row: 2; margin-top: var(--sp-32); }
+}
+
+/* =========================================================================
+   VARIANTE IMAGEN A LA DERECHA (.g3-brands--right, Nosotros) — la ficha a la
+   izquierda (cols 1–7) y la foto con el logo a la derecha, más pequeña
+   (cols 9–12). En tablet y móvil, la ficha primero y la foto debajo, a media
+   anchura.
+   ========================================================================= */
+.g3-brands--right .g3-brand__body { grid-column: 1 / 8; grid-row: 1; padding-top: 0; }
+.g3-brands--right .g3-brand__media { grid-column: 9 / 13; grid-row: 1; align-self: start; }
+.g3-brands--right .g3-brand__logo { height: clamp(22px, 2vw, 34px); }
+.g3-brands--right .g3-brand__logo[src$="logo.svg"] { height: clamp(30px, 3vw, 48px); }
+
+@media (max-width: 1199px) {
+  .g3-brands--right .g3-brand__body { grid-column: 1 / -1; }
+  .g3-brands--right .g3-brand__media { grid-column: 1 / 7; grid-row: 2; margin-top: var(--sp-32); aspect-ratio: 4 / 3; }
+}
+@media (max-width: 809px) {
+  .g3-brands--right .g3-brand__media { grid-column: 1 / 9; }
+}
+
+/* =========================================================================
+   Reducir movimiento
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .g3-brands *, .g3-brands *::before, .g3-brands *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  :is(a, button):is(:hover, :focus-visible) .g3-roll > span { transform: none; }
+}

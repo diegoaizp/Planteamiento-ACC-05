@@ -22,9 +22,13 @@
   const cur = a => a.getAttribute('aria-current') === 'page' ? ' aria-current="page"' : '';
 
   /* ---- Datos del menú base ---------------------------------------------- */
-  const titles = [...oldStack.querySelectorAll('.menu__title a')].map(a => ({
-    href: a.getAttribute('href'), label: txt(a), current: cur(a),
-  }));
+  /* Páginas ocultas del menú (cabecera y overlay) sin tocar el marcado de cada
+     página. 2 dic. 2026: Grupo ACC fuera de momento; su contenido (las marcas
+     en acordeón) pasa a Nosotros. Para recuperarla, vaciar la lista. */
+  const HIDDEN = [/grupo-acc/];
+  const titles = [...oldStack.querySelectorAll('.menu__title a')]
+    .filter(a => !HIDDEN.some(re => re.test(a.getAttribute('href'))))
+    .map(a => ({ href: a.getAttribute('href'), label: txt(a), current: cur(a) }));
   const services = [...oldStack.querySelectorAll('.menu__services .menu-svc__name a')].map(a => ({
     href: a.getAttribute('href'), label: txt(a),
   }));

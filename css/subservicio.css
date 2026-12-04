@@ -13,12 +13,12 @@
    · Siguiente  .case-next (ficha de caso)
    · Proyectos  .work.case-related + .circle-btn (ficha)
 
-   Escala (toda del sistema, nada nuevo):
-   · Servicio padre   píldora 46 px + eyebrow --t-h3 24 / 20 / 16 · 500 (cabecera de bloque)
-   · «ESTRATEGIA…»    --t-section    108 / 72 / 40 · 700 · MAYÚSCULAS
-   · Frase            --t-statement   64 / 64 / 36 · 600
-   · Título de fase   --t-case-title  52 / 42 / 28 · 500 · lh 1.15 (título de bloque)
-   · Texto de fase    --t-case-body   24 / 22 / 18 · 500 · lh 1.4 (cuerpo de bloque)
+   Escala (toda de css/tokens.css):
+   · Servicio padre   píldora 46 px + etiqueta --fs-text · 500
+   · Titular          .section-title (--fs-section × --serif-title)
+   · Frase            --fs-display
+   · Título de fase   --fs-title · 500 · lh 1.15
+   · Texto de fase    --fs-text · 500 · lh 1.4
    ========================================================================= */
 
 .sub-page { padding: 0 var(--pad); }
@@ -28,39 +28,34 @@
       .page-head: quietos en su posición (128 px; 96 en móvil) hasta que la
       frase, 160 px más abajo, los alcanza y los arrastra
    ========================================================================= */
-.sub-hero { padding: 128px 0 calc(var(--case-gap) / 2); text-align: center; }
+.sub-hero { padding: var(--sp-120) 0 calc(var(--case-gap) / 2); text-align: center; }
 
-.sub-head { --page-head-top: 128px; --page-head-gap: 160px; }
+.sub-head { --page-head-top: 128px; --page-head-gap: var(--sp-160); }
 .sub-head__stick { position: sticky; top: var(--page-head-top); z-index: 3; pointer-events: none; }
 /* El nombre de una especialidad puede ocupar dos líneas; se equilibran */
 .sub-head .section-title { text-wrap: balance; }
 
 /* Servicio padre: la cabecera de bloque (píldora + eyebrow 24/500), que en
-   Servicios es el arranque de cada servicio. Enlace de vuelta: en hover se
-   subraya el nombre (el gesto de «Ver proyectos de …») */
+   Servicios es el arranque de cada servicio. Enlace de vuelta con flecha:
+   en hover no se subraya; solo se mueve la flecha */
 .sub-parent {
-  display: inline-flex; align-items: center; gap: 16px;
-  margin-bottom: 26px; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: var(--sp-16);
+  margin-bottom: var(--sp-24); pointer-events: auto;
   color: var(--c-black); text-decoration: none;
 }
 .sub-parent__label {
-  font-size: var(--t-h3); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
-  text-decoration: underline; text-decoration-color: transparent;
-  text-decoration-thickness: 1.5px; text-underline-offset: 5px;
-  transition: text-decoration-color var(--dur-fast) linear;
+  font-size: var(--fs-text); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
 }
-.sub-parent:hover .sub-parent__label,
-.sub-parent:focus-visible .sub-parent__label { text-decoration-color: currentColor; }
 
 .sub-hero__statement { margin: 0 auto; }
 /* La palabra subrayada (con su pase de fotos) no se parte entre líneas */
 .sub-hero__statement .hl { white-space: nowrap; }
 
-@media (max-width: 1199px) { .sub-head { --page-head-gap: 120px; } }
+@media (max-width: 1199px) { .sub-head { --page-head-gap: var(--sp-120); } }
 @media (max-width: 809px) {
-  .sub-hero { padding-top: 96px; }
-  .sub-head { --page-head-top: 96px; --page-head-gap: 80px; }
-  .sub-parent { gap: 12px; margin-bottom: 16px; }
+  .sub-hero { padding-top: var(--sp-96); }
+  .sub-head { --page-head-top: 96px; --page-head-gap: var(--sp-80); }
+  .sub-parent { gap: var(--sp-12); margin-bottom: var(--sp-16); }
   .sub-parent .case-block__index { min-width: 40px; height: 40px; }
 }
 
@@ -71,7 +66,7 @@
       200 px entre contenidos y el tinte cream sin cortes)
    ========================================================================= */
 .sub-step {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-40);
   align-items: start;
   padding: calc(var(--case-gap) / 2) 0;
 }
@@ -87,17 +82,17 @@
    siempre 2 líneas o más */
 .sub-step__title {
   max-width: 10em;
-  font-size: var(--t-case-title); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em;
+  font-size: var(--fs-title); font-weight: 500; line-height: 1.15; letter-spacing: var(--track-ui);
   text-wrap: balance;
 }
 .sub-step__text {
   grid-column: 8 / 13;
-  font-size: var(--t-case-body); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-ui);
+  font-size: var(--fs-text); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-ui);
   text-wrap: pretty;
 }
 
 @media (max-width: 809px) {
-  .sub-step { grid-template-columns: 1fr; row-gap: 24px; }
-  .sub-step__head { grid-column: 1; display: flex; gap: 12px; }
+  .sub-step { grid-template-columns: 1fr; row-gap: var(--sp-24); }
+  .sub-step__head { grid-column: 1; display: flex; gap: var(--sp-12); }
   .sub-step__text { grid-column: 1; }
 }

@@ -1,13 +1,11 @@
 /* =========================================================================
-   HOME · HERO «PARKER» — index.html (la home anterior, con el reel que asoma, es index-2.html)
+   HOME · HERO «PARKER» — index.html
    Referencia: parker.studio. Mecánica:
-   · Frase gigante centrada en la serif de --font-display (Nib Pro por defecto) con el carrusel por
+   · Frase gigante centrada en la serif de --font-display con el carrusel por
      palabras del claim («Cambian las tecnologías.» → … → «¿Por qué seguir
      haciendo lo mismo?»), fija (sticky) mientras el reel en miniatura, debajo,
      sube con el scroll por ENCIMA de ella.
    · Después, la hoja del manifiesto sube y tapa el hero (telón).
-   · La frase está quieta y funde sus contornos bajo el puntero (filtro SVG
-     #phero-fusion en index.html).
    · Notas (.pnote): componente disponible para palabras con data-notes (ahora
      sin uso: el carrusel ya muestra esas frases).
    · Clic en el reel: se abre a pantalla completa (FLIP) con sonido.
@@ -16,6 +14,11 @@
 
 /* ---- Contenedor: hero fijo + hoja que lo tapa ---------------------------- */
 .phero-wrap { position: relative; }
+/* El hero no se mueve nunca: el sticky dura una pantalla más de lo que mide
+   la hoja (que puede ser más baja que el viewport) y lo que sigue (Proyectos)
+   se monta encima de ese tramo con el margen negativo, sin añadir hueco. */
+.phero-wrap { margin-bottom: -100vh; margin-bottom: -100svh; }
+.phero-wrap::after { content: ""; display: block; height: 100vh; height: 100svh; pointer-events: none; }
 
 .phero {
   --phero-pad-top: calc(var(--nav-top) + 46px + 56px);   /* bajo la nav */
@@ -24,7 +27,7 @@
   --media-gap: clamp(40px, 6vh, 88px);
   position: sticky; top: 0; z-index: 0;
   height: 100vh; height: 100svh;
-  padding: var(--phero-pad-top) var(--pad) 24px;
+  padding: var(--phero-pad-top) var(--pad) var(--sp-24);
   display: flex; flex-direction: column; align-items: center;
   background: var(--c-page);
   overflow: clip;
@@ -40,14 +43,13 @@
   /* --phero-fs (js): el mayor cuerpo con el que la línea más ancha de todas las
      frases del carrusel cabe y el reel queda a la vista en el primer pantallazo */
   font-size: var(--phero-fs, min(9vw, 200px));
-  line-height: 0.8; letter-spacing: -0.07em; cursor: default;
+  line-height: 0.85; letter-spacing: var(--track-hl); cursor: default;
   color: var(--c-black); text-align: center;
 }
 .phero__shift { display: block; }
-.phero__shift.is-fusing { filter: var(--claim-filter); }
 
 /* Carrusel por palabras (js): cada línea es una máscara; las palabras entran desde
-   abajo y salen por arriba (easeInOutQuart, como el claim de index-2.html).
+   abajo y salen por arriba (easeInOutQuart, --ease-quart).
    La máscara lleva aire arriba y abajo para no cortar «¿», tildes ni «g / q / p»,
    compensado con margen negativo para no mover el interlineado. */
 .phero__line {
@@ -64,8 +66,6 @@
   position: absolute; left: 0; top: 0; padding: 0 0.08em;
   white-space: nowrap; visibility: hidden; pointer-events: none;
 }
-
-/* Palabra con nota: subrayado fino como el manifiesto */
 /* ---- Reel en miniatura -------------------------------------------------- */
 /* .phero__scroll lo sube js con el scroll (≥810), .phero__par sigue al ratón */
 .phero__scroll { position: relative; z-index: 2; margin-top: var(--media-gap); will-change: transform; }
@@ -73,7 +73,7 @@
 .phero__media {
   position: relative; display: block;
   width: var(--media-w); height: var(--media-h);
-  overflow: hidden; background: var(--c-fill);
+  overflow: hidden; border-radius: var(--radius); background: var(--c-fill);
   cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) { .phero__media { cursor: none; } }
@@ -86,9 +86,9 @@
    «Arrastra» de los carruseles). Con ratón sigue al puntero; en táctil, fijo abajo */
 .phero__cursor {
   position: absolute; left: 0; top: 0; z-index: 2;
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 44px; padding: 0 18px 0 14px; border-radius: 99px;
-  font-size: var(--t-label); font-weight: 500; letter-spacing: var(--track-tight); line-height: 1; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  height: 44px; padding: 0 var(--sp-20) 0 var(--sp-16); border-radius: var(--radius-pill);
+  font-size: var(--fs-small); font-weight: 500; letter-spacing: var(--track-tight); line-height: 1; white-space: nowrap;
   color: var(--c-veil-ink); background: var(--c-veil);
   -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
   pointer-events: none;
@@ -115,12 +115,12 @@
     opacity: var(--cue-o, 1);
   }
   .phero__cue-in {
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-8);
     opacity: 0; transform: translateY(12px);
     transition: opacity var(--dur-slower) var(--ease-out), transform var(--dur-slower) var(--ease-out);
   }
   .phero.is-cue .phero__cue-in { opacity: 1; transform: none; }
-  .phero__cue-label { font-size: var(--t-micro); font-weight: 500; letter-spacing: var(--track-caps); text-transform: uppercase; }
+  .phero__cue-label { font-size: var(--fs-mini); font-weight: 500; letter-spacing: var(--track-caps); text-transform: uppercase; }
   .phero__cue-arrow { display: inline-flex; width: 40px; height: 40px; border: 1.25px solid currentColor; border-radius: 50%; align-items: center; justify-content: center; color: var(--c-black); }
   .phero__cue-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; animation: phero-cue-bob 1.8s var(--ease-io) infinite; }
 }
@@ -141,12 +141,8 @@
   transition: --sheet-top var(--dur) var(--ease-out), --sheet-bot var(--dur) var(--ease-out);
 }
 /* El manifiesto fuera del escenario antiguo: texto negro y sin el truco de capas */
-.phero-sheet .statement { --txt: 1; min-height: 80vh; padding-block: 120px; }   /* antes 100vh / 160px */
-@media (max-width: 809px) { .phero-sheet .statement { min-height: 0; padding-block: 48px 96px; } }   /* antes 48px / 120px */
-
-/* ---- Notas («lo mismo?») ------------------------------------------------- */
-/* Pila de píldoras pegadas (círculo con número + píldora con la frase), como los
-   botones de la nav. Cada fila sale de debajo de la anterior. */@keyframes pnote-in { to { opacity: 1; translate: 0 0; } }
+.phero-sheet .statement { --txt: 1; min-height: 80vh; padding-block: var(--sp-120); }   /* antes 100vh / 160px */
+@media (max-width: 809px) { .phero-sheet .statement { min-height: 0; padding-block: var(--sp-48) var(--sp-96); } }
 
 /* ---- Reel abierto (lightbox) ------------------------------------------- */
 .phero-lb {
@@ -160,13 +156,13 @@
 .phero-lb__box video { width: 100%; height: 100%; object-fit: cover; }
 .phero-lb__ctrl {
   position: fixed; right: var(--pad); bottom: var(--nav-top); z-index: 2;   /* abajo del viewport */
-  display: flex; gap: 4px;
+  display: flex; gap: var(--sp-4);
   opacity: 0; transition: opacity var(--dur-fast) linear;
 }
 .phero-lb[data-ready] .phero-lb__ctrl { opacity: 1; }
 .phero-lb__btn {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 75px; height: 50px; border-radius: 54px;
+  width: 75px; height: 50px; border-radius: var(--radius-pill);
   color: var(--c-white); background: var(--c-veil-ink);   /* negros: el velo blanco se perdía sobre el reel */
   transition: color var(--dur-fast) var(--ease-io), background-color var(--dur-fast) var(--ease-io);
 }
@@ -199,9 +195,9 @@
   .phero {
     --phero-pad-top: calc(var(--nav-top) + 40px + 56px);
     --media-w: calc(100vw - 2 * var(--pad));
-    --media-gap: 40px;
+    --media-gap: var(--sp-40);
   }
-  .phero__copy { line-height: 0.84; }
+  .phero__copy { line-height: 0.85; }
 }
 
 @media (prefers-reduced-motion: reduce) {  .phero__copy { transition: none; }

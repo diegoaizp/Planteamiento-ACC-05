@@ -9,7 +9,7 @@
                               centrado.
    - [data-chapters]        → (escenas) un reproductor + selector de capítulos;
                               ver «Capítulos» más abajo.
-   - [data-video-sound]     → botón coral: reproduce con sonido desde el
+   - [data-video-sound]     → capa con el puntero «Play video»: reproduce con sonido desde el
                               principio y muestra los controles nativos. Tiene
                               prioridad: mientras suena, el resto se paran. Al
                               salir de pantalla o terminar, vuelve a silencio.
@@ -86,6 +86,18 @@
     const v = btn.parentElement.querySelector('video');
     if (!v) return;
     btn.addEventListener('click', () => engage(v));
+    // Puntero «Play video»: con ratón sigue al cursor dentro del vídeo (como el del hero de la home)
+    const cursor = btn.querySelector('.case-video__cursor');
+    if (!cursor) return;
+    btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') btn.classList.add('is-hover'); });
+    btn.addEventListener('pointerleave', () => btn.classList.remove('is-hover'));
+    btn.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = btn.getBoundingClientRect();
+      cursor.style.setProperty('--cx', (e.clientX - r.left).toFixed(1) + 'px');
+      cursor.style.setProperty('--cy', (e.clientY - r.top).toFixed(1) + 'px');
+      btn.classList.add('is-hover');
+    });
   });
   /* Capítulos ([data-chapters]): un reproductor que carga cada escena.
      - Elegir capítulo → carga su vídeo y lo reproduce con sonido desde el principio.

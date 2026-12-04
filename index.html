@@ -30,13 +30,11 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
   <link rel="stylesheet" href="./css/hero-parker.css" />
   <link rel="stylesheet" href="./css/sectors-phrase.css" />
-  <link rel="stylesheet" href="./css/since.css" />
   <!-- 05 · Sistema de tamaños, contenedores y layout (referencia basar.studio/services) -->
   <link rel="stylesheet" href="./css/sistema-05.css" />
   <script src="./js/favicon-marquee.js" defer></script>
@@ -49,15 +47,7 @@
   <header class="nav" data-nav data-theme="light" data-zone="page">
     <a href="#top" class="nav__logo" aria-label="ACC — Volver al inicio">
       <svg viewBox="0 0 114 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <!-- Máscara de carga: los trazos A–C–C se dibujan y revelan el logo -->
-          <mask id="logo-loader-draw" maskUnits="userSpaceOnUse" x="-6" y="-6" width="126" height="50">
-            <path class="logo-stroke" d="M2 38 L17 1 L21 1 L36 38 M8 25 H30" />
-            <path class="logo-stroke" d="M72 13 C70 0 54 -2 47 7 C39 17 43 36 58 36 C66 36 71 31 72 25" />
-            <path class="logo-stroke" d="M112 13 C110 0 94 -2 87 7 C79 17 83 36 98 36 C106 36 111 31 112 25" />
-          </mask>
-        </defs>
-        <path id="acc-logo-path" class="logo-shape" fill="currentColor"
+        <path id="acc-logo-path" fill="currentColor"
           d="M81.2002 19C81.2002 7.58944 88.3312 0 98.472 0C106.924 0 112.945 5.20178 114 12.9485H109.459C109.039 10.3479 107.693 7.98883 105.673 6.30999C103.652 4.63115 101.093 3.74672 98.472 3.82111C91.2916 3.82111 85.6891 9.65939 85.6891 19C85.6891 28.3406 91.2916 34.1789 98.472 34.1789C101.093 34.2532 103.652 33.3687 105.673 31.6896C107.694 30.0106 109.039 27.6513 109.459 25.0504H114C112.945 32.7982 106.924 38 98.472 38C88.3312 38 81.2002 30.4084 81.2002 19ZM41.0602 19C41.0602 7.58944 48.1913 0 58.3321 0C66.7837 0 72.8022 5.20178 73.8601 12.9485H69.3175C68.8993 10.3474 67.5545 7.98757 65.5336 6.30847C63.5127 4.62938 60.9533 3.7454 58.3321 3.82111C51.1485 3.82111 45.5492 9.65939 45.5492 19C45.5492 28.3406 51.1485 34.1789 58.3321 34.1789C60.9531 34.253 63.5117 33.3683 65.5323 31.6893C67.5529 30.0102 68.898 27.6511 69.3175 25.0504H73.8601C72.8022 32.7982 66.7837 38 58.3321 38C48.1913 38 41.0602 30.4084 41.0602 19ZM33.6172 37.4152L29.4024 26.8016H8.59549L4.38284 37.4152H0L14.8935 0.582667H18.9989L10.0915 23.0322H27.9075L18.9989 0.582667H23.1023L37.999 37.4152H33.6172Z" />
       </svg>
     </a>
@@ -299,21 +289,9 @@
       <section class="phero" data-phero data-theme="light" aria-label="Introducción">
         <!-- Carrusel por palabras: js/hero-parker.js rehace las líneas (2 en desktop, 3 en móvil).
              Sin js se queda la pregunta final. -->
-        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-          <defs><filter id="phero-fusion" x="-15%" y="-40%" width="130%" height="180%" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="2" data-claim-grow/>
-            <feGaussianBlur stdDeviation="2" result="rounded" data-claim-blur/>
-            <feImage x="0" y="0" width="1" height="1" result="spot" data-claim-spot href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%202%202%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22r%22%3E%3Cstop%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.5625%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.25%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.0625%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%222%22%20height%3D%222%22%20fill%3D%22url%28%23r%29%22%2F%3E%3C%2Fsvg%3E"/>
-            <feComponentTransfer in="spot" result="influence"><feFuncA type="linear" slope="1.15879"/></feComponentTransfer>
-            <feComposite in="rounded" in2="influence" operator="arithmetic" data-claim-mix k2="1" k3="0" k4="-1"/>
-            <feComponentTransfer result="shaped"><feFuncA type="linear" slope="12" intercept="0" data-claim-edge/></feComponentTransfer>
-            <feFlood flood-color="#1b1b1c"/><feComposite in2="shaped" operator="in"/>
-            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter></defs>
-        </svg>
         <h1 class="phero__copy" data-phero-copy
           aria-label="Cambian las tecnologías. Cambian los canales. Cambian los comportamientos. Cambian las reglas. ¿Por qué seguir haciendo lo mismo?">
-          <span class="phero__shift" data-phero-shift style="--claim-filter: url(#phero-fusion)">
+          <span class="phero__shift" data-phero-shift>
             <span class="phero__line" aria-hidden="true"><span class="phero__slot">¿Por qué seguir</span></span>
             <span class="phero__line" aria-hidden="true"><span class="phero__slot">haciendo lo mismo?</span></span>
           </span>
@@ -322,11 +300,11 @@
         <div class="phero__scroll" data-phero-scroll>
           <div class="phero__par" data-phero-par>
             <button class="phero__media" type="button" data-phero-media aria-expanded="false"
-              aria-label="Ver el reel de ACC a pantalla completa">
+              aria-label="Ver el vídeo de ACC a pantalla completa">
               <video data-src-desktop="./assets/video/acc-reel-16x9.mp4" data-src-mobile="./assets/video/acc-reel-4x5.mp4"
                 muted loop playsinline preload="auto" aria-hidden="true"></video>
               <span class="phero__cursor" data-phero-cursor aria-hidden="true">
-                <svg viewBox="0 0 14 14"><path d="M2 0.5v13L13 7z" /></svg>Ver reel
+                <svg viewBox="0 0 14 14"><path d="M2 0.5v13L13 7z" /></svg>Ver vídeo
               </span>
             </button>
           </div>
@@ -378,9 +356,14 @@
          3 · CASOS — título sticky + grid de 3 columnas con anchos distintos
          =================================================================== -->
     <section class="work" id="proyectos" data-theme="light" aria-labelledby="work-title">
+      <!-- Línea de sección (css/sistema-05.css · .sec-rule) -->
+      <div class="sec-rule sec-rule--over">
+        <span class="sec-rule__label">Proyectos</span>
+        <a class="sec-rule__link" href="./proyectos.html"><span class="sec-rule__text">Todos los proyectos</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
       <!-- Titular fijo en su posición hasta que el grid lo alcanza y lo arrastra hacia arriba (.page-head) -->
       <div class="page-head work__head">
-        <h2 class="section-title" id="work-title" data-title-fusion>Proyectos</h2>
+        <h2 class="section-title" id="work-title">Proyectos</h2>
       </div>
 
       <div class="work__grid work__grid--cases" data-cases-grid>
@@ -462,6 +445,11 @@
          =================================================================== -->
     <section class="sectors-phrase" id="sectores" data-sectors-phrase data-theme="light"
       aria-label="Sectores">
+      <!-- Línea de sección (css/sistema-05.css · .sec-rule) -->
+      <div class="sec-rule sec-rule--over">
+        <span class="sec-rule__label">Sectores</span>
+        <a class="sec-rule__link" href="./proyectos.html?vista=index"><span class="sec-rule__text">Proyectos por sector</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
       <p class="sectors-phrase__text">
         Desde 1990 trabajamos con marcas de
         <a class="hl sectors-phrase__word" href="./proyectos.html?vista=index#sector-alimentacion" data-sector
@@ -495,9 +483,14 @@
          6 · NOTICIAS — fondo rosa ACC
          =================================================================== -->
     <section class="news" id="noticias" data-theme="light" aria-labelledby="news-title">
+      <!-- Línea de sección (css/sistema-05.css · .sec-rule) -->
+      <div class="sec-rule sec-rule--over">
+        <span class="sec-rule__label">Noticias</span>
+        <a class="sec-rule__link" href="./noticias.html"><span class="sec-rule__text">Todas las noticias</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
       <!-- Titular fijo en su posición hasta que el grid lo alcanza y lo arrastra hacia arriba (.page-head) -->
       <div class="page-head news__head">
-        <h2 class="section-title" id="news-title" data-title-fusion>Noticias</h2>
+        <h2 class="section-title" id="news-title">Noticias</h2>
       </div>
 
       <div class="news__grid">
@@ -627,7 +620,6 @@
   <script src="./js/core.js"></script>
   <script src="./js/main.js"></script>
   <script src="./js/hero-parker.js"></script>
-  <script src="./js/title-fusion.js"></script>
 </body>
 
 </html>

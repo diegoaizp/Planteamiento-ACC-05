@@ -10,23 +10,18 @@
               entradilla en serif (col. 2–11), una imagen centrada y el texto
               en columna de lectura (col. 4–9), primer párrafo sangrado
 
-   Escala
-   · Micro (temática, tags de tarjeta, etiquetas)  --t-micro  15 → 12 · 400 · MAYÚSCULAS
-   · Titular de tarjeta     --font          29 → 21 · 500 · lh 1.15
-   · Titular de la noticia  --font             76 → 32 · 500 · lh 1.07
-   · Tags de la noticia     --font             24 → 16 · 400
-   · Entradilla             --font-display  54 → 26 (× --serif-head) · lh 1.12
-   · Texto                  --font-display  28 → 19 (× --serif-head) · lh 1.38
+   Escala (toda de css/tokens.css)
+   · Temática, tags         --fs-mini · 400 · MAYÚSCULAS
+   · Titular de tarjeta     --fs-lead · 500 · lh 1.15
+   · Destacada              --fs-title-l · 500 (entradilla --fs-text)
    ========================================================================= */
-:root { --news-gap: 40px; }
-@media (max-width: 809px) { :root { --news-gap: 16px; } }
 
 /* =========================================================================
    PIEZAS COMUNES — micro y tags
    ========================================================================= */
 .news-thumb__tags {
   font-family: var(--font);
-  font-size: var(--t-micro); font-weight: 400; line-height: 1.35; letter-spacing: var(--track-caps);
+  font-size: var(--fs-mini); font-weight: 400; line-height: 1.4; letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
@@ -36,26 +31,21 @@
 .news-tags__more { color: var(--c-meta); white-space: nowrap; }
 
 /* =========================================================================
-   PORTADA · 1. TITULAR Y FILTRO (la barra de Proyectos, centrada)
+   PORTADA · 1. TITULAR Y FILTRO ACTIVO (solo con ?cat= / ?tag=)
    ========================================================================= */
 .news-page { padding-bottom: var(--case-gap); }
-.news-page__head { --page-head-gap: 120px; }
-@media (max-width: 809px) { .news-page__head { --page-head-gap: 56px; } }
+.news-page__head { --page-head-gap: var(--sp-120); }
+@media (max-width: 809px) { .news-page__head { --page-head-gap: var(--sp-56); } }
 
-/* Temáticas: la barra de Proyectos (.projects-bar en css/proyectos.css),
-   centrada — texto --t-ui · 500, gris; la activa en negro y subrayada */
-
+/* Sin barra de temáticas: solo el filtro activo (?cat= / ?tag=), centrado */
 .news-bar {
   position: relative; z-index: 2;
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
-  margin-bottom: 56px;
+  display: flex; justify-content: center;
+  margin-bottom: var(--sp-56);
 }
-.news-bar__cats {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px;
-  margin: 0; padding: 0; list-style: none;
-}
+.news-bar[hidden] { display: none; }
 .news-bar__btn {
-  font-size: var(--t-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
   white-space: nowrap; color: var(--c-muted);
   text-decoration: underline; text-decoration-color: transparent;
   text-decoration-thickness: 1.5px; text-underline-offset: 5px;
@@ -64,15 +54,14 @@
 .news-bar__btn:hover, .news-bar__btn:focus-visible { color: var(--c-black); }
 .news-bar__btn[aria-pressed="true"] { color: var(--c-black); text-decoration-color: currentColor; }
 
-/* Con ?tag=…: el tag activo debajo, con aspa para quitarlo */
+/* Filtro activo (temática y/o tag), con aspa para quitarlo */
 .news-bar__tag {
-  display: flex; align-items: baseline; gap: 10px; margin: 0;
-  font-size: var(--t-ui); font-weight: 500; line-height: 1.2; color: var(--c-muted);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--sp-8) var(--sp-12); margin: 0;
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; color: var(--c-muted);
 }
-.news-bar__tag[hidden] { display: none; }
 /* El aspa, inline-block: no hereda el subrayado del tag */
 .news-bar__tag .material-symbols-outlined {
-  display: inline-block; margin-left: 4px; vertical-align: -0.15em;
+  display: inline-block; margin-left: var(--sp-4); vertical-align: -0.15em;
   font-size: 1.1em; line-height: 1; transition: transform var(--dur) var(--ease-out);
 }
 .news-bar__tag .news-bar__btn:hover .material-symbols-outlined { transform: rotate(90deg); }
@@ -81,29 +70,89 @@
 .news-stage { transition: opacity var(--dur-fast) linear, transform var(--dur-fast) var(--ease-out); }
 .news-stage.is-swapping { opacity: 0; transform: translateY(12px); }
 
-.news-empty { font-size: var(--t-case-body); font-weight: 500; text-align: center; }
+.news-empty { font-size: var(--fs-text); font-weight: 500; text-align: center; }
 .news-empty .news-bar__btn { font-size: inherit; color: var(--c-black); text-decoration-color: currentColor; }
 
+@media (max-width: 809px) { .news-bar { margin-bottom: var(--sp-40); } }
+
+/* =========================================================================
+   PORTADA · 2. DESTACADA — solo en la página 1
+   Tarjeta horizontal: imagen 1/3 (a la altura del texto) · texto 2/3:
+   temática, titular grande, entradilla, fecha · lectura, tags y «Leer noticia →». En móvil, apilada
+   ========================================================================= */
+.news-feature {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--sp-48); align-items: stretch;
+  margin-bottom: var(--sp-120);
+  color: var(--c-black); text-decoration: none;
+}
+.news-feature__media {
+  grid-column: 1; position: relative;
+  margin: 0; min-height: 100%; overflow: hidden; border-radius: var(--radius);
+  background: var(--c-fill);
+}
+/* La imagen rellena el alto que marca el texto */
+.news-feature__media img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+.news-feature__body { grid-column: 2; display: flex; flex-direction: column; }
+.news-feature__cat { margin-top: 0; }
+.news-feature__title {
+  margin: var(--sp-16) 0 0;
+  font-family: var(--font); font-weight: 500;
+  font-size: var(--fs-title-l); line-height: 1.1; letter-spacing: var(--track-tight);
+  text-wrap: balance;
+}
+.news-feature__lead {
+  margin: var(--sp-24) 0 0;
+  font-size: var(--fs-text); line-height: 1.4; color: var(--c-black);
+  text-wrap: pretty;
+}
+.news-feature__meta {
+  margin: var(--sp-24) 0 0;
+  font-size: var(--fs-small); line-height: 1.3; color: var(--c-meta);
+}
+.news-feature__tags { margin-top: var(--sp-8); padding-top: 0; color: var(--c-meta); }
+.news-feature__cta {
+  display: inline-flex; align-items: center; gap: var(--sp-8); align-self: flex-start;
+  margin-top: var(--sp-32);
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+}
+.news-feature__cta .material-symbols-outlined {
+  font-size: 1.1em; line-height: 1;
+  transition: transform var(--dur) var(--ease-out);
+}
+.news-feature:hover .news-feature__media img,
+.news-feature:focus-visible .news-feature__media img { transform: scale(1.04); }
+.news-feature:hover .news-feature__cat,
+.news-feature:focus-visible .news-feature__cat { color: var(--c-black); }
+.news-feature:hover .news-feature__cta .material-symbols-outlined,
+.news-feature:focus-visible .news-feature__cta .material-symbols-outlined { transform: translateX(4px); }
+
+@media (max-width: 1199px) {
+  .news-feature { margin-bottom: var(--sp-96); column-gap: var(--sp-32); }
+}
 @media (max-width: 809px) {
-  .news-bar { margin-bottom: 40px; }
-  /* Temáticas en una fila con desplazamiento lateral, a sangre (como Proyectos) */
-  .news-bar__cats {
-    flex-wrap: nowrap; justify-content: flex-start; align-self: stretch;
-    overflow-x: auto; scrollbar-width: none;
-    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px;
-  }
-  .news-bar__cats::-webkit-scrollbar { display: none; }
+  .news-feature { display: flex; flex-direction: column; align-items: stretch; margin-bottom: var(--sp-56); }
+  .news-feature__media { min-height: 0; aspect-ratio: 1 / 1; }
+  .news-feature__cat { margin-top: var(--sp-16); }
+  .news-feature__title { margin-top: var(--sp-8); }
+  .news-feature__lead { margin-top: var(--sp-16); }
+  .news-feature__meta { margin-top: var(--sp-16); }
+  .news-feature__cta { margin-top: var(--sp-20); }
 }
 
 /* =========================================================================
-   PORTADA · 2. REJILLA — 4 columnas (3 en tablet, 2 en móvil)
+   PORTADA · 3. REJILLA — 6 por página: 3 columnas × 2 filas (2 en móvil)
    ========================================================================= */
 .news-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--news-gap); row-gap: 80px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap); row-gap: var(--sp-80);
 }
-@media (max-width: 1199px) { .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 64px; } }
-@media (max-width: 809px)  { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 1199px) { .news-grid { row-gap: var(--sp-64); } }
+@media (max-width: 809px)  { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-40); } }
 
 /* Tarjeta: columna flexible; los tags (margin-top: auto) bajan al pie */
 .news-thumb {
@@ -111,7 +160,7 @@
   color: var(--c-black); text-decoration: none;
 }
 .news-thumb__media {
-  margin: 0; aspect-ratio: 1 / 1; overflow: hidden; /* noticias: siempre 1:1 */
+  margin: 0; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); /* noticias: siempre 1:1 */
   background: var(--c-fill);
 }
 .news-thumb__media img {
@@ -119,40 +168,59 @@
   transition: transform var(--dur-slower) var(--ease-out);
 }
 .news-thumb__cat {
-  margin-top: 16px;
-  /* La tipografía de los filtros (.news-bar__btn): --t-ui · 500, gris */
-  font-family: var(--font); font-size: var(--t-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  margin-top: var(--sp-16);
+  /* La tipografía de los filtros (.news-bar__btn): --fs-ui · 500, gris */
+  font-family: var(--font); font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
   color: var(--c-muted);
   transition: color var(--dur-fast) linear;
 }
 .news-thumb__title {
-  margin-top: 10px; padding-right: 24px;
+  margin-top: var(--sp-12); padding-right: var(--sp-24);
   font-family: var(--font); font-weight: 500;
-  font-size: clamp(21px, 1.65vw, 29px); line-height: 1.15; letter-spacing: var(--track-tight);
+  font-size: var(--fs-lead); line-height: 1.15; letter-spacing: var(--track-tight);
   text-wrap: pretty;
 }
-.news-thumb__tags { margin-top: auto; padding-top: 16px; }
+.news-thumb__tags { margin-top: auto; padding-top: var(--sp-16); }
 
 /* Hover: la temática pasa a negro (como el hover de los filtros) y la imagen se acerca */
 .news-thumb:hover .news-thumb__cat, .news-thumb:focus-visible .news-thumb__cat { color: var(--c-black); }
 .news-thumb:hover .news-thumb__media img, .news-thumb:focus-visible .news-thumb__media img { transform: scale(1.05); }
 
 @media (max-width: 809px) {
-  .news-thumb__cat { margin-top: 10px; }
-  .news-thumb__title { margin-top: 6px; padding-right: 0; }
-  .news-thumb__tags { padding-top: 10px; }
+  .news-thumb__cat { margin-top: var(--sp-12); }
+  .news-thumb__title { margin-top: var(--sp-8); padding-right: 0; }
+  .news-thumb__tags { padding-top: var(--sp-12); }
 }
 
 /* =========================================================================
-   NOTICIA · 1. CABECERA — «← Noticias», filete y la fila de 12 columnas:
-   detalles (1–2) · titular (3–10) · tags (11–12)
+   PORTADA · 4. PAGINADOR — ← Anterior · 1 2 3 · Siguiente →
+   La tipografía de los filtros (.news-bar__btn): gris; la página actual en
+   negro y subrayada. Un filete encima lo separa de la rejilla
    ========================================================================= */
-/* Tablet: titular a todo el ancho; detalles y tags debajo, en dos mitades */
+.news-pager {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-24);
+  margin-top: var(--sp-96); padding-top: var(--sp-32);
+  border-top: 1px solid var(--c-line);
+}
+.news-pager__nums {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-8) var(--sp-24);
+  margin: 0; padding: 0; list-style: none;
+}
+.news-pager__num { min-width: 1.4em; font-variant-numeric: tabular-nums; }
+.news-pager__step { display: inline-flex; align-items: center; gap: var(--sp-8); }
+.news-pager__step .material-symbols-outlined {
+  font-size: 1.1em; line-height: 1;
+  transition: transform var(--dur) var(--ease-out);
+}
+.news-pager__step:not(:disabled):hover .material-symbols-outlined { transform: translateX(4px); }
+.news-pager__step:first-child:not(:disabled):hover .material-symbols-outlined { transform: translateX(-4px); }
+.news-pager__step:disabled { opacity: 0.35; cursor: default; }
+.news-pager__step:disabled:hover { color: var(--c-muted); }
 
-/* =========================================================================
-   NOTICIA · 2. CUERPO — entradilla (2–11), imagen centrada y texto (4–9)
-   ========================================================================= *//* Primer párrafo sangrado (article:not(.interview) .body>p:first-of-type en TBI) */
-
-/* =========================================================================
-   NOTICIA · 3. CITA, SIGUIENTE Y MÁS NOTICIAS
-   ========================================================================= */.case-next__client { text-wrap: balance; }
+@media (max-width: 809px) {
+  .news-pager { margin-top: var(--sp-56); padding-top: var(--sp-20); gap: var(--sp-12); }
+  .news-pager__nums { gap: var(--sp-8) var(--sp-16); }
+  /* En móvil, solo las flechas: el texto «Anterior/Siguiente» se oculta */
+  .news-pager__step { font-size: 0; }
+  .news-pager__step .material-symbols-outlined { font-size: 24px; }
+}

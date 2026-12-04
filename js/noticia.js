@@ -1,13 +1,13 @@
 /* =========================================================================
-   ACC — Noticia (noticia.html?slug=…) · maqueta de serious.business
+   ACC — Noticia (noticia.html?slug=…) · criterios de instrument.com (css/noticia.css)
    Datos: js/noticias-data.js (window.ACC_NEWS). Va ANTES de caso.js, que pone
    Lenis, nav, franja y el reveal ([data-reveal]) sobre lo que se pinta aquí.
    · Sin slug: la noticia más reciente. Slug desconocido: vuelve a Noticias
-   · Cabecera: «Temática | fecha | lectura» (la serie, si es de Radar ACC)
-     · titular · entradilla en cursiva
-   · Imagen ancha (1024:535) · texto en una columna: cuerpo en Scto Grotesk,
-     intertítulos en serif, cita opcional y cierre (contacto · Tags · Compartir)
-   · Más noticias: 5 tarjetas en la rejilla de la home (.news__grid), con la
+   · Cabecera: ruta «Noticias / Temática · fecha · lectura» (la serie, si es
+     de Radar ACC) · titular · entradilla
+   · Imagen (1024:535) · texto: intertítulos y cuerpo en sans, cita opcional
+     en serif y cierre (contacto · Tags · Compartir)
+   · Más noticias: 4 tarjetas en la rejilla de la home (.news__grid), con la
      tarjeta de noticias.html (NEWS.thumb · .news-thumb de css/noticias.css),
      primero la misma temática
    ========================================================================= */
@@ -49,7 +49,7 @@
   });
   document.head.appendChild(ld);
 
-  /* Cabecera: «Temática | fecha | lectura» · titular · entradilla ----------- */
+  /* Cabecera: ruta «Noticias / Temática · fecha · lectura» · titular · entradilla */
   const catLink = $('[data-post-cat]');
   catLink.textContent = series ? series.name : (cat.name || 'Noticias');
   catLink.href = n.cat ? `./noticias.html?cat=${encodeURIComponent(n.cat)}` : './noticias.html';
@@ -59,30 +59,7 @@
   $('[data-post-read]').textContent = `${n.read} min de lectura`;
   $('[data-post-lead]').textContent = n.lead;
 
-  /* Entrada del titular — palabra a palabra, en su sitio ---------------------
-     Cada palabra va en un <span class="nx-word">; con .is-typing en el h1
-     están a opacidad 0 (ocupando ya su hueco) y van apareciendo con un
-     fundido, una cada 110 ms (todo el titular en 1,4 s como mucho). Sin
-     desplazamiento. Con el titular entero, se suelta el resto de la página
-     (html.nx-hold → nx-release, puestos en el <head>). Solo si el <head> ha
-     puesto nx-hold: no al volver atrás ni con movimiento reducido */
-  const h1 = $('[data-post-title]');
-  const words = n.title.trim().split(/\s+/);
-  h1.innerHTML = words.map(w => `<span class="nx-word">${esc(w)}</span>`).join(' ');
-  const docEl = document.documentElement;
-  if (docEl.classList.contains('nx-hold')) {
-    h1.classList.add('is-typing');
-    const spans = [...h1.querySelectorAll('.nx-word')];
-    const step = Math.min(110, 1400 / spans.length);
-    spans.forEach((s, i) => setTimeout(() => s.classList.add('is-on'), 250 + i * step));
-    // Última palabra ya fundida: el h1 vuelve a ser texto normal y aparece el resto
-    setTimeout(() => {
-      h1.classList.remove('is-typing');
-      docEl.classList.add('nx-release');
-      docEl.classList.remove('nx-hold');
-      setTimeout(() => docEl.classList.remove('nx-release'), 1000);
-    }, 250 + (spans.length - 1) * step + 600);
-  }
+  $('[data-post-title]').textContent = n.title;
 
   /* Imagen: el marcador ancho de la referencia (1024:535, recorta con cover) */
   $('[data-post-media]').innerHTML =
@@ -130,11 +107,11 @@
     });
   });
 
-  /* Más noticias: 5 tarjetas como la home, primero la misma temática ------ */
+  /* Más noticias: 4 tarjetas como la home, primero la misma temática ------ */
   const related = $('[data-news-related]');
   if (related) {
     const pool = items.filter(x => x !== n);
-    const picked = [...pool.filter(x => x.cat === n.cat), ...pool.filter(x => x.cat !== n.cat)].slice(0, 5);
+    const picked = [...pool.filter(x => x.cat === n.cat), ...pool.filter(x => x.cat !== n.cat)].slice(0, 4);
     /* La misma tarjeta que la rejilla de noticias.html (titular sans, tags) */
     related.innerHTML = picked.map(x => NEWS.thumb(x, 3)).join('');
   }

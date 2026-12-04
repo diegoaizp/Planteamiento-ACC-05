@@ -19,7 +19,6 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
@@ -286,7 +285,7 @@
       <!-- ===================================================================
            3. EL RETO
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-reto">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-reto">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">El reto</span>
         </div>
@@ -313,7 +312,7 @@
       <!-- ===================================================================
            4. LA SOLUCIÓN
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-solucion">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-solucion">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">La solución</span>
         </div>
@@ -337,7 +336,7 @@
         </blockquote>
       </section>
 
-      <section class="case-block case-block--cont" data-theme="light" aria-label="La solución, continuación">
+      <section class="case-block case-block--cont w-medium" data-theme="light" aria-label="La solución, continuación">
         <div class="case-block__body">
           <p data-reveal>A partir de esta nueva mirada, definimos los principales elementos estratégicos de la marca y
             los trasladamos a un universo visual propio y reconocible.</p>
@@ -385,7 +384,8 @@
         </div>
       </section>
 
-      <figure class="case-media" data-theme="light" data-reveal>
+      <!-- Contenedor medium: centrada en 12 · 10 · 8 · 8 columnas -->
+      <figure class="case-media w-medium" data-theme="light" data-reveal>
         <div class="case-media__frame" style="--ar: 16 / 9;">
           <img src="./assets/case-brutus/SM_Brutus_3.jpeg" width="1920" height="1080"
             alt="Detalle visual del trabajo de Brutus" loading="lazy" decoding="async" />
@@ -395,7 +395,7 @@
       <!-- ===================================================================
            7. RESOLUCIÓN
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-resolucion">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-resolucion">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">Resolución</span>
         </div>
@@ -443,9 +443,9 @@
          9. MÁS PROYECTOS — titular sticky + una fila 5·4·3 de la home
          =================================================================== -->
     <section class="work case-related" data-theme="light" aria-labelledby="related-title">
-      <!-- Titular sticky en su posición (.page-head, como «Nosotros»): las tarjetas lo empujan hacia arriba -->
-      <div class="page-head related-head">
-        <h2 class="section-title" id="related-title">Más proyectos</h2>
+      <!-- Separador de sección (css/sistema-05.css · .sec-rule), sin titular -->
+      <div class="sec-rule sec-rule--over">
+        <h2 class="sec-rule__label" id="related-title">Proyectos relacionados</h2>
       </div>
       <div class="work__grid" data-related></div>
       <a class="circle-btn" href="./proyectos.html"><span>Todos los proyectos</span></a>

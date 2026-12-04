@@ -1,0 +1,119 @@
+/* =========================================================================
+   ACC — Oferta de empleo con el layout de instrument.com/careers (.job-detail)
+   oferta-senior-python-developer.html · se carga después de sistema-05.css
+
+   · .jd-title     título display (serif) centrado, 192 px de aire arriba y abajo
+   · .jd-bar       barra a todo el ancho entre filetes: migas de pan
+   · .jd-col       una sola columna de lectura: columnas 4–9 de 12 (escritorio),
+                   2–11 (tablet), 1–12 (móvil)
+   · .jd-desc      entradilla, cerrada por un filete
+   · .jd-details   titulares + listas y un único CTA grande
+   · .jd-overline  rótulo en versalitas sobre filete (section-header--below)
+   ========================================================================= */
+
+/* ---- Rejilla de 12 y columna de lectura ---------------------------------- */
+.jd-desc, .jd-details {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+}
+.jd-col { grid-column: 1 / -1; }
+@media (min-width: 810px)  { .jd-col { grid-column: 2 / span 10; } }
+@media (min-width: 1200px) { .jd-col { grid-column: 4 / span 6; } }
+.jd-section > .jd-col { display: block; }
+@media (min-width: 810px) {
+  .jd-section > .jd-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .jd-section > .jd-col > * { grid-column: 2 / span 10; }
+}
+@media (min-width: 1200px) { .jd-section > .jd-col > * { grid-column: 4 / span 6; } }
+
+/* ---- 1. Título ------------------------------------------------------------ */
+.jd-hero { padding-inline: var(--pad); }
+.jd-title {
+  max-width: var(--w-frase); margin: 0 auto; padding-block: var(--case-gap);
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-section); line-height: 0.95; letter-spacing: var(--track-ui);
+  text-align: center; text-wrap: balance;
+}
+
+/* ---- 2. Barra: migas de pan ---------------------------------------------- */
+.jd-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12) var(--sp-24); flex-wrap: wrap;
+  min-height: 48px; padding-block: var(--sp-8);
+  border-bottom: 1px solid var(--c-line);
+  font-size: var(--fs-label); line-height: 1.2;
+}
+.jd-crumbs { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; font-size: var(--fs-ui); }
+.jd-crumbs a { color: inherit; text-decoration: none; white-space: nowrap; }
+.jd-crumbs a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+/* La «/» va dentro del enlace: inline-block para que no herede el subrayado del hover */
+.jd-crumbs a::after { content: "/"; display: inline-block; padding-inline: var(--sp-8); color: var(--c-muted); }
+.jd-crumbs span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--c-muted); }
+@media (max-width: 809px) {
+  .jd-bar { flex-direction: column; align-items: flex-start; padding-block: var(--sp-12); }
+  .jd-crumbs { width: 100%; }
+}
+
+/* ---- 3. Entradilla y secciones -------------------------------------------- */
+.jd-desc {
+  margin-inline: var(--pad); padding-block: var(--case-gap-s);
+  border-bottom: 1px solid var(--c-line);
+}
+.jd-desc p, .jd-list li {
+  font-size: var(--fs-text); font-weight: 400; line-height: 1.4; text-wrap: pretty;
+}
+.jd-desc p + p { margin-top: var(--head-gap); }
+
+.jd-details { margin-inline: var(--pad); padding-top: var(--sp-24); }
+.jd-h2 {
+  margin: var(--case-gap-s) 0 var(--sp-32);
+  font-size: var(--fs-title); font-weight: 500; line-height: 1.15; letter-spacing: var(--track-ui);
+}
+.jd-list { margin: 0; padding-left: 1.15em; }
+.jd-list { list-style: disc; }
+.jd-list li + li { margin-top: 0.35em; }
+.jd-list li::marker { color: var(--c-muted); }
+
+/* CTA único (button-x-large de la referencia) */
+.jd-apply { margin: var(--head-gap) 0 var(--case-gap); }
+/* Misma píldora que «Contacto» de la cabecera (.nav .shape-btn): 46px de alto,
+   12 / 16 px de relleno, --fs-ui a peso 500; aquí con flecha */
+.jd-apply__btn {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  height: 46px; padding: var(--sp-12) var(--sp-16); border-radius: var(--radius-pill);
+  background: var(--c-black); color: var(--c-white); text-decoration: none;
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
+}
+.jd-apply__btn .msi { font-size: 1.1em; transition: transform var(--dur) var(--ease-out); }
+.jd-apply__btn:hover .msi { transform: translate(2px, -2px); }
+.jd-apply__note { margin-top: var(--sp-20); font-size: var(--fs-label); line-height: 1.4; color: var(--c-muted); }
+.jd-apply__note a { color: var(--c-black); text-decoration: underline; text-underline-offset: 0.18em; }
+@media (max-width: 809px) { .jd-apply__btn { height: 40px; padding: var(--sp-12) var(--sp-12); } }
+
+/* ---- 4. Rótulo de sección ------------------------------------------------ */
+.jd-section { margin: 0 var(--pad) var(--case-gap); }
+.jd-overline {
+  padding-top: var(--sp-12); border-top: 1px solid var(--c-line);
+  font-size: var(--fs-small); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-mini); text-transform: uppercase;
+}
+
+/* ---- 5. Otras posiciones y protección de datos ---------------------------- */
+.jd-section > .jd-col { margin-top: var(--head-gap); }
+.jd-others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-24); margin: 0; padding: 0; list-style: none; }
+.jd-others a {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-12);
+  padding: var(--sp-16) 0; border-bottom: 1px solid var(--c-line);
+  color: inherit; text-decoration: none;
+  font-size: var(--fs-ui); line-height: 1.3;
+  transition: opacity var(--dur-fast) linear;
+}
+.jd-others .msi { font-size: 18px; transition: transform var(--dur) var(--ease-out); }
+.jd-others a:hover .msi, .jd-others a:focus-visible .msi { transform: translate(3px, -3px); }
+.jd-others:has(a:hover) a:not(:hover) { opacity: 0.5; }
+@media (max-width: 809px) { .jd-others { grid-template-columns: 1fr; } }
+
+.jd-legal__list { margin: 0; display: flex; flex-direction: column; gap: var(--sp-8); }
+.jd-legal__list div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--sp-16); }
+.jd-legal__list dt, .jd-legal__list dd, .jd-legal__more { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--c-muted); }
+.jd-legal__list dt { font-weight: 500; color: var(--c-black); }
+.jd-legal__more { margin-top: var(--sp-16); }
+.jd-legal a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+@media (max-width: 809px) { .jd-legal__list div { grid-template-columns: 1fr; gap: 2px; } }

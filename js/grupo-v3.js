@@ -1,5 +1,5 @@
 /* =========================================================================
-   ACC — Grupo ACC (grupo-acc.html; hasta el 27 nov., grupo-acc-v3.html)
+   ACC — Grupo ACC (grupo-acc.html)
    Acordeón de «Nuestras marcas» (como la lista de servicios de basar.studio):
    · Una marca abierta a la vez. Sin hash, todas plegadas.
    · #acc, #acc-ecommerce, #acc-experience, #lurnova, #solidkey abren la suya

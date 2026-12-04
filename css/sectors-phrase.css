@@ -7,7 +7,7 @@
    · Táctil: el primer toque muestra el gif; el segundo abre el listado.
    ========================================================================= */
 .sectors-phrase {
-  position: relative; padding: 120px var(--pad) 170px;   /* arriba: aire extra tras Proyectos */
+  position: relative; padding: var(--sp-80) var(--pad) var(--sp-160);   /* arriba: aire extra tras Proyectos (antes 120) */
   background: var(--page-tint, var(--c-page));
   transition: background-color var(--dur) var(--ease-out);
 }
@@ -16,7 +16,7 @@
   position: relative; z-index: 1;
   max-width: calc((100% - 11 * 40px) / 12 * 8 + 7 * 40px); margin-inline: auto;
   text-align: center; text-wrap: balance;
-  font-size: var(--t-statement); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-statement);   /* antes 600 */
+  font-size: var(--fs-display); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-statement);   /* antes 600 */
 }
 .sectors-phrase__word {
   color: inherit; white-space: nowrap;
@@ -45,16 +45,16 @@
   .sectors-phrase__text { max-width: calc((100% - 11 * 40px) / 12 * 10 + 9 * 40px); }
 }
 @media (max-width: 1199px) {
-  .sectors-phrase { padding: 100px var(--pad) 130px; }
+  .sectors-phrase { padding: var(--sp-64) var(--pad) var(--sp-120); }   /* arriba antes 96 */
   .sectors-phrase__text { margin-left: 0; max-width: none; }
 }
 @media (max-width: 809px) {
-  .sectors-phrase { padding: 64px var(--pad) 100px; }
+  .sectors-phrase { padding: var(--sp-40) var(--pad) var(--sp-96); }   /* arriba antes 64 */
   .sectors-phrase__text { line-height: 1.3; }
   .sectors-phrase__word { white-space: normal; }
 }
 
 /* Aire entre Sectores y Noticias (home): 170 + 170 en desktop, 130 + 130 en tablet, 100 + 100 en móvil */
-.sectors-phrase ~ .news { padding-top: 170px; }
-@media (max-width: 1199px) { .sectors-phrase ~ .news { padding-top: 130px; } }
-@media (max-width: 809px) { .sectors-phrase ~ .news { padding-top: 100px; } }
+.sectors-phrase ~ .news { padding-top: var(--sp-160); }
+@media (max-width: 1199px) { .sectors-phrase ~ .news { padding-top: var(--sp-120); } }
+@media (max-width: 809px) { .sectors-phrase ~ .news { padding-top: var(--sp-96); } }

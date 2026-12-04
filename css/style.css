@@ -8,8 +8,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: var(--t-body);
-  line-height: 1.6;
+  font-size: var(--fs-body);
+  line-height: 1.5;
   color: var(--c-black);
   /* --page-tint (js): color de la paleta al hacer hover en el manifiesto. Lo comparten el
      body y todas las secciones blancas, así no se nota el corte entre secciones */
@@ -25,26 +25,15 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 3px; }
-[data-theme="dark"], .footer, .case-next, .lock-dialog { --focus-ring: var(--c-white); }
+[data-theme="dark"], .footer, .lock-dialog { --focus-ring: var(--c-white); }
 [data-theme="light"] { --focus-ring: var(--c-black); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Lenis (smooth scroll) */
+/* Lenis (smooth scroll, cargado desde CDN en cada página) */
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
-
-/* =========================================================================
-   LOADER
-   Los trazos A–C–C dibujan el logo, que luego se desliza a su sitio mientras
-   entran el reel y la navegación. El scroll nunca se bloquea durante la intro.
-   ========================================================================= */
-.logo-stroke { fill: none; stroke: var(--c-white); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.is-loading .logo-shape { opacity: 0; mask: url(#logo-loader-draw); }
-.is-loading [data-nav-item] { opacity: 0; }
-.is-loading .stage__video video { opacity: 0; }
-.is-loading .nav__logo { pointer-events: none; }
 
 /* =========================================================================
    NAV — logo + botones blancos con forma (píldora · hexágono · rectángulo)
@@ -73,8 +62,8 @@ html.lenis, html.lenis body { height: auto; }
 /* Botón con forma (base): nav y botón «Desbloquear» de Proyectos */
 .shape-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  height: 46px; padding: 12px 14px;
-  font-size: var(--t-label); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
+  height: 46px; padding: var(--sp-12) var(--sp-16);
+  font-size: var(--fs-small); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
   text-transform: uppercase; text-decoration: none;
   /* Blancos sobre el hero; negros al salir de él (js: nav[data-zone]) */
   color: var(--btn-ink, var(--c-black)); background: var(--btn-bg, var(--c-white));
@@ -82,10 +71,10 @@ html.lenis, html.lenis body { height: auto; }
 }
 .nav[data-zone="page"] { --btn-bg: var(--c-black); --btn-ink: var(--c-white); }
 .shape-btn:hover { transform: scale(1.08); }
-.shape-btn--pill { border-radius: 999px; }
-/* En la cabecera: tipo frase a --t-ui, sin escala en hover. La página actual va en
+.shape-btn--pill { border-radius: var(--radius-pill); }
+/* En la cabecera: tipo frase a --fs-ui, sin escala en hover. La página actual va en
    coral, cuadrada y subrayada (no se indica solo con color) */
-.nav .shape-btn { clip-path: none; border-radius: 99px; padding: 12px 16px; font-size: var(--t-ui); font-weight: 500; text-transform: none; }
+.nav .shape-btn { clip-path: none; border-radius: var(--radius-pill); padding: var(--sp-12) var(--sp-16); font-size: var(--fs-ui); font-weight: 500; text-transform: none; }
 .nav .shape-btn:hover { transform: none; }
 .nav .shape-btn[aria-current="page"] {
   border-radius: 0; background: var(--c-coral); color: var(--c-black);
@@ -136,7 +125,7 @@ body:has(.menu.is-open) .nav .nav__burger { filter: none; }
 body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 
 @media (max-width: 809px) {
-  .nav .shape-btn { height: 40px; padding: 10px 12px; }
+  .nav .shape-btn { height: 40px; padding: var(--sp-12) var(--sp-12); }
   .nav .nav__burger { width: 40px; padding: 0; border-radius: 50%; }
   .nav .nav__burger[aria-expanded="true"] { border-radius: 0; }
 }
@@ -153,54 +142,11 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
   --fade: 0;
   transition: --fade 550ms var(--ease-io);
 }
-.stage__sticky {
-  position: sticky; top: 0; z-index: 0;
-  height: 100vh; height: 100svh;
-  margin-bottom: -100vh; margin-bottom: -100svh;
-  overflow: hidden; pointer-events: none;
-}
-.stage__video { position: absolute; inset: 0; background: var(--c-black); opacity: calc(1 - var(--fade)); }
-.stage__video video {
-  width: 100%; height: 100%; object-fit: cover;
-  filter: brightness(0.82) blur(var(--hero-blur, 0px));
-  transform-origin: center;
-}
-.stage__scrim { position: absolute; inset: 0; background: var(--c-scrim); }
 
 /* Espaciador del hero: 75% del alto para que el manifiesto entre antes sobre el reel
    (empieza a asomar con el primer scroll, sin verse al cargar) */
 .hero { position: relative; z-index: 1; height: 75vh; height: 75svh; }
 @media (max-width: 809px) { .hero { height: 100vh; height: 100svh; } }
-
-/* Frase: centrada en vertical, alineada a la izquierda con su borde izquierdo en el
-   centro de la página y confinada a la mitad derecha. El cuerpo (--claim-fs, js/main.js)
-   es el mayor con el que «Cambian los comportamientos.», la frase más larga del carrusel,
-   cabe en una línea. La frase de cierre es más larga: salta a dos líneas (entre sus dos
-   partes, que nunca se parten) y sigue centrada. */
-.hero__claim {
-  position: absolute; left: 50vw; top: 50%; translate: 0 -50%;
-  color: var(--c-white);
-  width: calc(50vw - var(--pad));
-  font-size: var(--claim-fs, min(var(--t-claim), 3vw)); font-weight: 600; line-height: 1.2; letter-spacing: var(--track-ui);
-  white-space: normal; text-wrap: balance;
-  opacity: calc((1 - var(--fade)) * var(--claim-o, 1));
-  filter: blur(var(--claim-blur, 0px));
-}
-.claim__line { display: inline-grid; overflow: hidden; vertical-align: top; }
-.claim__slot { grid-area: 1 / 1; white-space: nowrap; }
-/* Carrusel continuo: acelera al salir y frena con ease al llegar (easeInOutQuart) */
-.claim__w { display: inline-block; transition: transform var(--claim-dur, 520ms) var(--ease-quart); }
-.claim__slot.is-below .claim__w { transform: translateY(calc(var(--h, 1.2em) * 1.05)); }
-.claim__slot.is-above .claim__w { transform: translateY(calc(var(--h, 1.2em) * -1.05)); }
-
-@media (max-width: 1199px) {
-  .hero__claim {
-    left: var(--pad); top: calc(50% + 16px); translate: none;
-    width: auto; font-size: min(var(--t-claim), 9.5vw); white-space: normal;
-  }
-  .claim__line { display: grid; }
-  .claim__slot { white-space: normal; }
-}
 
 /* =========================================================================
    MANIFIESTO — palabras clave subrayadas; en hover aparece su gif encima
@@ -208,13 +154,13 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 .statement {
   position: relative; z-index: 1;
   display: flex; align-items: center; justify-content: center;
-  min-height: 100vh; padding: 160px 160px;
+  min-height: 100vh; padding: var(--sp-160) var(--sp-160);
   color: color-mix(in srgb, var(--c-black) calc(var(--txt, var(--fade)) * 100%), var(--c-white));
   /* Fondo transparente: se ve el del body (blanco o --page-tint en hover) */
 }
 .statement__text {
   max-width: 1120px; text-align: center; text-wrap: balance;
-  font-size: var(--t-statement); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-statement);   /* antes 600 */
+  font-size: var(--fs-display); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-statement);   /* antes 600 */
 }
 .hl {
   position: relative; cursor: pointer;
@@ -233,32 +179,32 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 .hl__gif video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hl:hover .hl__gif, .hl:focus-visible .hl__gif, .hl.is-on .hl__gif { opacity: 1; scale: 1; }
 
-@media (max-width: 1199px) { .statement { padding: 160px var(--pad); } }
-@media (max-width: 809px)  { .statement { min-height: 0; padding: 48px var(--pad) 120px; } .statement__text { line-height: 1.3; } }
+@media (max-width: 1199px) { .statement { padding: var(--sp-160) var(--pad); } }
+@media (max-width: 809px)  { .statement { min-height: 0; padding: var(--sp-48) var(--pad) var(--sp-120); } .statement__text { line-height: 1.3; } }
 
 /* =========================================================================
    TÍTULO DE SECCIÓN (108 / 700 / MAYÚSCULAS)
    ========================================================================= */
 .section-title {
-  font-size: var(--t-section); font-weight: 700; line-height: 1.1;
+  font-size: var(--fs-section); font-weight: 700; line-height: 1.1;
   text-transform: uppercase; text-align: center;
 }
 /* =========================================================================
    TARJETA — imagen + textos; hover = zoom suave de la imagen
    ========================================================================= */
 .card { display: block; text-decoration: none; color: inherit; }
-.card__media { position: relative; overflow: hidden; background: var(--c-fill); aspect-ratio: var(--ratio, 503 / 437); }
+.card__media { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--c-fill); aspect-ratio: var(--ratio, 503 / 437); }
 .card__media > img, .card__media > video {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform var(--dur-slower) var(--ease-out);
 }
 .card:hover .card__media > img, .card:hover .card__media > video,
 .card:focus-visible .card__media > img, .card:focus-visible .card__media > video { transform: scale(1.05); }
-.card__meta { margin-top: 10px; }
-.card__title { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; }
+.card__meta { margin-top: var(--sp-12); }
+.card__title { font-size: var(--fs-text); font-weight: 500; line-height: 1.2; }
 /* Proyecto: mismo tamaño y peso que el cliente, solo cambia el color */
-.card__project { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; color: var(--c-meta); }
-.card__tag { font-size: var(--t-tag); font-weight: 400; line-height: 1.6; color: var(--c-meta); }
+.card__project { font-size: var(--fs-text); font-weight: 500; line-height: 1.2; color: var(--c-meta); }
+.card__tag { font-size: var(--fs-small); font-weight: 400; line-height: 1.5; color: var(--c-meta); }
 /* Proyectos (home y página de Proyectos): marca y título en un peso más gordo.
    Las noticias mantienen 500. */
 .work .card__title, .work .card__project { font-weight: var(--w-project); }
@@ -267,15 +213,15 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
    CASOS — título sticky + grid de casos
    ========================================================================= */
 .work {
-  position: relative; padding: 200px var(--pad) 240px;
+  position: relative; padding: var(--sp-200) var(--pad) var(--sp-240);
   background: var(--page-tint, var(--c-page));
   transition: background-color var(--dur) var(--ease-out);
 }
 .work__title { position: sticky; top: var(--sticky-title-top); z-index: 3; pointer-events: none; }
 .work__grid {
-  position: relative; z-index: 1; margin-top: 160px;
+  position: relative; z-index: 1; margin-top: var(--sp-160);
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 40px; row-gap: var(--row-gap); align-items: start;
+  column-gap: var(--sp-40); row-gap: var(--row-gap); align-items: start;
 }
 .work__grid .card { grid-column: span var(--span, 4); }
 
@@ -285,17 +231,17 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
    no se mueve mientras lo siguiente sube por el hueco (::after) y, cuando lo
    alcanza, lo arrastra hacia arriba. Cada página fija su --page-head-gap.
    ========================================================================= */
-.page-head { --page-head-top: 200px; --page-head-gap: 120px; }
+.page-head { --page-head-top: 200px; --page-head-gap: var(--sp-120); }
 .page-head > .section-title { position: sticky; top: var(--page-head-top); z-index: 3; pointer-events: none; }
 .page-head::after { content: ""; display: block; height: var(--page-head-gap); }
 @media (max-width: 809px) { .page-head { --page-head-top: 120px; } }
 /* Home: «Proyectos» se queda fijo y el grid lo arrastra; el hueco lo da --page-head-gap */
-.work__head { --page-head-top: var(--sticky-title-top); --page-head-gap: 220px; }
+.work__head { --page-head-top: var(--sticky-title-top); --page-head-gap: var(--sp-240); }
 .work .work__head + .work__grid { margin-top: 0; }
-@media (max-width: 809px) { .work__head { --page-head-gap: 120px; } }
+@media (max-width: 809px) { .work__head { --page-head-gap: var(--sp-120); } }
 @media (max-width: 809px) {
-  .work { padding: 120px var(--pad) 160px; }
-  .work__grid { grid-template-columns: 1fr; margin-top: 80px; }
+  .work { padding: var(--sp-120) var(--pad) var(--sp-160); }
+  .work__grid { grid-template-columns: 1fr; margin-top: var(--sp-80); }
   .work__grid .card { grid-column: auto; }
 }
 
@@ -316,8 +262,8 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 .circle-btn {
   --circle-size: 130px;
   position: relative; display: flex; align-items: center; justify-content: center;
-  width: 220px; height: 220px; margin: 140px auto 0; padding: 0 20px; text-align: center;
-  font-size: var(--t-h3); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-tight);
+  width: 220px; height: 220px; margin: var(--sp-160) auto 0; padding: 0 var(--sp-20); text-align: center;
+  font-size: var(--fs-text); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-tight);
   color: var(--c-black); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
 }
 .circle-btn::before {
@@ -337,34 +283,27 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 .circle-btn span { position: relative; }
 /* El botón pasa por encima del titular sticky «Proyectos» (z-index 3) cuando se cruzan */
 .work .circle-btn { z-index: 4; }
-@media (max-width: 809px) { .circle-btn { --circle-size: 110px; width: 180px; height: 180px; margin-top: 96px; } }
-
-/* =========================================================================
-   SECTORES (home) — titular sticky; la frase vive en css/sectors-phrase.css
-   ========================================================================= */
-.sectors__head { --page-head-top: var(--sticky-title-top); --page-head-gap: 160px; }
-@media (max-width: 809px) { .sectors__head { --page-head-gap: 80px; } }
+@media (max-width: 809px) { .circle-btn { --circle-size: 110px; width: 180px; height: 180px; margin-top: var(--sp-96); } }
 
 /* =========================================================================
    NOTICIAS — fondo rosa de acento ACC
    ========================================================================= */
-.news { padding: 200px var(--pad); background: var(--page-tint, var(--c-page)); color: var(--c-black);
+.news { padding: var(--sp-200) var(--pad); background: var(--page-tint, var(--c-page)); color: var(--c-black);
   transition: background-color var(--dur) var(--ease-out); }
 .news .circle-btn::before { background: var(--c-green); }
-.news__head { --page-head-top: var(--sticky-title-top); --page-head-gap: 220px; }
-.news__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+.news__head { --page-head-top: var(--sticky-title-top); --page-head-gap: var(--sp-240); }
+.news__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-32); }
+.news__grid > :nth-child(n+5) { display: none; }
 /* Noticias: imagen siempre 1:1 (home, «Más noticias» y rejilla de noticias.html) */
 .news .card__media { --ratio: 1 / 1; background: var(--c-fill); }
 .news .card__tag { color: var(--c-muted); }
 /* Menos tarjetas cuanto más estrecha la pantalla, siempre en una sola fila
-   completa: 5 → 4 (<1440) → 3 (<1200) → 2 apiladas (móvil) */
-@media (max-width: 1439px) { .news__grid { grid-template-columns: repeat(4, 1fr); }
-  .news__grid > :nth-child(n+5) { display: none; } }
+   completa: 4 → 3 (<1200) → 2 apiladas (móvil) */
 @media (max-width: 1199px) { .news__grid { grid-template-columns: repeat(3, 1fr); }
   .news__grid > :nth-child(n+4) { display: none; } }
-@media (max-width: 809px)  { .news { padding: 120px var(--pad); } .news__grid { grid-template-columns: 1fr; row-gap: 56px; }
+@media (max-width: 809px)  { .news { padding: var(--sp-120) var(--pad); } .news__grid { grid-template-columns: 1fr; row-gap: var(--sp-56); }
   .news__grid > :nth-child(n+3) { display: none; }
-  .news__head { --page-head-gap: 120px; } }
+  .news__head { --page-head-gap: var(--sp-120); } }
 
 /* =========================================================================
    FRANJA NEWSLETTER (coral, marquee con estrella)
@@ -376,8 +315,8 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 .strip__track { display: flex; will-change: transform; }
 .strip__group { display: flex; align-items: center; }
 .strip__item {
-  display: inline-flex; align-items: center; padding-right: 35px;
-  font-size: var(--t-marquee); font-weight: 400; line-height: 1; white-space: nowrap;
+  display: inline-flex; align-items: center; padding-right: var(--sp-32);
+  font-size: var(--fs-ui); font-weight: 400; line-height: 1; white-space: nowrap;
 }
 .strip__item strong { font-weight: 600; margin-left: 0.3em; text-transform: uppercase; }
 /* Logo «Radar Creativo» (assets/brand/radar-creativo.svg) como máscara: toma el color del texto
@@ -391,7 +330,7 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 }
 /* Estrella de 8 rayos (Noun Project · Mol Media) que gira sin parar, del alto de la tipografía (1em), en sentido antihorario */
 .strip__dot {
-  width: 1em; height: 1em; font-size: var(--t-marquee); margin-right: 35px; flex: none; background: var(--c-black);
+  width: 1em; height: 1em; font-size: var(--fs-ui); margin-right: var(--sp-32); flex: none; background: var(--c-black);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6.15 6.6 88 88'%3E%3Cpath d='m48.305 51.375-35.668 5.4844c-3.4531 0-6.2539-2.8008-6.2539-6.2539 0-3.4492 2.8008-6.2539 6.2539-6.2539l35.668 5.4883-29.102-21.34c-2.4414-2.4414-2.4414-6.4023 0-8.8438 2.4414-2.4375 6.4023-2.4375 8.8438 0l21.336 29.102-5.4844-35.668c0-3.4492 2.8008-6.25 6.2539-6.25 3.4492 0 6.25 2.8008 6.25 6.25l-5.4844 35.668 21.34-29.102c2.4414-2.4375 6.4023-2.4375 8.8438 0 2.4375 2.4414 2.4375 6.4023 0 8.8438l-29.102 21.34 35.668-5.4883c3.4492 0 6.25 2.8047 6.25 6.2539 0 3.4531-2.8008 6.2539-6.25 6.2539l-35.668-5.4844 29.102 21.336c2.4375 2.4414 2.4375 6.4023 0 8.8438-2.4414 2.4414-6.4023 2.4414-8.8438 0l-21.34-29.102 5.4844 35.668c0 3.4531-2.8008 6.2539-6.25 6.2539-3.4531 0-6.2539-2.8008-6.2539-6.2539l5.4844-35.668-21.336 29.102c-2.4414 2.4414-6.4023 2.4414-8.8438 0-2.4414-2.4414-2.4414-6.4023 0-8.8438z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6.15 6.6 88 88'%3E%3Cpath d='m48.305 51.375-35.668 5.4844c-3.4531 0-6.2539-2.8008-6.2539-6.2539 0-3.4492 2.8008-6.2539 6.2539-6.2539l35.668 5.4883-29.102-21.34c-2.4414-2.4414-2.4414-6.4023 0-8.8438 2.4414-2.4375 6.4023-2.4375 8.8438 0l21.336 29.102-5.4844-35.668c0-3.4492 2.8008-6.25 6.2539-6.25 3.4492 0 6.25 2.8008 6.25 6.25l-5.4844 35.668 21.34-29.102c2.4414-2.4375 6.4023-2.4375 8.8438 0 2.4375 2.4414 2.4375 6.4023 0 8.8438l-29.102 21.34 35.668-5.4883c3.4492 0 6.25 2.8047 6.25 6.2539 0 3.4531-2.8008 6.2539-6.25 6.2539l-35.668-5.4844 29.102 21.336c2.4375 2.4414 2.4375 6.4023 0 8.8438-2.4414 2.4414-6.4023 2.4414-8.8438 0l-21.34-29.102 5.4844 35.668c0 3.4531-2.8008 6.2539-6.25 6.2539-3.4531 0-6.2539-2.8008-6.2539-6.2539l5.4844-35.668-21.336 29.102c-2.4414 2.4414-6.4023 2.4414-8.8438 0-2.4414-2.4414-2.4414-6.4023 0-8.8438z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   animation: strip-spin 4s linear infinite;
@@ -403,15 +342,15 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
    FOOTER — compacto
    ========================================================================= */
 .footer {
-  display: flex; flex-direction: column; gap: 72px;
-  padding: 80px var(--pad) var(--pad);
+  display: flex; flex-direction: column; gap: var(--sp-80);
+  padding: var(--sp-80) var(--pad) var(--pad);
   background: var(--c-black); color: var(--c-white);
-  font-size: var(--t-body); line-height: 1.6;
+  font-size: var(--fs-body); line-height: 1.5;
 }
-.footer__cols { display: flex; gap: 120px; flex-wrap: wrap; }
-.footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.footer__cols { display: flex; gap: var(--sp-120); flex-wrap: wrap; }
+.footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-12); }
 .footer__pill {
-  display: inline-block; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px;
+  display: inline-block; padding: 0 var(--sp-8); border: 1px solid currentColor; border-radius: var(--radius-pill);
   line-height: 1.5;
 }
 .footer__col a { text-decoration: underline; text-underline-offset: 2px; }
@@ -419,8 +358,8 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 /* Certificaciones y partners oficiales (PNG blancos sobre transparente, sin invert).
    Asociadas al bloque Grupo ACC (.footer__group): una sola línea bajo su logo. */
 .footer__certs {
-  display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 20px;
-  margin-top: 8px;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: var(--sp-20);
+  margin-top: var(--sp-8);
 }
 .footer__cert {
   display: block; flex: none; height: 22px; width: auto; object-fit: contain; opacity: 0.85;
@@ -434,35 +373,18 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
 .footer__cert-link:hover .footer__cert,
 .footer__cert-link:focus-visible .footer__cert { opacity: 1; }
 .footer__cert-link:focus-visible { outline: 2px solid var(--c-white); outline-offset: 4px; }
-/* Opciones de previsualización */
-.footer__options { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-top: -32px; font-size: var(--t-micro); line-height: 1.4; }
-.footer__options-btn { background: none; border: 0; padding: 0; color: var(--c-meta-inv); font: inherit; cursor: pointer; transition: color var(--dur-fast); }
-.footer__options-btn:hover, .footer__options-btn:focus-visible { color: var(--c-white); }
-.footer__options-panel { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--c-white); }
-.footer__options-panel label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.footer__options-panel[hidden] { display: none; }
-.footer__options-panel input { accent-color: var(--c-white); margin: 0; }
-.footer__options-group { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: 0 0 6px; padding: 0; border: 0; min-width: 0; }
-.footer__options-group legend { float: left; width: 100%; padding: 0; margin-bottom: 2px; text-align: right; color: var(--c-meta-inv); }
-/* Acceso directo a index-2.html: píldora con contorno, se rellena en hover */@media (max-width: 809px) {
-  .footer__options { align-items: flex-start; margin-top: -24px; }
-  .footer__options-panel, .footer__options-group { align-items: flex-start; }
-  .footer__options-group legend { text-align: left; }
-}
-.footer__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
-.footer__group { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
+.footer__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-40); flex-wrap: wrap; }
+.footer__group { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-16); text-align: right; }
 /* Ajuste óptico: a 22.9 / 18.75 px el claim ocupa el mismo ancho que el logo de Grupo ACC (220 / 180 px) */
 .footer__group > img { display: block; width: 220px; height: auto; }
 .footer__logo { display: block; width: 180px; }   /* header: 114px */
 .footer__logo img { display: block; width: 100%; height: auto; }
 .footer__logo.footer__logo--meta { position: relative; width: min(15vw, 45vh); }
-.footer__logo--meta canvas { position: absolute; width: 121.0526%; height: 163.1579%; left: -10.5263%; top: -31.57895%; pointer-events: none; }
-.footer__logo--meta.metalogo-ready img { visibility: hidden; }
 .footer__credits { text-align: right; }
 @media (max-width: 809px) {
-  .footer { padding-top: 64px; gap: 56px; font-size: var(--t-small); }
-  .footer__cols { gap: 40px; }
-  .footer__certs { gap: 14px; justify-content: flex-start; }
+  .footer { padding-top: var(--sp-64); gap: var(--sp-56); font-size: var(--fs-small); }
+  .footer__cols { gap: var(--sp-40); }
+  .footer__certs { gap: var(--sp-16); justify-content: flex-start; }
   .footer__cert { height: 18px; }
   .footer__cert--seal { height: 25px; }
   .footer__cert--lockup { height: 22px; }
@@ -482,16 +404,3 @@ body:has(.menu.is-open) .nav .nav__logo { opacity: 0; pointer-events: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
 }
-
-/* =========================================================================
-   TARJETAS DE PROYECTO · móvil: cliente + proyecto a 24 px (home y Proyectos)
-   ========================================================================= */
-@media (max-width: 809px) {
-  .work .card__title, .work .card__project { font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: var(--track-tight); }
-  .work .card__meta { margin-top: 14px; }
-  .work .card__project { font-weight: 500; }
-}
-
-/* Titulares de página (data-title-fusion) · fusión de contornos bajo el puntero,
-   como la frase del hero de la home (js/title-fusion.js envuelve el texto en este span) */
-.title-fusion__shift { display: inline-block; }

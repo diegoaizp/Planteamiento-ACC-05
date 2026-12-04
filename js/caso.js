@@ -316,7 +316,6 @@
   /* Restauración desde bfcache (navegación Atrás / Adelante) */
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
-    root.classList.remove('is-loading', 'intro-free');
     tintOn = null;
     updateTint();
     updateMotion();

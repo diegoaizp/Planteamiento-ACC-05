@@ -10,27 +10,26 @@
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-
 /* =========================================================================
    SECCIÓN — hereda .work (padding 200, fondo).
    Titular: .page-head (style.css) — sticky en su posición hasta que la barra
    de filtros, 120 px más abajo, lo arrastra (en las dos vistas).
    ========================================================================= */
-.projects { padding-bottom: 160px; }
-.projects-head { --page-head-gap: 120px; }
+.projects { padding-bottom: var(--sp-160); }
+.projects-head { --page-head-gap: var(--sp-120); }
 
 /* =========================================================================
    BARRA — categorías (izquierda) · vistas (derecha)
    ========================================================================= */
 .projects-bar {
   position: relative; z-index: 2;
-  display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-16) var(--sp-32);
 }
-.projects-bar__cats { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.projects-bar__views { display: flex; gap: 20px; flex: none; }
+.projects-bar__cats { display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-20); }
+.projects-bar__views { display: flex; gap: var(--sp-20); flex: none; }
 
 .projects-bar__btn {
-  font-size: var(--t-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui);
   white-space: nowrap; color: var(--c-muted);
   text-decoration: underline; text-decoration-color: transparent;
   text-decoration-thickness: 1.5px; text-underline-offset: 5px;
@@ -47,7 +46,7 @@
    CUADRÍCULA — reutiliza .work__grid--cases (3 columnas iguales) y .card.
    js asigna por fila --ratio (formatos), el desplazamiento del parallax y --reveal-y.
    ========================================================================= */
-.projects .work__grid { margin-top: 56px; }
+.projects .work__grid { margin-top: var(--sp-56); }
 .projects-grid[hidden] { display: none; }
 .projects-grid .card[hidden] { display: none; }
 .card--static { cursor: default; }
@@ -60,23 +59,23 @@
    · hover: --page-tint con el color claro del sector, filas inactivas en
      rgba(0,0,0,.5) y la imagen del proyecto, que sigue al cursor en vertical
    ========================================================================= */
-.projects-index { margin-top: 120px; }
+.projects-index { margin-top: var(--sp-120); }
 .projects-index[hidden] { display: none; }
-.projects-index__list { display: flex; flex-direction: column; gap: 120px; }
+.projects-index__list { display: flex; flex-direction: column; gap: var(--sp-120); }
 
 .idx-sector { scroll-margin-top: 140px; }
 .idx-sector[hidden] { display: none; }
 .idx-sector__title {
-  margin-bottom: 24px;
-  font-size: var(--t-list); font-weight: var(--w-list); line-height: 1.2;
+  margin-bottom: var(--sp-24);
+  font-size: var(--fs-title); font-weight: var(--w-list); line-height: 1.2;
   transition: color var(--dur-fast) linear;
 }
 .idx-item[hidden] { display: none; }
 
 .idx-row {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px;
-  width: 100%; padding: 11px 0;
-  font-size: var(--t-h3); font-weight: var(--w-project); line-height: 1.2; text-align: left; text-decoration: none;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-40);
+  width: 100%; padding: var(--sp-12) 0;
+  font-size: var(--fs-text); font-weight: var(--w-project); line-height: 1.2; text-align: left; text-decoration: none;
   color: var(--c-black);
   transition: color var(--dur-fast) linear;
 }
@@ -104,7 +103,7 @@ a.idx-row .idx-row__project {
 .idx-preview {
   --col: calc((100vw - 2 * var(--pad) - 440px) / 12);
   position: fixed; top: 0; right: var(--pad); z-index: 40;
-  width: calc(var(--col) * 3 + 80px); aspect-ratio: 4 / 5; overflow: hidden;
+  width: calc(var(--col) * 3 + 80px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius);
   opacity: 0; scale: 0.6;
   transition: opacity var(--dur-fast) linear, scale var(--dur) var(--ease-out);
   pointer-events: none;
@@ -115,12 +114,12 @@ a.idx-row .idx-row__project {
 .idx-preview__layer img, .idx-preview__layer video { width: 100%; height: 100%; object-fit: cover; }
 
 /* Estado vacío */
-.projects-empty { padding: 120px 0 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.projects-empty { padding: var(--sp-120) 0 0; display: flex; flex-direction: column; align-items: center; gap: var(--sp-20); text-align: center; }
 .projects-empty[hidden] { display: none; }
-.projects-empty p { font-size: var(--t-subtitle); font-weight: 500; line-height: 1.2; }
+.projects-empty p { font-size: var(--fs-title); font-weight: 500; line-height: 1.2; }
 
 /* CTA final */
-.projects .circle-btn { z-index: 4; margin-top: 200px; }
+.projects .circle-btn { z-index: 4; margin-top: var(--sp-200); }
 
 /* =========================================================================
    NAV — en Listado, una banda del color de la página tapa el texto que pasa
@@ -136,10 +135,6 @@ a.idx-row .idx-row__project {
 .nav.has-band::before { opacity: 1; }
 
 /* =========================================================================
-   NAV — página activa
-   ========================================================================= */
-
-/* =========================================================================
    DIÁLOGO — casos protegidos
    ========================================================================= */
 .lock-dialog {
@@ -152,21 +147,21 @@ a.idx-row .idx-row__project {
   overflow: hidden; overscroll-behavior: contain;
   background: var(--c-overlay); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.lock-dialog__inner { display: flex; flex-direction: column; gap: 18px; padding: 28px; }
+.lock-dialog__inner { display: flex; flex-direction: column; gap: var(--sp-20); padding: var(--sp-32); }
 .lock-dialog__head {
   display: flex; justify-content: space-between; align-items: center;
-  padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--c-inv-line);
-  font-size: var(--t-body);
+  padding-bottom: var(--sp-16); margin-bottom: var(--sp-8); border-bottom: 1px solid var(--c-inv-line);
+  font-size: var(--fs-body);
 }
 .lock-dialog__kicker {
-  display: inline-block; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; line-height: 1.5;
+  display: inline-block; padding: 0 var(--sp-8); border: 1px solid currentColor; border-radius: var(--radius-pill); line-height: 1.5;
 }
 .lock-dialog__close { text-decoration: underline; text-underline-offset: 2px; }
-.lock-dialog__title { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; }
+.lock-dialog__title { font-size: var(--fs-text); font-weight: 500; line-height: 1.2; }
 .lock-dialog__desc { color: var(--c-meta-inv); }
 .lock-dialog__input {
-  width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--c-inv-line-strong);
-  background: transparent; color: var(--c-white); font: inherit; font-size: var(--t-ui); outline: none;
+  width: 100%; padding: var(--sp-12) 0; border: 0; border-bottom: 1px solid var(--c-inv-line-strong);
+  background: transparent; color: var(--c-white); font: inherit; font-size: var(--fs-ui); outline: none;
   transition: border-color var(--dur-fast) linear;
 }
 .lock-dialog__input::placeholder { color: var(--c-meta-inv); }
@@ -174,32 +169,32 @@ a.idx-row .idx-row__project {
 .lock-dialog__input:focus-visible { outline: 2px solid var(--c-white); outline-offset: 4px; }
 .lock-dialog__feedback { color: var(--c-coral); }
 .lock-dialog__feedback[hidden] { display: none; }
-.lock-dialog__submit { align-self: flex-start; margin-top: 8px; border: 0; background: var(--c-coral); color: var(--c-black); }
+.lock-dialog__submit { align-self: flex-start; margin-top: var(--sp-8); border: 0; background: var(--c-coral); color: var(--c-black); }
 
 /* =========================================================================
    RESPONSIVE
    ========================================================================= */
 @media (max-width: 809px) {
-  .projects { padding-bottom: 96px; }
-  .projects-head { --page-head-gap: 56px; }
-  .projects-bar { flex-direction: column; align-items: stretch; gap: 14px; }
+  .projects { padding-bottom: var(--sp-96); }
+  .projects-head { --page-head-gap: var(--sp-56); }
+  .projects-bar { flex-direction: column; align-items: stretch; gap: var(--sp-16); }
   /* Categorías en una fila con desplazamiento lateral, a sangre */
   .projects-bar__cats {
     flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px;
+    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) var(--sp-8);
   }
   .projects-bar__cats::-webkit-scrollbar { display: none; }
   .projects-bar__views { order: -1; }
-  .projects .work__grid { margin-top: 40px; }
+  .projects .work__grid { margin-top: var(--sp-40); }
   .projects-grid .card { translate: none; }
 
-  .projects-index { margin-top: 56px; }
-  .projects-index__list { gap: 56px; }
-  .idx-sector__title { margin-bottom: 12px; }
-  .idx-row { grid-template-columns: 1fr; padding: 10px 0; }
+  .projects-index { margin-top: var(--sp-56); }
+  .projects-index__list { gap: var(--sp-56); }
+  .idx-sector__title { margin-bottom: var(--sp-12); }
+  .idx-row { grid-template-columns: 1fr; padding: var(--sp-12) 0; }
   .idx-row__client, .idx-row__project { grid-column: 1; }
   .idx-preview { display: none; }
-  .projects .circle-btn { margin-top: 120px; }
+  .projects .circle-btn { margin-top: var(--sp-120); }
 }
 
 @media (prefers-reduced-motion: reduce) {

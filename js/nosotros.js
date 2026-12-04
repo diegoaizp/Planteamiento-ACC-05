@@ -3,6 +3,7 @@
    Va después de caso.js, que ya pone Lenis, nav, menú, franjas, galería
    «Arrastra», tinte de la cita, reveal y vídeos perezosos. Aquí solo:
    1. Palabras subrayadas de la intro (gif + tinte de página, como el manifiesto)
+      y fondo negro mientras Grupo ACC cruza el centro de la pantalla
    2. Valores: el que cruza el centro de la pantalla queda activo y cambia la foto
    3. Personas: foto flotante que sigue al cursor sobre la lista
    ========================================================================= */
@@ -21,12 +22,41 @@
   // Tinte de página: el hover (palabras / empresas del grupo) manda sobre el azul de Valores,
   // así si Valores ya está en pantalla también cambia de color
   const VALORES_TINT = 'var(--c-sky)';
-  let hoverTint = null, valoresOn = false, ours = false;
+  // Grupo ACC: mientras la sección cruza el centro de la pantalla, la página
+  // pasa a negro (relevo del rosa de «Cambiar», que acaba justo ahí), la tinta
+  // a blanco (html.about-ink-light) y la cabecera, a su tema oscuro
+  const GRUPO_TINT = 'var(--c-black)';
+  const grupo = document.getElementById('grupo');
+  const themed = [...document.querySelectorAll('.about [data-theme]')]
+    .map(el => ({ el, theme: el.dataset.theme }));
+  let hoverTint = null, valoresOn = false, grupoOn = false, ours = false, inkLight = false;
   const applyTint = () => {
-    const want = hoverTint || (valoresOn ? VALORES_TINT : null);
-    if (want) { root.style.setProperty('--page-tint', want); ours = true; }
-    else if (ours) { root.style.removeProperty('--page-tint'); ours = false; }
+    const want = hoverTint || (grupoOn ? GRUPO_TINT : null) || (valoresOn ? VALORES_TINT : null);
+    if (want) { root.style.setProperty('--page-tint', want); ours = want; }
+    // Solo quita el tinte si sigue siendo el suyo (caso.js pone el rosa en este mismo tramo)
+    else if (ours) {
+      if (root.style.getPropertyValue('--page-tint').trim() === ours) root.style.removeProperty('--page-tint');
+      ours = false;
+    }
+    const light = want === GRUPO_TINT;
+    if (light === inkLight) return;
+    inkLight = light;
+    root.classList.toggle('about-ink-light', light);
+    themed.forEach(({ el, theme }) => { el.dataset.theme = light ? 'dark' : theme; });
+    window.accCore?.updateNavTheme?.();
   };
+  if (grupo) {
+    const updateGrupo = () => {
+      const r = grupo.getBoundingClientRect(), mid = innerHeight * 0.5;
+      const on = r.top < mid && r.bottom > mid;
+      if (on === grupoOn) return;
+      grupoOn = on;
+      applyTint();
+    };
+    addEventListener('scroll', updateGrupo, { passive: true });
+    addEventListener('resize', updateGrupo, { passive: true });
+    updateGrupo();
+  }
   const setTint = bg => { hoverTint = bg || null; applyTint(); };
   document.querySelectorAll('[data-gif]').forEach(word => {
     if (word.dataset.gifBound) return;
@@ -82,7 +112,10 @@
       values.classList.toggle('is-active', list.top < mid && list.bottom > mid);
       if (bg) {
         const r = bg.getBoundingClientRect();
-        const on = r.top < mid && r.bottom > mid;
+        // El azul empieza en cuanto Grupo ACC deja el centro por arriba (relevo
+        // directo del negro, sin tramo blanco entre ambos), no al llegar Valores
+        const start = grupo ? grupo.getBoundingClientRect().bottom : r.top;
+        const on = start <= mid && r.bottom > mid;
         if (on !== valoresOn) valoresOn = on;
         applyTint();
       }
@@ -96,12 +129,41 @@
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     update();
+
+    /* Foto pequeña de cada valor: baja con el scroll desde la cabecera de la
+       foto grande (su sitio en el CSS) hasta su pie (bases alineadas).
+       Empieza cuando el díptico asoma por abajo y llega cuando su pie
+       sube al 25% superior de la pantalla */
+    const rises = reduced ? [] : [...values.querySelectorAll('.about-value__media')].map(m => ({
+      m,
+      s: m.querySelector('.about-value__img--s'),
+      l: m.querySelector('.about-value__img--l'),
+    })).filter(r => r.s && r.l);
+    if (rises.length) {
+      const ease = t => 1 - Math.pow(1 - t, 2);
+      const rise = () => {
+        const vh = innerHeight;
+        for (const { m, s, l } of rises) {
+          const r = m.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) continue;
+          const span = vh * 0.75 + r.height;                 // de top = vh a bottom = 25% de la pantalla
+          const p = Math.min(1, Math.max(0, (vh - r.top) / span));
+          const dist = Math.max(0, l.offsetHeight - s.offsetHeight);
+          s.style.transform = `translate3d(0, ${(dist * ease(p)).toFixed(1)}px, 0)`;
+        }
+      };
+      if (window.accCore?.onTick) window.accCore.onTick(rise);
+      else { addEventListener('scroll', rise, { passive: true }); addEventListener('resize', rise); }
+      rise();
+    }
   }
   /* -----------------------------------------------------------------------
      3. PERSONAS (prueba) — foto flotante que sigue al cursor sobre la lista
      ----------------------------------------------------------------------- */
   const team = document.querySelector('.about-team');
-  if (team && matchMedia('(hover: hover)').matches) {
+  /* html[data-team="grid"] (nosotros.html): grid clásico con fotos, sin foto flotante */
+  const isGrid = document.documentElement.getAttribute('data-team') === 'grid';
+  if (team && !isGrid && matchMedia('(hover: hover)').matches) {
     const peek = document.createElement('div');
     peek.className = 'about-peek';
     peek.setAttribute('aria-hidden', 'true');
@@ -161,6 +223,7 @@
     // para no borrar el tinte que servicios.js reaplica en este mismo frame
     hoverTint = null;
     ours = false;
+    inkLight = null;   // fuerza a reaplicar tinta y tema de la cabecera
     requestAnimationFrame(applyTint);
   });
 })();

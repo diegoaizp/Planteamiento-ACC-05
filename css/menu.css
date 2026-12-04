@@ -18,10 +18,10 @@
   display: flex; align-items: center; height: 46px;
   font-family: var(--font);
 }
-.nav__center ul { display: flex; gap: 32px; }
+.nav__center ul { display: flex; gap: var(--sp-32); }
 .nav__center a {
   display: inline-block;
-  font-size: var(--t-ui); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-tight);
   color: var(--logo-c); text-decoration: underline; text-decoration-color: transparent;
   text-decoration-thickness: 1.5px; text-underline-offset: 5px;
   transition: color var(--dur) var(--ease-out), text-decoration-color var(--dur-fast) linear,
@@ -67,10 +67,8 @@ body:has(.menu.is-open) .nav__center {
 
 /* ---- Logo: se invierte según lo que tiene justo detrás, siempre blanco o negro ---- */
 html:not(.is-loading) .nav__logo {
-  /* --logo-inv (js/main.js): en la home el logo está maquetado grande y reducido con
-     scale; el desenfoque se multiplica para que en pantalla siga midiendo 40px */
-  -webkit-backdrop-filter: blur(calc(40px * var(--logo-inv, 1))) grayscale(1) invert(1) contrast(100);
-  backdrop-filter: blur(calc(40px * var(--logo-inv, 1))) grayscale(1) invert(1) contrast(100);
+  -webkit-backdrop-filter: blur(40px) grayscale(1) invert(1) contrast(100);
+  backdrop-filter: blur(40px) grayscale(1) invert(1) contrast(100);
   -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 38"%3E%3Cpath fill="black" d="M81.2002 19C81.2002 7.58944 88.3312 0 98.472 0C106.924 0 112.945 5.20178 114 12.9485H109.459C109.039 10.3479 107.693 7.98883 105.673 6.30999C103.652 4.63115 101.093 3.74672 98.472 3.82111C91.2916 3.82111 85.6891 9.65939 85.6891 19C85.6891 28.3406 91.2916 34.1789 98.472 34.1789C101.093 34.2532 103.652 33.3687 105.673 31.6896C107.694 30.0106 109.039 27.6513 109.459 25.0504H114C112.945 32.7982 106.924 38 98.472 38C88.3312 38 81.2002 30.4084 81.2002 19ZM41.0602 19C41.0602 7.58944 48.1913 0 58.3321 0C66.7837 0 72.8022 5.20178 73.8601 12.9485H69.3175C68.8993 10.3474 67.5545 7.98757 65.5336 6.30847C63.5127 4.62938 60.9533 3.7454 58.3321 3.82111C51.1485 3.82111 45.5492 9.65939 45.5492 19C45.5492 28.3406 51.1485 34.1789 58.3321 34.1789C60.9531 34.253 63.5117 33.3683 65.5323 31.6893C67.5529 30.0102 68.898 27.6511 69.3175 25.0504H73.8601C72.8022 32.7982 66.7837 38 58.3321 38C48.1913 38 41.0602 30.4084 41.0602 19ZM33.6172 37.4152L29.4024 26.8016H8.59549L4.38284 37.4152H0L14.8935 0.582667H18.9989L10.0915 23.0322H27.9075L18.9989 0.582667H23.1023L37.999 37.4152H33.6172Z"/%3E%3C/svg%3E') center / 100% 100% no-repeat;
   mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 38"%3E%3Cpath fill="black" d="M81.2002 19C81.2002 7.58944 88.3312 0 98.472 0C106.924 0 112.945 5.20178 114 12.9485H109.459C109.039 10.3479 107.693 7.98883 105.673 6.30999C103.652 4.63115 101.093 3.74672 98.472 3.82111C91.2916 3.82111 85.6891 9.65939 85.6891 19C85.6891 28.3406 91.2916 34.1789 98.472 34.1789C101.093 34.2532 103.652 33.3687 105.673 31.6896C107.694 30.0106 109.039 27.6513 109.459 25.0504H114C112.945 32.7982 106.924 38 98.472 38C88.3312 38 81.2002 30.4084 81.2002 19ZM41.0602 19C41.0602 7.58944 48.1913 0 58.3321 0C66.7837 0 72.8022 5.20178 73.8601 12.9485H69.3175C68.8993 10.3474 67.5545 7.98757 65.5336 6.30847C63.5127 4.62938 60.9533 3.7454 58.3321 3.82111C51.1485 3.82111 45.5492 9.65939 45.5492 19C45.5492 28.3406 51.1485 34.1789 58.3321 34.1789C60.9531 34.253 63.5117 33.3683 65.5323 31.6893C67.5529 30.0102 68.898 27.6511 69.3175 25.0504H73.8601C72.8022 32.7982 66.7837 38 58.3321 38C48.1913 38 41.0602 30.4084 41.0602 19ZM33.6172 37.4152L29.4024 26.8016H8.59549L4.38284 37.4152H0L14.8935 0.582667H18.9989L10.0915 23.0322H27.9075L18.9989 0.582667H23.1023L37.999 37.4152H33.6172Z"/%3E%3C/svg%3E') center / 100% 100% no-repeat;
 }
@@ -90,7 +88,7 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
   --menu-dim: rgba(0, 0, 0, 0.78);
   --menu-line: var(--c-line);
   --focus-ring: var(--c-black);
-  --menu-gap: 40px;
+  --menu-gap: var(--sp-40);
 
   display: flex; flex-direction: column; padding: 0 var(--pad);
   background: var(--menu-bg); color: var(--menu-ink);
@@ -131,7 +129,7 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 
 /* ---- Contenido editorial ------------------------------------------------ */
 .menu__stack.mb {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-24);
   flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box;
   padding-top: var(--pad); padding-bottom: var(--pad);
   transition: translate var(--dur-fast) var(--ease-out), opacity var(--dur-fast) linear;
@@ -144,7 +142,7 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 .mb__item { display: flex; flex-direction: column; align-items: center; }
 .mb__title {
   display: inline-block;
-  font-family: var(--font-display); font-size: var(--fs); font-weight: 400; line-height: 0.98; letter-spacing: var(--track-ui);
+  font-family: var(--font-display); font-size: var(--fs); font-weight: 400; line-height: 0.95; letter-spacing: var(--track-ui);
   transition: color var(--dur-fast) linear, opacity var(--dur) var(--ease-out);
 }
 .mb__title .menu__mask { padding-bottom: 0.08em; margin-bottom: -0.08em; }
@@ -156,14 +154,14 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 
 /* Servicios principales, solo tipografía, debajo de «Servicios» */
 .mb__svcs {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-4) var(--sp-32);
   margin: 0; padding: 0;
   list-style: none;
   min-height: 0; overflow: hidden;
   opacity: 0; pointer-events: none;
   transition: opacity var(--dur-fast) linear;
 }
-.mb__svcs li { margin: 4px 0; font-size: clamp(18px, 1.75vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: var(--track-tight); }
+.mb__svcs li { margin: var(--sp-4) 0; font-size: clamp(18px, 1.75vw, 28px); font-weight: 500; line-height: 1.3; letter-spacing: var(--track-tight); }
 .mb__svcs-wrap {
   --svc-hold: 0.35s; --svc-open: 0.5s;
   display: grid; grid-template-rows: 0fr; width: 100%;
@@ -199,16 +197,16 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 .mb__foot {
   position: relative;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--menu-gap);
-  align-items: end; padding-top: 22px;
+  align-items: end; padding-top: var(--sp-24);
 }
 .mb__foot::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
   background: var(--menu-line); transform: scaleX(0); transform-origin: left center;
 }
 .menu.is-open .mb__foot::before { transform: scaleX(1); transition: transform var(--dur-slower) var(--ease-out) var(--d, 0ms); }
-.mb__contact { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; gap: 0 32px; font-size: var(--t-h3); font-weight: 500; line-height: 1.3; }
-.mb__addr { grid-column: 6 / span 4; font-size: var(--t-body); font-weight: 500; line-height: 1.5; color: var(--menu-dim); }
-.mb__social { grid-column: 10 / span 3; justify-self: end; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: var(--t-body); font-weight: 500; }
+.mb__contact { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; gap: 0 var(--sp-32); font-size: var(--fs-text); font-weight: 500; line-height: 1.3; }
+.mb__addr { grid-column: 6 / span 4; font-size: var(--fs-body); font-weight: 500; line-height: 1.5; color: var(--menu-dim); }
+.mb__social { grid-column: 10 / span 3; justify-self: end; display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-24); font-size: var(--fs-body); font-weight: 500; }
 .mb__contact a, .mb__social a {
   text-decoration: underline; text-decoration-color: transparent;
   text-decoration-thickness: 1.5px; text-underline-offset: 5px;
@@ -227,18 +225,18 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
   .mb__list { --fs: min(14vw, 12svh, 170px); }
   .mb__contact { grid-column: 1 / span 6; }
   .mb__addr { grid-column: 7 / span 6; }
-  .mb__social { grid-column: 1 / -1; justify-self: start; margin-top: 16px; }
+  .mb__social { grid-column: 1 / -1; justify-self: start; margin-top: var(--sp-16); }
 }
 
 /* ---- Móvil ---------------------------------------------------------------- */
 @media (max-width: 809px) {
   .menu__logo { width: 64px; height: 40px; }
   .mb__list { --fs: min(18vw, 11.5svh, 100px); }
-  .mb__svcs { gap: 2px 16px; margin-top: 8px; }
-  .mb__svcs li { font-size: var(--t-body); }
-  .mb__foot { grid-template-columns: 1fr; row-gap: 14px; }
+  .mb__svcs { gap: 2px var(--sp-16); margin-top: var(--sp-8); }
+  .mb__svcs li { font-size: var(--fs-body); }
+  .mb__foot { grid-template-columns: 1fr; row-gap: var(--sp-16); }
   .mb__contact, .mb__addr, .mb__social { grid-column: 1 / -1; }
-  .mb__contact { flex-direction: column; font-size: var(--t-ui); }
+  .mb__contact { flex-direction: column; font-size: var(--fs-ui); }
   .mb__social { margin-top: 0; }
 }
 
@@ -258,9 +256,9 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 :root .nav .nav__burger[aria-expanded="true"] { border-radius: 50%; }
 :root .nav__burger::before,
 :root .nav__burger::after {
-  --gap: 3.5px;                          /* media separación entre líneas */
+  --gap: var(--sp-4);                          /* media separación entre líneas */
   content: ""; position: absolute; top: 50%; left: 50%;
-  width: 18px; height: 1.5px; margin: -0.75px 0 0 -9px;
+  width: 18px; height: 1.5px; margin: -0.75px 0 0 calc(-1 * var(--sp-8));
   background: currentColor; border-radius: 1px;
   /* Cerrar: primero se deshace el giro y después se separan */
   transition: rotate 0.22s var(--ease-io) 0s, translate 0.26s var(--ease-out) 0.16s;
@@ -268,7 +266,7 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 :root .nav__burger::before { translate: 0 calc(var(--gap) * -1); }
 :root .nav__burger::after  { translate: 0 var(--gap); }
 :root .nav__burger:not([aria-expanded="true"]):hover::before,
-:root .nav__burger:not([aria-expanded="true"]):hover::after { --gap: 5px; }
+:root .nav__burger:not([aria-expanded="true"]):hover::after { --gap: var(--sp-4); }
 :root .nav__burger[aria-expanded="true"]::before,
 :root .nav__burger[aria-expanded="true"]::after {
   translate: 0 0;
@@ -280,7 +278,7 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 @media (max-width: 809px) {
   :root .nav .nav__burger { width: 40px; }
   :root .nav__burger::before,
-  :root .nav__burger::after { width: 16px; margin-left: -8px; }
+  :root .nav__burger::after { width: 16px; margin-left: calc(-1 * var(--sp-8)); }
 }
 
 /* ---- Overlay: telón que baja desde arriba ------------------------------- */
@@ -315,16 +313,16 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 }
 :root .mb__svcs {
   flex-direction: column; flex-wrap: nowrap; align-items: center;
-  gap: 0; padding-top: 14px;
+  gap: 0; padding-top: var(--sp-16);
 }
-:root .mb__svcs li { font-size: clamp(18px, 1.6vw, 26px); margin: 3px 0; white-space: nowrap; }
+:root .mb__svcs li { font-size: clamp(18px, 1.6vw, 26px); margin: var(--sp-4) 0; white-space: nowrap; }
 /* Con «Servicios» abierto, el resto de titulares se atenúa */
 :root .mb__list:has(.mb__item:hover) .mb__item:not(:hover) .mb__title { opacity: 0.56; }
 /* Táctil y móvil: sin hover, los servicios van desplegados bajo el titular */
 @media (hover: none), (max-width: 809px) {
   :root .mb__svcs-wrap { position: static; translate: none; width: 100%; }
-  :root .mb__svcs { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px 16px; padding-top: 6px; }
-  :root .mb__svcs li { font-size: var(--t-body); }
+  :root .mb__svcs { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px var(--sp-16); padding-top: var(--sp-8); }
+  :root .mb__svcs li { font-size: var(--fs-body); }
 }
 
 /* Subrayado en hover (además de atenuar el resto) */
@@ -383,3 +381,11 @@ html:not(.is-loading) .nav[data-zone="hero"] .nav__logo {
 @media (max-width: 809px) {
   :root .mb__break { flex-basis: auto; margin-top: 0.25em; }
 }
+
+/* =========================================================================
+   2 dic. 2026
+   · Titulares del menú en sans (antes serif, --font-display).
+   · Pie (contacto · dirección · redes) pegado al borde inferior.
+   ========================================================================= */
+:root .mb__title { font-family: var(--font); font-weight: 400; letter-spacing: var(--track-tight); }
+:root .menu__stack.mb { padding-bottom: min(var(--pad), 32px); }

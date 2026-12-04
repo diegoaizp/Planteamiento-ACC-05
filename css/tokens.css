@@ -1,98 +1,30 @@
 /* =========================================================================
-   ACC — Design tokens
-   Tokens del sistema de diseño de ACC.
+   ACC — Design tokens · fuente única del sistema
+   Todo valor de color, tipografía, espacio, rejilla y movimiento sale de aquí;
+   las hojas de página no declaran tokens globales ni valores sueltos.
+   Puntos de corte: < 810 móvil · 810–1199 tablet · 1200–1679 escritorio · ≥ 1680 grande.
    Ver DESIGN-SYSTEM.md para el razonamiento de cada decisión.
    ========================================================================= */
 
-/* ---- Scto Grotesk A ---- */
+/* ---- Tipografías ----------------------------------------------------------
+   Dos familias, sin alternativas:
+   · Scto Grotesk A (--font): sans de texto e interfaz. Cortes Regular 400, Medium 500,
+     Bold 700 (también sirve el 600) y Black 900.
+   · TRJN DaVinci Text (--font-display): serif display. Solo Regular 400 y sin cursiva:
+     cualquier peso que se pida se sirve en 400 y la cursiva la simula el navegador.
+     Licencia: assets/fonts/TRJNDaVinciText/License.txt. */
 @font-face { font-family: "Scto Grotesk A"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Regular.otf") format("opentype"); }
 @font-face { font-family: "Scto Grotesk A"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Medium.otf") format("opentype"); }
-@font-face { font-family: "Scto Grotesk A"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Bold.otf") format("opentype"); } /* sin SemiBold: 600 → Bold */
-@font-face { font-family: "Scto Grotesk A"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Bold.otf") format("opentype"); }
+@font-face { font-family: "Scto Grotesk A"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Bold.otf") format("opentype"); }
 @font-face { font-family: "Scto Grotesk A"; font-weight: 900; font-style: normal; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Black.otf") format("opentype"); }
-
-/* ---- PP Editorial New (serif por defecto en el planteamiento 05) ----
-   Local en assets/fonts/PPEditorialNew/. Cortes: Ultralight 200, Regular 400 y Ultrabold 800, con
-   sus cursivas. No hay Light (300): una regla a 300 cae en la Ultralight.
-   Licencia: EULA de Pangram Pangram «Free For Personal Use» (en la carpeta): para publicar hace
-   falta la licencia comercial. */
-@font-face { font-family: "PP Editorial New"; font-weight: 200; font-style: normal; font-display: swap; src: url("../assets/fonts/PPEditorialNew/PPEditorialNew-Ultralight.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial New"; font-weight: 200; font-style: italic; font-display: swap; src: url("../assets/fonts/PPEditorialNew/PPEditorialNew-UltralightItalic.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial New"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/PPEditorialNew/PPEditorialNew-Regular.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial New"; font-weight: 400; font-style: italic; font-display: swap; src: url("../assets/fonts/PPEditorialNew/PPEditorialNew-Italic.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial New"; font-weight: 800; font-style: normal; font-display: swap; src: url("../assets/fonts/PPEditorialNew/PPEditorialNew-Ultrabold.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial New"; font-weight: 800; font-style: italic; font-display: swap; src: url("../assets/fonts/PPEditorialNew/PPEditorialNew-UltraboldItalic.otf") format("opentype"); }
-
-/* ---- Tipografías · selectores «Serif» y «Sans» de «Opciones» (js/opciones.js) ----
-   Independientes: cualquier serif con cualquier sans.
-   Por defecto (sin atributo) → PP Editorial New + Scto Grotesk A (planteamiento 05).
-   Serif (--font-display):
-   · html[data-serif="old"]     → PP Editorial Old.
-   · html[data-serif="nib"]     → Nib Pro.
-   · html[data-serif="davinci"] → TRJN DaVinci Text.
-   Sans (--font):
-   · html[data-sans="dm"]       → DM Sans.
-   · html[data-sans="general"]  → General Sans.
-   DM Sans: local en assets/fonts/DMSans/ (variable 100–1000, woff2 latin + latin-ext, con cursiva).
-     Licencia: SIL Open Font License (OFL.txt en la carpeta).
-   Nib Pro: local en assets/fonts/NibPro/ (woff2 + ttf), todas con cursiva real. Licencia web por
-     confirmar antes de publicar.
-   General Sans: local en assets/fonts/GeneralSans/ (woff2 + woff), 200–700 con cursivas. Licencia:
-     ITF Free Font License (FFL.txt en la carpeta), de Fontshare.
-   TRJN DaVinci Text: solo Regular 400 y sin cursiva (la cursiva la simula el navegador).
-     Licencia: assets/fonts/TRJNDaVinciText/License.txt.
-   PP Editorial Old: local en assets/fonts/PPEditorialOld/. Se cargan Regular 400 y Ultrabold 800, con
-     sus cursivas; la Ultralight (200) no se declara a propósito (titulares a 300 → se ven en 400).
-     Licencia: EULA de Pangram Pangram «Free For Personal Use»: para publicar hace falta la comercial.
-   Las palabras destacadas (.hl y similares) van sin cursiva con Nib Pro: css/typo-serif.css. */
-/* ---- PP Editorial Old (combinación Editorial Old + Scto) ---- */
-/* @font-face { font-family: "PP Editorial Old"; font-weight: 200; font-style: normal; font-display: swap; src: url("../assets/fonts/PPEditorialOld/PPEditorialOld-Ultralight.otf") format("opentype"); } */
-/* @font-face { font-family: "PP Editorial Old"; font-weight: 200; font-style: italic; font-display: swap; src: url("../assets/fonts/PPEditorialOld/PPEditorialOld-UltralightItalic.otf") format("opentype"); } */
-@font-face { font-family: "PP Editorial Old"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/PPEditorialOld/PPEditorialOld-Regular.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial Old"; font-weight: 400; font-style: italic; font-display: swap; src: url("../assets/fonts/PPEditorialOld/PPEditorialOld-Italic.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial Old"; font-weight: 800; font-style: normal; font-display: swap; src: url("../assets/fonts/PPEditorialOld/PPEditorialOld-Ultrabold.otf") format("opentype"); }
-@font-face { font-family: "PP Editorial Old"; font-weight: 800; font-style: italic; font-display: swap; src: url("../assets/fonts/PPEditorialOld/PPEditorialOld-UltraboldItalic.otf") format("opentype"); }
-/* ---- Nib Pro (serif por defecto y de la combinación Nib Pro + Scto) ----
-   Se usa un peso por encima del que pide cada regla: 200–300 → Regular, 400–500 → SemiBold,
-   600 → Bold y 700–900 → Black. La Light queda en la carpeta sin declarar. Para volver al
-   peso real, declarar cada corte en su peso (Light 300, Regular 400, SemiBold 600, Bold 700, Black 900). */
-@font-face { font-family: "Nib Pro"; font-weight: 200 300; font-style: normal; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-Regular.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-Regular.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 200 300; font-style: italic; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-Italic.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-Italic.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 400 500; font-style: normal; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-SemiBold.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-SemiBold.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 400 500; font-style: italic; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-SemiBoldItalic.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-SemiBoldItalic.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-Bold.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-Bold.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 600; font-style: italic; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-BoldItalic.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-BoldItalic.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-Black.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-Black.ttf") format("truetype"); }
-@font-face { font-family: "Nib Pro"; font-weight: 700 900; font-style: italic; font-display: swap; src: url("../assets/fonts/NibPro/NibPro-BlackItalic.woff2") format("woff2"), url("../assets/fonts/NibPro/NibPro-BlackItalic.ttf") format("truetype"); }
-/* ---- General Sans (sans por defecto) ----
-   Familia completa 200–700: cada peso que pide la web tiene su corte real; 800/900 caen en Bold. */
-@font-face { font-family: "General Sans"; font-weight: 200; font-style: normal; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Extralight.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Extralight.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 200; font-style: italic; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-ExtralightItalic.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-ExtralightItalic.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 300; font-style: normal; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Light.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Light.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 300; font-style: italic; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-LightItalic.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-LightItalic.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Regular.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Regular.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Italic.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Italic.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Medium.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Medium.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 500; font-style: italic; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-MediumItalic.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-MediumItalic.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Semibold.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Semibold.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 600; font-style: italic; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-SemiboldItalic.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-SemiboldItalic.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-Bold.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-Bold.woff") format("woff"); }
-@font-face { font-family: "General Sans"; font-weight: 700; font-style: italic; font-display: swap; src: url("../assets/fonts/GeneralSans/GeneralSans-BoldItalic.woff2") format("woff2"), url("../assets/fonts/GeneralSans/GeneralSans-BoldItalic.woff") format("woff"); }
-/* ---- TRJN DaVinci Text (combinación DaVinci + Scto) ---- */
-@font-face { font-family: "TRJN DaVinci Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/TRJNDaVinciText/TRJNDaVinciText-Regular.woff2") format("woff2"), url("../assets/fonts/TRJNDaVinciText/TRJNDaVinciText-Regular.woff") format("woff"); }
-/* ---- DM Sans (opción «Sans») · variable, latin + latin-ext ---- */
-@font-face { font-family: "DM Sans"; font-weight: 100 1000; font-style: normal; font-display: swap; src: url("../assets/fonts/DMSans/DMSans-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "DM Sans"; font-weight: 100 1000; font-style: italic; font-display: swap; src: url("../assets/fonts/DMSans/DMSans-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "DM Sans"; font-weight: 100 1000; font-style: normal; font-display: swap; src: url("../assets/fonts/DMSans/DMSans-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "DM Sans"; font-weight: 100 1000; font-style: italic; font-display: swap; src: url("../assets/fonts/DMSans/DMSans-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-
+@font-face { font-family: "TRJN DaVinci Text"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("../assets/fonts/TRJNDaVinciText/TRJNDaVinciText-Regular.woff2") format("woff2"), url("../assets/fonts/TRJNDaVinciText/TRJNDaVinciText-Regular.woff") format("woff"); }
 
 :root {
   /* =======================================================================
      COLOR
      ======================================================================= */
   /* ---- Base ------------------------------------------------------------ */
-  --c-black: #1b1b1c;               /* 05: negro suavizado (antes #000000) */
+  --c-black: #1b1b1c;               /* negro suavizado de la paleta */
   --c-white: #ffffff;
   --c-page:  #ebeae6;               /* fondo cálido de página (tinta negra 17,65:1) */
   --c-meta:  #666666;               /* metadatos / secundario sobre claro (AA) */
@@ -110,8 +42,11 @@
   --c-lilac:  #ca9df1;
   --c-pink:   #ffc2d2;
   --c-cream:  #fdf5ef;
+  --c-navy:   #2b3e6e;   /* superficie oscura de Grupo ACC (blanco encima: 10,4:1) */
 
-  /* ---- Pares tinte → fondo: el «fondo» de cada par es otro color de la paleta */
+  /* ---- Pares tinte → fondo: el «fondo» de cada par es otro color de la paleta.
+     Los lee js/main.js (var(--c-<color>-deep), gif de sectores) y las fichas
+     de caso (--case-c-deep en <body>) */
   --c-coral-deep:  var(--c-orange);
   --c-orange-deep: var(--c-yellow);
   --c-yellow-deep: var(--c-orange);
@@ -123,15 +58,18 @@
   --c-cream-deep:  var(--c-pink);
 
   /* ---- Funcionales (sobre superficies claras o tintadas) --------------- */
-  --c-fill:        rgba(0, 0, 0, 0.06);   /* fondo de medios mientras cargan, píldoras */
-  --c-line:        rgba(0, 0, 0, 0.3);    /* filetes y divisores */
-  --c-line-soft:   rgba(0, 0, 0, 0.12);   /* divisores internos */
-  --c-line-strong: rgba(0, 0, 0, 0.56);   /* bordes de campo y contornos de etiqueta (≥3:1) */
-  /* ---- Funcionales (sobre negro o vídeo) ------------------------------- */
+  --c-fill:        rgba(0, 0, 0, 0.06);        /* fondo de medios mientras cargan, píldoras */
+  /* Filetes y divisores: SIEMPRE #CECEC5 al 50 %, sobre cualquier fondo
+     (al ser translúcido acompaña los cambios de --page-tint sin saltos) */
+  --c-line:        rgba(206, 206, 197, 0.5);
+  --c-line-strong: rgba(0, 0, 0, 0.56);        /* bordes de campo y contornos de etiqueta (≥3:1) */
+  /* ---- Funcionales (sobre negro, vídeo o --c-navy) --------------------- */
+  --c-inv-soft:        rgba(255, 255, 255, 0.72);   /* texto secundario sobre superficie oscura */
+  --c-inv-fill:        rgba(255, 255, 255, 0.14);   /* fondo de medios / píldoras sobre oscuro */
   --c-inv-line:        rgba(255, 255, 255, 0.2);
   --c-inv-line-strong: rgba(255, 255, 255, 0.5);
-  --c-scrim:   rgba(0, 0, 0, 0.3);        /* oscurecido sobre vídeo */
-  --c-overlay: rgba(0, 0, 0, 0.5);        /* paneles sobre contenido, degradados de pie de foto */
+  --c-scrim:   rgba(27, 27, 28, 0.35);     /* velo suave sobre imagen (mosaicos) */
+  --c-overlay: rgba(27, 27, 28, 0.5);      /* velo fuerte: paneles, pies de foto, marcas */
   /* ---- Velo: controles sobre imagen o vídeo (reel, play, cursor «Arrastra») */
   --c-veil:            rgba(255, 255, 255, 0.55);
   --c-veil-ink:        #181f1f;
@@ -139,42 +77,57 @@
 
   /* =======================================================================
      TIPOGRAFÍA
-     Por defecto: PP Editorial New + Scto Grotesk A (las demás combinaciones, al final).
-     Cada tamaño del sitio sale de esta escala; las variantes por breakpoint
-     se redefinen abajo (tablet / móvil), nunca en las hojas de página.
-     (La home del 05 usa además la escala de css/sistema-05.css.)
+     Scto Grotesk A (sans) + TRJN DaVinci Text (serif display).
+     Una sola escala. Cada paso cambia por punto de corte abajo (tablet,
+     móvil, grande); las hojas de página solo usan estos tokens.
+                         móvil  tablet  escrit. grande
+     --fs-mini             10     11      11     12   píldoras, tags, índices
+     --fs-label            11     12      15     15   etiquetas en MAYÚSCULAS
+     --fs-small            14     15      15     15   metadatos, ayudas, avisos
+     --fs-body             16     16      16     16   lectura, formularios, pie
+     --fs-ui               16     18      20     20   navegación, botones, enlaces, franja
+     --fs-text             17     21      21     26   texto, tarjetas, entradillas
+     --fs-lead             19     24      24     30   tarjetas destacadas, nombres
+     --fs-title            29     36      36     45   titulares de bloque (sans 500)
+     --fs-title-l          32     42      48     60   titulares grandes (sans 500)
+     --fs-display          36     50      50     66   frases y citas (serif)
+     --fs-display-l        43     60      60     79   cifras y titulares XL (serif)
+     --fs-headline         36     56      72     72   titular de noticia / ofertas
+     --fs-section          38     70     104    104   base de los titulares de sección
      ======================================================================= */
   --font: "Scto Grotesk A", sans-serif;
-  --font-display: "PP Editorial New", serif;
+  --font-display: "TRJN DaVinci Text", serif;
 
-  /* ---- Display (serif en titulares; ver css/typo-serif.css) ------------ */
-  --t-section: 104px;       /* titulares de sección */
-  --t-claim: 58px;          /* tope del claim del hero (js/main.js lo ajusta) */
-  --t-case-head: 64px;      /* titular de cabecera interior */
-  --t-statement: 62px;      /* manifiesto */
-  --t-case-title: 52px;     /* título de bloque editorial */
-  --t-list: 50px;           /* listas grandes (sectores, índices) */
-  --t-value: 42px;          /* entradillas, valores, vacantes */
-  --t-subtitle: 37px;       /* subtítulo de sección */
-  /* ---- Texto (sans) ----------------------------------------------------- */
-  --t-case-body: 24px;      /* cuerpo editorial grande */
-  --t-h3: 23px;             /* tarjeta / H3 */
-  --t-lead: 22px;           /* descripciones de tarjeta, notas, claim del pie */
-  --t-ui: 20px;             /* navegación, barras de filtro, índices, enlaces de lista */
-  --t-marquee: 20px;        /* franja newsletter */
-  --t-ui-sm: 18px;          /* áreas, etiquetas de cifra, enlaces secundarios */
-  --t-button: 18px;
-  --t-body: 16px;           /* cuerpo de lectura */
-  --t-label: 16px;          /* etiquetas, metadatos, controles */
-  --t-tag: 16px;            /* etiquetas de tarjeta */
-  --t-small: 15px;          /* listas compactas, notas */
-  --t-micro: 13px;          /* versalitas, avisos, opciones del pie */
+  --fs-mini: 11px;
+  --fs-label: 15px;
+  --fs-small: 15px;
+  --fs-body: 16px;
+  --fs-ui: 20px;
+  --fs-text: 21px;
+  --fs-lead: 24px;
+  --fs-title: 36px;
+  --fs-title-l: 48px;
+  --fs-display: 50px;
+  --fs-display-l: calc(var(--fs-display) * 1.2);
+  --fs-headline: 72px;
+  --fs-section: 104px;
+
+  /* ---- Titulares serif (css/typo-serif.css) ---------------------------- */
+  --serif-title: 1.5;          /* × --fs-section en los titulares de sección */
+  --serif-head:  1.08;         /* × extra de todos los titulares serif (1 = sin extra) */
+  --title-fluid: calc(100vw * 126 / 1728);   /* titulares de página: 126 px a 1728 px de ancho */
+  --home-title: 0.75;          /* × titulares de la home en móvil */
+  /* Palabras destacadas (.hl): sans redonda dentro de la serif, a la misma altura de x */
+  --hl-sans-scale: 1.06em;     /* altura de x: DaVinci 0.521 / Scto 0.491 */
 
   /* ---- Interletrado ---------------------------------------------------- */
-  --track-statement: -0.032em;   /* manifiesto */
-  --track-tight: -0.02em;        /* interfaz y texto (también el base del sitio) */
+  --track-hl: -0.05em;           /* palabras destacadas (.hl) */
+  --track-serif: -0.04em;        /* titulares serif grandes */
+  --track-statement: -0.03em;    /* manifiesto y frases */
+  --track-tight: -0.02em;        /* titulares sans */
   --track-ui: -0.01em;           /* listas y enlaces de interfaz */
-  --track-caps: 0.02em;          /* versalitas */
+  --track-caps: 0.02em;          /* etiquetas en MAYÚSCULAS */
+  --track-mini: 0.05em;          /* píldoras en MAYÚSCULAS */
 
   /* ---- Pesos ----------------------------------------------------------- */
   --w-list: 500;
@@ -182,14 +135,68 @@
 
   /* =======================================================================
      ESPACIO
+     Escala única (px): 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 56 · 64 ·
+     80 · 96 · 120 · 160 · 200 · 240. Los márgenes, rellenos y huecos usan estos
+     pasos; 1–2 px (filetes, ajustes ópticos) van sin token.
      ======================================================================= */
-  --pad: 40px;              /* margen lateral global */
-  --nav-top: 55px;          /* línea superior de la nav */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --sp-56: 56px;
+  --sp-64: 64px;
+  --sp-80: 80px;
+  --sp-96: 96px;
+  --sp-120: 120px;
+  --sp-160: 160px;
+  --sp-200: 200px;
+  --sp-240: 240px;
+
+  /* ---- Semánticos (cambian por punto de corte) ------------------------- */
+  --pad: var(--sp-24);          /* margen lateral global (40 desde escritorio) */
+  --gap: var(--sp-8);           /* hueco de todas las rejillas de 12 columnas */
+  --nav-top: 55px;              /* línea superior de la nav */
   --sticky-title-top: 130px;
-  --row-gap: 120px;         /* entre filas del grid de casos */
-  --case-gap: 200px;        /* separación vertical entre bloques editoriales */
-  --case-gap-s: 120px;      /* entre un bloque y su imagen */
-  --strip-h: 48px;          /* franja marquee newsletter */
+  --row-gap: var(--sp-120);     /* entre filas del grid de casos */
+  --case-gap: var(--sp-200);    /* entre bloques / secciones de contenido */
+  --case-gap-s: var(--sp-120);  /* entre un bloque y su imagen o subsección */
+  --head-gap: var(--sp-48);     /* entre una cabecera (titular, línea de sección) y su contenido */
+  --strip-h: 48px;              /* franja marquee newsletter */
+
+  /* ---- Radios ---------------------------------------------------------- */
+  --radius: 6px;
+  --radius-pill: 999px;
+
+  /* =======================================================================
+     REJILLA (referencia instrument.com)
+     Sin ancho máximo: el contenido ocupa la ventana menos --pad a cada lado y
+     se coloca en 12 columnas fluidas separadas por --gap.
+     ======================================================================= */
+  --grid-w: calc(100vw - var(--sbw, 0px) - 2 * var(--pad));   /* --sbw: js/menu.js */
+  --col-w: calc((var(--grid-w) - 11 * var(--gap)) / 12);
+  --span-4:  calc(4 * var(--col-w) + 3 * var(--gap));
+  --span-6:  calc(6 * var(--col-w) + 5 * var(--gap));
+  --span-8:  calc(8 * var(--col-w) + 7 * var(--gap));
+  --span-10: calc(10 * var(--col-w) + 9 * var(--gap));
+  /* Anchos por papel (centrados). Por columnas hasta un tope en px (--w-max):
+     desde 1680 el cuerpo de letra ya no crece, así que el contenedor tampoco
+     debe estrecharse en proporción; en portátiles (1440, 1728) llena 10
+     columnas y en pantallas muy grandes (≥ ~2240) se queda en --w-max.
+                     móvil · tablet · escritorio y grande  (columnas)
+       --w-frase      12   ·   10   ·   10, máx. --w-max   frases display y citas
+       --w-ancho      12   ·   12   ·   10, máx. --w-max   texto a dos columnas, listas
+       --w-medium     12   ·   10   ·   10, máx. --w-max   contenedor .w-medium
+     --w-large: las 12 columnas (ventana − 2 × --pad) */
+  --w-max: 1650px;          /* = 8 columnas a 2560 px, el ancho validado en pantalla grande */
+  --w-frase: 100%;
+  --w-ancho: 100%;
+  --w-medium: 100%;
+  --w-large: var(--grid-w);
 
   /* =======================================================================
      MOVIMIENTO
@@ -205,59 +212,58 @@
   --dur-slower: 0.9s;       /* entradas al hacer scroll, zoom de imagen */
 }
 
-/* Tablet (810–1199px) */
-@media (max-width: 1199px) {
+/* Tablet (810–1199) */
+@media (min-width: 810px) {
+  :root { --w-frase: min(var(--span-10), var(--w-max)); --w-medium: min(var(--span-10), var(--w-max)); }
+}
+@media (min-width: 810px) and (max-width: 1199px) {
   :root {
-    --t-claim: 50px;
-    --t-section: 70px;
-    --t-list: 40px;
-    --t-h3: 19px;
-    --t-case-title: 42px;
-    --t-case-body: 22px;
-    --t-case-head: 48px;
-    --t-lead: 20px;
-    --t-ui: 18px;
-    --t-ui-sm: 16px;
-    --case-gap: 160px;
-    --case-gap-s: 96px;
+    --fs-label: 12px;
+    --fs-ui: 18px;
+    --fs-title-l: 42px;
+    --fs-headline: 56px;
+    --fs-section: 70px;
+    --case-gap: var(--sp-160);
+    --case-gap-s: var(--sp-96);
   }
 }
-
-/* Móvil (<810px) */
+/* Escritorio (≥1200) */
+@media (min-width: 1200px) {
+  :root { --pad: var(--sp-40); --w-ancho: min(var(--span-10), var(--w-max)); }
+}
+/* Grande (≥1680) */
+@media (min-width: 1680px) {
+  :root {
+    --fs-mini: 12px;
+    --fs-text: 26px;
+    --fs-lead: 30px;
+    --fs-title: 45px;
+    --fs-title-l: 60px;
+    --fs-display: 66px;
+  }
+}
+/* Móvil (<810) */
 @media (max-width: 809px) {
   :root {
-    --t-section: 38px;
-    --t-statement: 35px;
+    --fs-mini: 10px;
+    --fs-label: 11px;
+    --fs-small: 14px;
+    --fs-ui: 16px;
+    --fs-text: 17px;
+    --fs-lead: 19px;
+    --fs-title: 29px;
+    --fs-title-l: 32px;
+    --fs-display: 36px;
+    --fs-headline: 36px;
+    --fs-section: 38px;
     --track-statement: -0.025em;
-    --t-claim: 46px;
-    --t-list: 23px;
-    --t-subtitle: 19px;
-    --t-h3: 16px;
-    --t-lead: 17px;
-    --t-ui: 16px;
-    --t-ui-sm: 15px;
-    --t-tag: 14px;
-    --t-small: 14px;
-    --t-micro: 12px;
-    --t-marquee: 17px;
-    --t-case-title: 28px;
-    --t-case-body: 18px;
-    --t-case-head: 32px;
-    --t-value: 24px;
-    --strip-h: 42px;
     --w-list: 600;
-    --pad: 16px;
     --nav-top: 20px;
     --sticky-title-top: 96px;
-    --row-gap: 56px;
-    --case-gap: 112px;
-    --case-gap-s: 56px;
+    --row-gap: var(--sp-56);
+    --case-gap: var(--sp-120);
+    --case-gap-s: var(--sp-56);
+    --head-gap: var(--sp-32);
+    --strip-h: 42px;
   }
 }
-
-/* Opciones del pie «Serif» y «Sans» (js/opciones.js) */
-html[data-serif="old"]     { --font-display: "PP Editorial Old", serif; }
-html[data-serif="nib"]     { --font-display: "Nib Pro", serif; }
-html[data-serif="davinci"] { --font-display: "TRJN DaVinci Text", serif; }
-html[data-sans="dm"]       { --font: "DM Sans", sans-serif; }
-html[data-sans="general"]  { --font: "General Sans", sans-serif; }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-typo="serif" data-team-peek="b">
+<html lang="es" data-typo="serif" data-team="grid">
 
 <head>
   <meta charset="utf-8" />
@@ -20,7 +20,6 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
@@ -28,8 +27,10 @@
   <link rel="stylesheet" href="./css/nosotros.css" />
   <link rel="stylesheet" href="./css/client-swap.css" />
   <!-- 05 · Sistema de tamaños y contenedores (referencia basar.studio) -->
-  <link rel="stylesheet" href="./css/orbit.css" />
   <link rel="stylesheet" href="./css/sistema-05.css" />
+  <!-- Acordeón de las marcas del grupo (el de Grupo ACC; va después del sistema 05: usa su escala) -->
+  <link rel="stylesheet" href="./css/acordeon.css" />
+  <script>document.documentElement.classList.add('g3-js')</script>
   <script src="./js/favicon-marquee.js" defer></script>
 </head>
 
@@ -245,7 +246,7 @@
       <header class="about-hero" data-theme="light">
         <!-- Titular sticky en su posición hasta que la frase lo arrastra (.page-head) -->
         <div class="page-head about-head">
-          <h1 class="section-title" id="about-title" data-title-fusion>Nosotros</h1>
+          <h1 class="section-title" id="about-title">Nosotros</h1>
         </div>
 
         <p class="statement__text about-hero__statement">
@@ -315,17 +316,15 @@
       </section>
 
       <!-- ===================================================================
-           3. CAMBIAR — maqueta del bloque .framer-1vckkcx de basar.studio/studio:
-              la frase en la serif, enorme, a lo ancho de una columna de 1200 px y,
-              debajo, una fila con la etiqueta a la izquierda (2/5) y el texto a la
-              derecha (3/5): etiqueta en bold; entradilla y definición en 21/26 px.
-              Mientras cruza el centro, la página se tiñe con --case-c (rosa ACC)
-              hasta Grupo ACC
+           3. CAMBIAR — la maqueta de «La diversidad de perfiles…» de Talento
+              (.tc-msg, instrument «messaging--left messaging--large»): rótulo
+              gris + párrafo negro con el mismo cuerpo, a la izquierda en las
+              columnas 1–8. Sin tinte rosa (2 dic. 2026)
            =================================================================== -->
-      <section class="about-change" data-theme="light" data-tint data-tint-until="#grupo"
+      <section class="about-change about-change--msg" data-theme="light"
         aria-labelledby="cambiar-title">
-        <div class="about-change__head">
-          <h2 class="about-change__quote" id="cambiar-title" data-reveal>Cambiar es nuestra manera de <span
+        <div class="about-change__content" data-reveal>
+          <h2 class="about-change__title" id="cambiar-title">Cambiar es nuestra manera de <span
               class="case-quote__hl hl" tabindex="0" data-gif>avanzar<span class="hl__gif about-advance-preview"
                 aria-hidden="true">
                 <!-- Corredor reflejado sobre el eje vertical -->
@@ -333,48 +332,198 @@
                   <source src="./assets/nosotros/avanzar-corredor-derecha.mp4" type="video/mp4" />
                 </video>
               </span></span>.</h2>
-        </div>
-        <div class="about-change__row" data-reveal>
-          <p class="about-change__label">Seguimos evolucionando</p>
-          <div class="about-change__body">
-            <p class="about-change__lead">Porque las respuestas que funcionan hoy no tienen por qué ser las que
-              funcionen mañana.</p>
-            <p class="about-change__note">Hoy somos una consultora de comunicación y marketing digital que combina
-              estrategia, creatividad y tecnología para ayudar a las marcas a conectar con las personas y hacer crecer
-              sus negocios.</p>
-          </div>
+          <p class="about-change__text">Porque las respuestas que funcionan hoy no tienen por qué ser las que
+            funcionen mañana. Hoy somos una consultora de comunicación y marketing digital que combina estrategia,
+            creatividad y tecnología para ayudar a las marcas a conectar con las personas y hacer crecer sus
+            negocios.</p>
         </div>
       </section>
 
       <!-- ===================================================================
-           4. GRUPO ACC en órbita (05), justo debajo de «Cambiar» — como el
-              bloque «location» de basar.studio/studio: texto centrado y cinco imágenes (una por marca del grupo) que aparecen y
-              giran alrededor al entrar el ratón en la franja; al salir, desaparecen.
-              css/orbit.css · js/orbit.js
+           4. GRUPO ACC (2 dic. 2026: sin la órbita), justo debajo de «Cambiar»
+              — cabecera en la rejilla de 12 del acordeón: titular serif a la
+              izquierda (con los logos de ACC y Grupo ACC) y, debajo, el texto
+              (cols 7–12, a plomo con el área de cada marca). Luego las 5 marcas en el acordeón
+              de Grupo ACC (css/acordeon.css · js/acordeon.js). Grupo ACC sale
+              del menú de momento: su contenido vive aquí
            =================================================================== -->
-      <section class="orbit about-anchor" id="grupo" data-orbit data-theme="light" aria-labelledby="grupo-title">
-        <div class="orbit__stage">
-          <ul class="orbit__ring" aria-hidden="true">
-            <li class="orbit__item" style="--w: 210px; --r: 1.14"><img src="./assets/grupo/acc-2.jpg" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 189px; --r: 0.98"><img src="./assets/grupo/eco-portatil.webp" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 197px; --r: 0.85"><img src="./assets/grupo/exp-projekt.webp" style="object-position: 80% 50%" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 188px; --r: 0.78"><img src="./assets/grupo/lur-adopcion.webp" alt="" loading="lazy" decoding="async" /></li>
-            <li class="orbit__item" style="--w: 210px; --r: 1"><img src="./assets/grupo/sol-enterprise.webp" alt="" loading="lazy" decoding="async" /></li>
-          </ul>
-          <div class="orbit__content">
-            <h2 class="orbit__title" id="grupo-title">Somos ACC.<br />Y somos Grupo ACC.</h2>
-            <p class="orbit__text">ACC forma parte de Grupo ACC, un ecosistema de empresas que conecta conocimiento y
-              capacidades en comunicación, marketing, ecommerce, tecnología, datos, inteligencia artificial, sistemas y
-              ciberseguridad.</p>
-            <a class="orbit__cta" href="./grupo-acc.html">Grupo ACC</a>
+      <section class="about-group about-anchor" id="grupo" data-theme="light" aria-labelledby="grupo-title">
+        <div class="about-group__head">
+          <h2 class="about-group__title" id="grupo-title" data-reveal>Somos <span class="about-group__nw"><svg class="about-group__mark about-group__mark--acc" viewBox="0 0 114 38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACC"><path d="M81.2002 19C81.2002 7.58944 88.3312 0 98.472 0C106.924 0 112.945 5.20178 114 12.9485H109.459C109.039 10.3479 107.693 7.98883 105.673 6.30999C103.652 4.63115 101.093 3.74672 98.472 3.82111C91.2916 3.82111 85.6891 9.65939 85.6891 19C85.6891 28.3406 91.2916 34.1789 98.472 34.1789C101.093 34.2532 103.652 33.3687 105.673 31.6896C107.694 30.0106 109.039 27.6513 109.459 25.0504H114C112.945 32.7982 106.924 38 98.472 38C88.3312 38 81.2002 30.4084 81.2002 19ZM41.0602 19C41.0602 7.58944 48.1913 0 58.3321 0C66.7837 0 72.8022 5.20178 73.8601 12.9485H69.3175C68.8993 10.3474 67.5545 7.98757 65.5336 6.30847C63.5127 4.62938 60.9533 3.7454 58.3321 3.82111C51.1485 3.82111 45.5492 9.65939 45.5492 19C45.5492 28.3406 51.1485 34.1789 58.3321 34.1789C60.9531 34.253 63.5117 33.3683 65.5323 31.6893C67.5529 30.0102 68.898 27.6511 69.3175 25.0504H73.8601C72.8022 32.7982 66.7837 38 58.3321 38C48.1913 38 41.0602 30.4084 41.0602 19ZM33.6172 37.4152L29.4024 26.8016H8.59549L4.38284 37.4152H0L14.8935 0.582667H18.9989L10.0915 23.0322H27.9075L18.9989 0.582667H23.1023L37.999 37.4152H33.6172Z" fill="currentColor"/></svg>.</span> Y&nbsp;somos <span class="about-group__nw"><svg class="about-group__mark about-group__mark--grupo" viewBox="0 0 1555 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grupo ACC"><g clip-path="url(#grupo-title-clip)"><path d="M1524.18 130.029C1520.09 155.245 1497.74 173.749 1472.11 173.027C1436.14 173.027 1411.02 143.094 1411.02 100.241C1411.02 57.3868 1436.14 27.4542 1472.21 27.4542C1497.76 26.7324 1520.12 45.2117 1524.21 70.4282L1524.66 73.1953H1554.11L1553.61 69.4658C1547.98 28.3204 1516 1.73236 1472.16 1.73236C1419.01 1.73236 1381.88 42.2521 1381.88 100.241C1381.88 158.229 1419.01 198.749 1472.16 198.749C1516.03 198.749 1547.98 172.161 1553.61 130.991L1554.11 127.262H1524.66L1524.21 130.029H1524.18Z" fill="currentColor"/><path d="M1260.64 27.4542C1286.19 26.7083 1308.54 45.1876 1312.61 70.4282L1313.07 73.1953H1342.52L1342.01 69.4658C1336.36 28.3204 1304.4 1.73236 1260.56 1.73236C1207.41 1.73236 1170.28 42.2521 1170.28 100.241C1170.28 158.229 1207.41 198.749 1260.56 198.749C1304.4 198.749 1336.38 172.161 1342.01 131.015L1342.52 127.286H1313.07L1312.61 130.053C1308.52 155.269 1286.16 173.797 1260.54 173.051C1224.57 173.051 1199.45 143.118 1199.45 100.265C1199.45 57.4109 1224.57 27.4783 1260.64 27.4783V27.4542Z" fill="currentColor"/><path d="M1025.41 2.2135L952.719 198.291H982.267L1003.75 144.418H1105.37L1126.85 198.291H1156.4L1083.04 2.2135H1025.41ZM1008.57 120.789L1054.21 2.26162L1100.39 120.789H1008.57Z" fill="currentColor"/><path d="M170.717 196.872V102.358H92.974V114.124H158.975V115.953C158.037 169.73 120.789 188.811 89.1723 188.811C44.5861 188.811 13.4504 152.286 13.4504 100C13.4504 47.7142 44.7305 11.4774 89.4851 11.4774C121.992 11.4774 148.123 32.7719 154.933 64.6535H168.648C160.9 25.2887 129.933 0 89.1963 0C36.6699 0 0 41.1213 0 100C0 158.879 36.4533 200 88.6189 200C119.514 200 144.321 185.346 156.665 159.793L160.082 152.719V196.872H170.693H170.717Z" fill="currentColor"/><path d="M345.645 196.872H360.443L303.85 107.459L306.545 107.026C336.117 102.334 353.08 83.6863 353.08 55.9193C353.08 22.8586 329.403 3.12811 289.75 3.12811H209.649V196.872H222.546V108.71H289.605L345.621 196.872H345.645ZM222.57 97.2571V14.6055H289.196C321.704 14.6055 339.629 29.2831 339.629 55.9193C339.629 82.5555 321.728 97.2571 289.196 97.2571H222.57Z" fill="currentColor"/><path d="M466.867 200C512.247 200 540.424 171.271 540.424 125.024V3.12811H527.527V124.735C527.527 163.667 503.706 188.811 466.867 188.811C430.029 188.811 405.919 163.667 405.919 124.735V3.12811H393.022V125.024C393.022 171.271 421.319 200 466.867 200Z" fill="currentColor"/><path d="M718.239 59.336C718.239 22.5699 695.067 3.12811 651.227 3.12811H579.933V196.872H592.83V115.255H651.227C695.067 115.255 718.239 95.9096 718.239 59.336ZM592.854 14.6055H651.516C687.368 14.6055 704.788 29.2349 704.788 59.336C704.788 89.4371 687.368 103.778 651.516 103.778H592.854V14.6055Z" fill="currentColor"/><path d="M837.873 0C783.831 0 747.546 40.1829 747.546 100C747.546 159.817 783.855 200 837.873 200C891.891 200 928.489 159.817 928.489 100C928.489 40.1829 892.06 0 837.873 0ZM837.873 188.523C799.615 188.523 760.996 161.141 760.996 100C760.996 38.8595 799.615 11.4774 837.873 11.4774C884.023 11.4774 915.039 47.0645 915.039 100C915.039 152.936 884.023 188.523 837.873 188.523Z" fill="currentColor"/></g><defs><clipPath id="grupo-title-clip"><rect width="1554.07" height="200" fill="currentColor"/></clipPath></defs></svg>.</span></h2>
+          <p class="about-group__text" data-reveal>ACC forma parte de Grupo ACC, un ecosistema de empresas que conecta conocimiento y
+            capacidades en comunicación, marketing, ecommerce, tecnología, datos, inteligencia artificial, sistemas y
+            ciberseguridad.</p>
+        </div>
+        <div class="g3-brands g3-brands--right about-group__brands w-medium">
+        <div class="g3-brands__list" data-acordeon>
+        <article class="g3-brand" id="acc" data-brand="acc">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="acc-btn" aria-expanded="true" aria-controls="acc-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="ACC">ACC</span></span></span>
+              <span class="g3-brand__area g3-label">Comunicación y marketing digital</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="acc-panel" role="region" aria-labelledby="acc-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/acc-4.jpg" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/logo.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Comunicación y marketing para construir marcas y hacer crecer negocios.</p>
+                  <p class="g3-text g3-brand__desc">Estrategia, creatividad, comunicación y marketing digital trabajando de forma integrada para ayudar a empresas e instituciones a conectar con sus públicos y alcanzar sus objetivos.</p>
+                  <div>
+                    <h4 class="g3-label" id="acc-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="acc-caps">
+                    <li>Estrategia de marca</li>
+                    <li>Branding</li>
+                    <li>Creatividad</li>
+                    <li>Comunicación</li>
+                    <li>Contenidos</li>
+                    <li>Campañas</li>
+                    <li>Medios</li>
+                    <li>Marketing digital</li>
+                    <li>Social media</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </article>
+        <article class="g3-brand" id="acc-ecommerce" data-brand="eco">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="acc-ecommerce-btn" aria-expanded="true" aria-controls="acc-ecommerce-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="ACC Ecommerce">ACC Ecommerce</span></span></span>
+              <span class="g3-brand__area g3-label">Ecommerce</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="acc-ecommerce-panel" role="region" aria-labelledby="acc-ecommerce-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/eco-portatil.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/acc-ecommerce.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Especialistas en crear, desarrollar y hacer crecer negocios digitales.</p>
+                  <p class="g3-text g3-brand__desc">Acompañamos todo el ciclo de un proyecto ecommerce, desde la experiencia de usuario y el desarrollo hasta la captación y la optimización.</p>
+                  <div>
+                    <h4 class="g3-label" id="acc-ecommerce-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="acc-ecommerce-caps">
+                    <li>Estrategia ecommerce</li>
+                    <li>UX/UI</li>
+                    <li>Desarrollo</li>
+                    <li>Integraciones</li>
+                    <li>Captación</li>
+                    <li>Analítica</li>
+                    <li>Optimización</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="acc-experience" data-brand="exp">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="acc-experience-btn" aria-expanded="true" aria-controls="acc-experience-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="ACC Experience">ACC Experience</span></span></span>
+              <span class="g3-brand__area g3-label">Experiencias de marca</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="acc-experience-panel" role="region" aria-labelledby="acc-experience-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/exp-projekt.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/acc-experience.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Creamos experiencias para acercar las marcas a las personas.</p>
+                  <p class="g3-text g3-brand__desc">Diseñamos y producimos espacios, activaciones y eventos donde creatividad y ejecución trabajan juntas para hacer tangible la marca.</p>
+                  <div>
+                    <h4 class="g3-label" id="acc-experience-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="acc-experience-caps">
+                    <li>Espacios de marca</li>
+                    <li>Stands</li>
+                    <li>Showrooms</li>
+                    <li>Activaciones</li>
+                    <li>Patrocinios</li>
+                    <li>Experiencias de producto</li>
+                    <li>Eventos</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="lurnova" data-brand="lur">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="lurnova-btn" aria-expanded="true" aria-controls="lurnova-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="Lurnova">Lurnova</span></span></span>
+              <span class="g3-brand__area g3-label">Inteligencia artificial</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="lurnova-panel" role="region" aria-labelledby="lurnova-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/lur-adopcion.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/lurnova.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Inteligencia artificial aplicada a problemas reales.</p>
+                  <p class="g3-text g3-brand__desc">Ayudamos a las organizaciones a identificar dónde puede aportar valor la IA y a convertirla en soluciones que mejoran procesos, conocimiento y productividad.</p>
+                  <div>
+                    <h4 class="g3-label" id="lurnova-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="lurnova-caps">
+                    <li>Consultoría IA</li>
+                    <li>Formación</li>
+                    <li>Automatización inteligente</li>
+                    <li>Agentes IA</li>
+                    <li>Soluciones RAG</li>
+                    <li>Modelos IA privados</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="g3-brand" id="solidkey" data-brand="sol">
+          <h3 class="g3-brand__h">
+            <button class="g3-brand__head" type="button" id="solidkey-btn" aria-expanded="true" aria-controls="solidkey-panel">
+              <span class="g3-brand__name"><span class="g3-roll"><span data-t="SolidKey">SolidKey</span></span></span>
+              <span class="g3-brand__area g3-label">Tecnología, sistemas y ciberseguridad</span>
+              <span class="g3-brand__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="g3-brand__panel" id="solidkey-panel" role="region" aria-labelledby="solidkey-btn">
+            <div class="g3-brand__inner">
+              <div class="g3-brand__card">
+                <figure class="g3-brand__media"><img src="./assets/grupo/sol-enterprise.webp" alt="" fetchpriority="low" decoding="async" /><img class="g3-brand__logo" src="./assets/brand/group/solidkey.svg" alt="" /></figure>
+                <div class="g3-brand__body">
+                  <p class="g3-brand__claim">Tecnología para trabajar mejor y avanzar con seguridad.</p>
+                  <p class="g3-text g3-brand__desc">Sistemas, infraestructuras, ciberseguridad y desarrollo para construir entornos tecnológicos eficientes, seguros y preparados para evolucionar.</p>
+                  <div>
+                    <h4 class="g3-label" id="solidkey-caps">Capacidades</h4>
+                    <ul class="g3-tags" aria-labelledby="solidkey-caps">
+                    <li>Transformación digital</li>
+                    <li>Ciberseguridad</li>
+                    <li>Infraestructuras IT</li>
+                    <li>Cloud y hosting</li>
+                    <li>Modern Workplace</li>
+                    <li>Desarrollo de software</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           5. VALORES — lista numerada. El valor que cruza el centro de la
-              pantalla queda en negro y el resto al 50% (el gesto de Sectores);
-              a la derecha, una foto sticky en 4:5 que cambia con él
+           5. VALORES — dípticos de instrument.com/services: texto a la
+              izquierda (5 col.: título en la serif display + entradilla) y,
+              a la derecha (7 col.), dos fotos en proporción 4/8
            =================================================================== -->
       <div class="about-valores-bg" data-theme="light">
         <section class="case-block about-anchor" id="valores" data-theme="light" aria-labelledby="valores-title">
@@ -388,60 +537,59 @@
             </span></span>.</h2>
         </section>
 
-        <div class="about-values" data-values data-theme="light">
+        <div class="about-values about-values--diptych" data-values data-theme="light">
           <ol class="about-values__list" aria-label="Valores de ACC">
             <li class="about-value" data-value data-reveal>
-              <span class="about-value__num">01</span>
-              <div class="about-value__body">
+              <div class="about-value__text">
                 <h3 class="about-value__title">Las personas, primero.</h3>
-                <p class="about-value__desc">Creemos en el talento, el respeto y la confianza como base de nuestro
-                  trabajo. La tecnología cambia muchas cosas. Esta no. Aplicamos sentido y sensibilidad en pro de
-                  construir vínculos sólidos y relaciones duraderas.</p>
+                <p class="about-value__desc">Creemos en el talento, el respeto y la confianza como base de nuestro trabajo. La tecnología cambia muchas cosas. Esta no. Aplicamos sentido y sensibilidad en pro de construir vínculos sólidos y relaciones duraderas.</p>
+              </div>
+              <div class="about-value__media" aria-hidden="true">
+                <figure class="about-value__img about-value__img--s"><img src="./assets/nosotros/about-03-domingo_3-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
+                <figure class="about-value__img about-value__img--l"><img src="./assets/nosotros/about-04-domingo_4-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
               </div>
             </li>
             <li class="about-value" data-value data-reveal>
-              <span class="about-value__num">02</span>
-              <div class="about-value__body">
+              <div class="about-value__text">
                 <h3 class="about-value__title">Pensamiento crítico, de serie.</h3>
-                <p class="about-value__desc">No damos nada por hecho. Preguntamos, cuestionamos las convenciones y
-                  pensamos con libertad y ambición. Porque, en un entorno que no deja de cambiar, avanzar exige mantener
-                  una mirada crítica y no funcionar en piloto automático.</p>
+                <p class="about-value__desc">No damos nada por hecho. Preguntamos, cuestionamos las convenciones y pensamos con libertad y ambición. Porque, en un entorno que no deja de cambiar, avanzar exige mantener una mirada crítica y no funcionar en piloto automático.</p>
+              </div>
+              <div class="about-value__media" aria-hidden="true">
+                <figure class="about-value__img about-value__img--s"><img src="./assets/nosotros/about-05-domingo_5-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
+                <figure class="about-value__img about-value__img--l"><img src="./assets/nosotros/about-06-domingo_6-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
               </div>
             </li>
             <li class="about-value" data-value data-reveal>
-              <span class="about-value__num">03</span>
-              <div class="about-value__body">
+              <div class="about-value__text">
                 <h3 class="about-value__title">La excelencia como actitud, no destino.</h3>
-                <p class="about-value__desc">Mantenemos una voluntad constante de mejora. Aplicamos exigencia y cariño a
-                  todo lo que hacemos, cada día.</p>
+                <p class="about-value__desc">Mantenemos una voluntad constante de mejora. Aplicamos exigencia y cariño a todo lo que hacemos, cada día.</p>
+              </div>
+              <div class="about-value__media" aria-hidden="true">
+                <figure class="about-value__img about-value__img--s"><img src="./assets/nosotros/about-10-domingo_10-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
+                <figure class="about-value__img about-value__img--l"><img src="./assets/nosotros/about-17-domingo_17-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
               </div>
             </li>
             <li class="about-value" data-value data-reveal>
-              <span class="about-value__num">04</span>
-              <div class="about-value__body">
+              <div class="about-value__text">
                 <h3 class="about-value__title">Menos egos, más legos.</h3>
-                <p class="about-value__desc">Somos más de orgullo compartido que de vanidad individual. Entendemos la
-                  diversidad como un elemento que nos enriquece y fortalece.</p>
+                <p class="about-value__desc">Somos más de orgullo compartido que de vanidad individual. Entendemos la diversidad como un elemento que nos enriquece y fortalece.</p>
+              </div>
+              <div class="about-value__media" aria-hidden="true">
+                <figure class="about-value__img about-value__img--s"><img src="./assets/nosotros/about-18-domingo_18-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
+                <figure class="about-value__img about-value__img--l"><img src="./assets/nosotros/about-13-domingo_13-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
               </div>
             </li>
             <li class="about-value" data-value data-reveal>
-              <span class="about-value__num">05</span>
-              <div class="about-value__body">
+              <div class="about-value__text">
                 <h3 class="about-value__title">Somos serios con lo que de verdad importa.</h3>
-                <p class="about-value__desc">Nuestro trabajo se basa en el análisis, el rigor y la experiencia. Nuestra
-                  cultura empresarial se fundamenta en la honestidad, la integridad y el compromiso.</p>
+                <p class="about-value__desc">Nuestro trabajo se basa en el análisis, el rigor y la experiencia. Nuestra cultura empresarial se fundamenta en la honestidad, la integridad y el compromiso.</p>
+              </div>
+              <div class="about-value__media" aria-hidden="true">
+                <figure class="about-value__img about-value__img--s"><img src="./assets/nosotros/about-14-domingo_14-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
+                <figure class="about-value__img about-value__img--l"><img src="./assets/nosotros/about-12-domingo_12-still.webp" alt="" width="1324" height="1992" loading="lazy" decoding="async" /></figure>
               </div>
             </li>
           </ol>
-
-          <div class="about-values__media" data-values-media aria-hidden="true">
-            <img class="is-active" src="./assets/nosotros/about-05-domingo_5-still.webp" alt="" loading="lazy"
-              decoding="async" />
-            <img src="./assets/nosotros/about-06-domingo_6-still.webp" alt="" loading="lazy" decoding="async" />
-            <img src="./assets/nosotros/about-17-domingo_17-still.webp" alt="" loading="lazy" decoding="async" />
-            <img src="./assets/nosotros/about-13-domingo_13-still.webp" alt="" loading="lazy" decoding="async" />
-            <img src="./assets/nosotros/about-14-domingo_14-still.webp" alt="" loading="lazy" decoding="async" />
-          </div>
         </div>
       </div>
 
@@ -848,9 +996,8 @@
   <script src="./js/core.js"></script>
   <script src="./js/caso.js"></script>
   <script src="./js/nosotros.js"></script>
-  <script src="./js/title-fusion.js"></script>
   <script src="./js/client-swap.js"></script>
-  <script src="./js/orbit.js"></script>
+  <script src="./js/acordeon.js"></script>
 </body>
 
 </html>

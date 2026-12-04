@@ -17,7 +17,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,arrow_back,arrow_forward,arrow_outward,check,close,menu&display=block" rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
@@ -26,6 +25,8 @@
   <link rel="stylesheet" href="./css/talento.css" />
   <!-- 05 · Sistema de tamaños y contenedores (referencia basar.studio) -->
   <link rel="stylesheet" href="./css/sistema-05.css" />
+  <!-- Oferta con el layout de instrument.com/careers -->
+  <link rel="stylesheet" href="./css/oferta.css" />
   <!-- PUESTO FICTICIO (maqueta): retirar este JSON-LD o sustituirlo por la oferta real antes de publicar -->
   <script type="application/ld+json">
 {
@@ -57,7 +58,7 @@
   <script src="./js/favicon-marquee.js" defer></script>
 </head>
 
-<body class="page-talento page-job">
+<body class="page-talento page-job page-jd">
   <header class="nav" data-nav data-theme="light" data-zone="page">
     <a href="./index.html" class="nav__logo" aria-label="ACC — Volver al inicio">
       <svg viewBox="0 0 114 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -207,6 +208,7 @@
               <li><span class="menu__mask"><a href="./oferta-estratega-de-marca.html" data-menu-link>Estratega de marca</a></span></li>
               <li><span class="menu__mask"><a href="./oferta-especialista-seo-geo.html" data-menu-link>Especialista SEO y GEO</a></span></li>
               <li><span class="menu__mask"><a href="./oferta-disenador-grafico.html" data-menu-link>Diseñador/a gráfico/a</a></span></li>
+              <li><span class="menu__mask"><a href="./oferta-senior-python-developer.html" data-menu-link>Senior Python Developer</a></span></li>
             </ul>
           </div>
         </div>
@@ -234,118 +236,110 @@
 
 
   <main id="top">
-    <article class="sub-page" aria-labelledby="job-title">
-      <!-- ===================================================================
-           PUESTO FICTICIO (maqueta). Página propia de la oferta, para SEO:
-           1. Intro: «← Talento» + puesto (108/700) sticky hasta que la frase lo
-              arrastra (la cabecera de las especialidades de servicio)
-           2. Ficha (.case-facts) · 3. Bloques narrativos · 4. Candidatura
-           5. Siguiente oferta
-           =================================================================== -->
-      <header class="sub-hero job-hero" data-theme="light">
-        <div class="page-head sub-head">
-          <div class="sub-head__stick">
-            <a class="sub-parent" href="./talento.html#ofertas" aria-label="Volver a Talento, ofertas activas">
-              <span class="msi" aria-hidden="true">arrow_back</span>
-              <span class="sub-parent__label">Talento</span>
-            </a>
-            <h1 class="section-title" id="job-title" data-title-fusion>Especialista SEO y GEO</h1>
-          </div>
+    <!-- =====================================================================
+         OFERTA — layout de instrument.com/careers (.job-detail):
+         1. Título display centrado con mucho aire arriba y abajo
+         2. Barra a todo el ancho entre filetes con las migas de pan
+         3. Lectura en una sola columna centrada (columnas 4–9 de 12):
+            entradilla → filete → secciones con titular y lista → CTA único
+         4. Otras posiciones y protección de datos, en la misma columna
+         ===================================================================== -->
+    <article class="jd" aria-labelledby="job-title">
+      <header class="jd-hero" data-theme="light">
+        <h1 class="jd-title" id="job-title">Especialista SEO y GEO</h1>
+        <div class="jd-bar">
+          <nav class="jd-crumbs" aria-label="Migas de pan">
+            <a href="./index.html">Inicio</a>
+            <a href="./talento.html#ofertas">Talento</a>
+            <span aria-current="page">Especialista SEO y GEO</span>
+          </nav>
         </div>
-        <p class="statement__text sub-hero__statement">Que las marcas se encuentren, también en las respuestas de la IA.</p>
-
-        <dl class="case-facts job-facts" data-reveal>
-          <div class="case-facts__col"><dt>Área</dt><dd class="case-fact">Mkt. Digital</dd></div>
-          <div class="case-facts__col"><dt>Ubicación</dt><dd class="case-fact">Donostia–San Sebastián</dd></div>
-          <div class="case-facts__col"><dt>Jornada</dt><dd class="case-fact">Jornada completa</dd></div>
-          <div class="case-facts__col"><dt>Modalidad</dt><dd class="case-fact">Híbrido</dd></div>
-        </dl>
       </header>
 
-      <div class="job-body">
-        <section class="case-block" data-theme="light" aria-labelledby="job-puesto">
-          <div class="case-block__head" data-reveal>
-            <span class="case-block__index">01</span>
-            <span class="case-block__label">El puesto</span>
-          </div>
-          <h2 class="case-block__title" id="job-puesto" data-reveal>Posicionar marcas en buscadores y en las respuestas de la IA</h2>
-          <div class="case-block__body">
-            <p data-reveal>Formarás parte del equipo de Marketing Digital para diseñar y ejecutar estrategias de posicionamiento orgánico, tanto en buscadores clásicos como en motores de respuesta con inteligencia artificial. Medirás, aprenderás y propondrás, con un pie en la técnica y otro en el contenido.</p>
-          </div>
-        </section>
-
-        <section class="case-block" data-theme="light" aria-labelledby="job-haras">
-          <div class="case-block__head" data-reveal>
-            <span class="case-block__index">02</span>
-            <span class="case-block__label">Qué harás</span>
-          </div>
-          <h2 class="case-block__title" id="job-haras" data-reveal>Tu día a día</h2>
-          <div class="case-block__body">
-            <ul class="job-list">
-            <li data-reveal>Definir y ejecutar estrategias SEO y GEO para clientes B2B y B2C.</li>
-            <li data-reveal>Auditar la parte técnica, el contenido y la autoridad de los sitios web.</li>
-            <li data-reveal>Trabajar con diseño y desarrollo para que cada página nazca bien posicionada.</li>
-            <li data-reveal>Planificar contenidos con redacción y estrategia, y medir su impacto.</li>
-            <li data-reveal>Reportar resultados con analítica clara y recomendaciones accionables.</li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="case-block" data-theme="light" aria-labelledby="job-buscas">
-          <div class="case-block__head" data-reveal>
-            <span class="case-block__index">03</span>
-            <span class="case-block__label">Qué buscamos</span>
-          </div>
-          <h2 class="case-block__title" id="job-buscas" data-reveal>Tu perfil</h2>
-          <div class="case-block__body">
-            <ul class="job-list">
-            <li data-reveal>Al menos 2 años de experiencia en SEO, en agencia o en equipos de marketing.</li>
-            <li data-reveal>Dominio de herramientas de analítica y de rastreo (GA4, Search Console, Screaming Frog o similares).</li>
-            <li data-reveal>Interés real por cómo los modelos de IA citan y recomiendan marcas.</li>
-            <li data-reveal>Capacidad para explicar lo técnico a quien no lo es.</li>
-            <li data-reveal>Castellano nativo; euskera e inglés se valoran.</li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="case-block" data-theme="light" aria-labelledby="job-ofreces">
-          <div class="case-block__head" data-reveal>
-            <span class="case-block__index">04</span>
-            <span class="case-block__label">Qué ofrecemos</span>
-          </div>
-          <h2 class="case-block__title" id="job-ofreces" data-reveal>Lo que encontrarás en ACC</h2>
-          <div class="case-block__body">
-            <ul class="job-list">
-            <li data-reveal>Proyectos propios y autonomía para probar cosas nuevas.</li>
-            <li data-reveal>Un equipo digital multidisciplinar dentro de Grupo ACC.</li>
-            <li data-reveal>Formación y presupuesto para herramientas.</li>
-            <li data-reveal>Modalidad híbrida y horario flexible.</li>
-            <li data-reveal>Contrato indefinido; salario según experiencia.</li>
-            </ul>
-          </div>
-        </section>
+      <div class="jd-desc" data-theme="light">
+        <div class="jd-col">
+          <p>Formarás parte del equipo de Marketing Digital para diseñar y ejecutar estrategias de posicionamiento orgánico, tanto en buscadores clásicos como en motores de respuesta con inteligencia artificial. Medirás, aprenderás y propondrás, con un pie en la técnica y otro en el contenido.</p>
+        </div>
       </div>
 
-      <section class="case-quote" data-theme="light" aria-label="Candidatura">
-        <blockquote class="case-quote__text" data-reveal>
-          <p>¿Te vemos <span class="case-quote__hl">en el equipo</span>?</p>
-        </blockquote>
+      <div class="jd-details" data-theme="light">
+        <div class="jd-col">
+          <h2 class="jd-h2">Qué harás</h2>
+          <ul class="jd-list">
+            <li>Definir y ejecutar estrategias SEO y GEO para clientes B2B y B2C.</li>
+            <li>Auditar la parte técnica, el contenido y la autoridad de los sitios web.</li>
+            <li>Trabajar con diseño y desarrollo para que cada página nazca bien posicionada.</li>
+            <li>Planificar contenidos con redacción y estrategia, y medir su impacto.</li>
+            <li>Reportar resultados con analítica clara y recomendaciones accionables.</li>
+          </ul>
+
+          <h2 class="jd-h2">Qué buscamos</h2>
+          <ul class="jd-list">
+            <li>Al menos 2 años de experiencia en SEO, en agencia o en equipos de marketing.</li>
+            <li>Dominio de herramientas de analítica y de rastreo (GA4, Search Console, Screaming Frog o similares).</li>
+            <li>Interés real por cómo los modelos de IA citan y recomiendan marcas.</li>
+            <li>Capacidad para explicar lo técnico a quien no lo es.</li>
+            <li>Castellano nativo; euskera e inglés se valoran.</li>
+          </ul>
+
+          <h2 class="jd-h2">Qué ofrecemos</h2>
+          <ul class="jd-list">
+            <li>Proyectos propios y autonomía para probar cosas nuevas.</li>
+            <li>Un equipo digital multidisciplinar dentro de Grupo ACC.</li>
+            <li>Formación y presupuesto para herramientas.</li>
+            <li>Modalidad híbrida y horario flexible.</li>
+            <li>Contrato indefinido; salario según experiencia.</li>
+          </ul>
+
+          <!-- CTA único, como el «Apply Now» de la referencia -->
+          <div class="jd-apply">
+            <a class="jd-apply__btn" href="mailto:rrhh@acc.com.es?subject=Especialista%20SEO%20y%20GEO">Inscríbete<span class="msi" aria-hidden="true">arrow_outward</span></a>
+            <p class="jd-apply__note">¿No se abre tu correo? Escríbenos a <a href="mailto:rrhh@acc.com.es?subject=Especialista%20SEO%20y%20GEO">rrhh@acc.com.es</a> con el nombre del puesto en el asunto.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="jd-section" data-theme="light" aria-labelledby="jd-otras">
+        <h2 class="jd-overline" id="jd-otras">Otras posiciones que nos interesan</h2>
+        <div class="jd-col jd-col--wide">
+          <ul class="jd-others">
+            <li><a href="mailto:rrhh@acc.com.es?subject=Creativo%2Fa%20Copy">Creativo/a Copy<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Director%2Fa%20de%20Arte">Director/a de Arte<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Dise%C3%B1ador%2Fa%20Gr%C3%A1fico%2Fa">Diseñador/a Gráfico/a<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Dise%C3%B1ador%2Fa%20Web">Diseñador/a Web<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Ejecutivo%2Fa%20de%20cuentas">Ejecutivo/a de cuentas<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Supervisor%2Fa%20de%20cuentas">Supervisor/a de cuentas<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Supervisor%2Fa%20de%20cuentas%20digitales">Supervisor/a de cuentas digitales<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Maquetador%2Fa%20Web">Maquetador/a Web<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Programador%2Fa%20back-end%20%28Symfony%29">Programador/a back-end (Symfony)<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Programador%2Fa%20eCommerce%20%28Prestashop%2C%20Magento%29">Programador/a eCommerce (Prestashop, Magento)<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Programador%2Fa%20web%20%28Drupal%2C%20SEO%29">Programador/a web (Drupal, SEO)<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Especialista%20programador%20SEO">Especialista programador SEO<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Especialista%20SEM">Especialista SEM<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Gestor%2Fa%20de%20proyectos%20digitales">Gestor/a de proyectos digitales<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Community%20Manager">Community Manager<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+            <li><a href="mailto:rrhh@acc.com.es?subject=Supervisor%2Fa%20Social%20Media">Supervisor/a Social Media<span class="msi" aria-hidden="true">arrow_outward</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Información básica de protección de datos (texto de acc.com.es) -->
+      <section class="jd-section jd-legal" data-theme="light" aria-labelledby="jd-datos">
+        <h2 class="jd-overline" id="jd-datos">Protección de datos</h2>
+        <div class="jd-col">
+          <dl class="jd-legal__list">
+            <div><dt>Responsable</dt><dd>ACC DYNAMIC 360, S.L.</dd></div>
+            <div><dt>Finalidad</dt><dd>Conservar los currículos recibidos y seleccionar candidaturas.</dd></div>
+            <div><dt>Legitimación</dt><dd>Tu consentimiento.</dd></div>
+            <div><dt>Destinatarios</dt><dd>Empresas del grupo (ACC Comunicación Creativa, ACC Comunicación Bilbao, Dynamic Macroweb &amp; Design) y las autoridades o asesores que exija la ley. No se hacen transferencias internacionales.</dd></div>
+            <div><dt>Derechos</dt><dd>Acceso, rectificación, oposición, supresión, limitación, información, portabilidad y a no ser objeto de decisiones automatizadas.</dd></div>
+            <div><dt>Contacto</dt><dd>Portuetxe Kalea 18, 2C, 20018 Donostia–San Sebastián · <a href="tel:+34943311566">943 311 566</a> · <a href="mailto:acc@acc.com.es">acc@acc.com.es</a></dd></div>
+          </dl>
+          <p class="jd-legal__more">Al enviar tu candidatura aceptas la <a href="https://www.acc.com.es/es/proteccion-datos" target="_blank" rel="noopener">política de privacidad</a>.</p>
+        </div>
       </section>
     </article>
 
-    <section class="tal-cta" data-theme="light" aria-label="Inscríbete a la oferta">
-      <a class="circle-btn" href="mailto:acc@acc.com.es?subject=Candidatura:%20Especialista%20SEO%20y%20GEO"><span>Inscríbete</span></a>
-    </section>
-
-    <!-- Siguiente oferta: la franja negra de «Siguiente proyecto» -->
-    <a class="case-next" href="./oferta-disenador-grafico.html" data-theme="dark" aria-label="Siguiente oferta: Diseñador/a gráfico/a — Comunicación">
-      <span class="case-next__label">Siguiente oferta</span>
-      <span class="case-next__names">
-        <span class="case-next__client">Diseñador/a gráfico/a</span>
-        <span class="case-next__project">Comunicación</span>
-      </span>
-      <span class="case-next__arrow msi" aria-hidden="true">arrow_forward</span>
-    </a>
   </main>
 
 
@@ -427,7 +421,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
   <script src="./js/menu.js"></script>
   <script src="./js/core.js"></script>
-  <script src="./js/title-fusion.js"></script>
   <script src="./js/caso.js"></script>
 </body>
 

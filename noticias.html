@@ -22,7 +22,6 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
@@ -271,16 +270,18 @@
          NOTICIAS — rejilla al estilo de The Brand Identity (/features)
          Datos: js/noticias-data.js · pintado: js/noticias.js
          1. «NOTICIAS», quieto hasta que la rejilla lo arrastra
-         2. Filtro por temática (+ el tag activo, si llega ?tag=)
-         3. Rejilla de 4: imagen 3:2 · TEMÁTICA · titular · TAGS (+N)
-         ?cat=<clave> filtra por temática · ?tag=<tag> por tag
+         2. Sin filtro visible; solo el activo si llega ?cat= o ?tag=
+         3. Destacada (solo página 1): imagen grande + titular, entradilla, fecha
+         4. 6 tarjetas por página (3 col.): imagen 1:1 · TEMÁTICA · titular · TAGS (+N)
+         5. Paginador: ← Anterior · 1 2 3 · Siguiente →
+         ?cat=<clave> filtra por temática · ?tag=<tag> por tag · ?page=<n> página
          =================================================================== -->
     <section class="news news-page" data-theme="light" aria-labelledby="news-title">
       <div class="page-head news-page__head">
-        <h1 class="section-title" id="news-title" data-title-fusion>Noticias</h1>
+        <h1 class="section-title" id="news-title">Noticias</h1>
       </div>
 
-      <div class="news-mag" data-news-root></div>
+      <div class="news-mag w-medium" data-news-root></div>
 
       <noscript><a class="circle-btn" href="./index.html#noticias"><span>Ver noticias</span></a></noscript>
     </section>
@@ -367,7 +368,6 @@
   <script src="./js/noticias-data.js"></script>
   <script src="./js/menu.js"></script>
   <script src="./js/core.js"></script>
-  <script src="./js/title-fusion.js"></script>
   <script src="./js/noticias.js"></script>
   <script src="./js/caso.js"></script>
 </body>

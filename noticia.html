@@ -22,33 +22,19 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
-  <!-- Entrada del titular (js/noticia.js): hasta que el titular está entero, el resto
-       de la página queda oculto (html.nx-hold). No se aplica al volver atrás ni con
-       movimiento reducido; si el JS fallara, se suelta solo a los 5 s -->
-  <script>
-    (function () {
-      var h = document.documentElement;
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || (nav && nav.type === 'back_forward')) return;
-      h.classList.add('nx-hold');
-      setTimeout(function () {
-        if (h.classList.contains('nx-hold')) { h.classList.add('nx-release'); h.classList.remove('nx-hold'); }
-      }, 5000);
-    })();
-  </script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
   <link rel="stylesheet" href="./css/caso.css" />
   <link rel="stylesheet" href="./css/noticias.css" /><!-- tarjeta .news-thumb de «Más noticias» -->
+  <link rel="stylesheet" href="./css/oferta.css" /><!-- hero, titular y barra de la oferta (.jd-hero, .jd-title, .jd-bar) -->
   <link rel="stylesheet" href="./css/noticia.css" />
   <!-- 05 · Sistema de tamaños y contenedores (referencia basar.studio) -->
   <link rel="stylesheet" href="./css/sistema-05.css" />
   <script src="./js/favicon-marquee.js" defer></script>
 </head>
 
-<body class="page-news page-post">
+<body class="page-news page-post page-jd">
   <header class="nav" data-nav data-theme="light" data-zone="page">
     <a href="./index.html" class="nav__logo" aria-label="ACC — Volver al inicio">
       <svg viewBox="0 0 114 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -284,25 +270,34 @@
 
   <main id="top" class="nx-page">
     <!-- ===================================================================
-         NOTICIA — maqueta de serious.business (blog/the-confusion-tax)
+         NOTICIA — hero de la oferta + interior de serious.business (css/noticia.css)
          El contenido llega de js/noticias-data.js según ?slug= (js/noticia.js)
-         1. Cabecera centrada (máx. 1378 px): «Temática | fecha | lectura»
-            en versalitas · titular en serif · entradilla en cursiva
+         1. Hero de la oferta (css/oferta.css): titular display centrado ·
+            barra con filete «Noticias / Temática · fecha · lectura» ·
+            entradilla centrada
          2. Imagen ancha (1230 px, 1024:535, radio 8 px)
-         3. Texto en una columna de 918 px; bloques separados 80 px,
-            cita a 1230 px; cierre con Tags y Compartir
+         3. Texto en una columna de 918 px; cita a 1230 px; cierre con Tags
+            y Compartir
          4. Más noticias: la sección de noticias de la home (tarjetas)
          =================================================================== -->
     <article class="nx-article" aria-labelledby="post-title">
-      <header class="nx-article__header">
-        <ul class="nx-article__meta">
-          <li><a data-post-cat></a></li>
-          <li><time data-post-date></time></li>
-          <li data-post-read></li>
-        </ul>
-        <h1 class="nx-article__heading" id="post-title" data-post-title></h1>
-        <p class="nx-article__lead" data-post-lead></p>
+      <!-- Hero como el de la oferta (css/oferta.css): titular display centrado
+           con 192 px de aire y barra con filete: ruta «Noticias / Temática» ·
+           fecha · lectura -->
+      <header class="jd-hero nx-hero" data-theme="light">
+        <h1 class="jd-title" id="post-title" data-post-title></h1>
+        <div class="jd-bar">
+          <nav class="jd-crumbs" aria-label="Migas de pan">
+            <a href="./noticias.html">Noticias</a>
+            <a data-post-cat></a>
+          </nav>
+          <p class="nx-meta"><time data-post-date></time><span aria-hidden="true">·</span><span data-post-read></span></p>
+        </div>
       </header>
+
+      <div class="nx-article__intro">
+        <p class="nx-article__lead" data-post-lead></p>
+      </div>
 
       <figure class="nx-article__image" data-post-media></figure>
 
@@ -310,8 +305,13 @@
     </article>
 
     <!-- Más noticias: la misma sección de noticias de la home (.news, style.css):
-         titular fijo que arrastra el grid, 5 tarjetas y «Todas las noticias» -->
+         titular fijo que arrastra el grid, 4 tarjetas y «Todas las noticias» -->
     <section class="news nx-more" data-theme="light" aria-labelledby="related-title">
+      <!-- Línea de sección (css/sistema-05.css · .sec-rule) -->
+      <div class="sec-rule">
+        <span class="sec-rule__label">Más noticias</span>
+        <a class="sec-rule__link" href="./noticias.html"><span class="sec-rule__text">Todas las noticias</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
       <div class="page-head news__head">
         <h2 class="section-title" id="related-title">Más noticias</h2>
       </div>

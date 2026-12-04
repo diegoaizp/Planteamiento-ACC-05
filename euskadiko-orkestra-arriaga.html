@@ -20,7 +20,6 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/tokens.css" />
-  <script src="./js/opciones.js"></script>
   <link rel="stylesheet" href="./css/typo-serif.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/menu.css" />
@@ -320,7 +319,7 @@
       <!-- ===================================================================
            2. EL RETO / CONTEXTO — Arriaga Bizi Da
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-reto">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-reto">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">Arriaga Bizi Da</span>
         </div>
@@ -343,7 +342,7 @@
           <video src="./assets/case-arriaga/arriaga-resumen.mp4"
             poster="./assets/case-arriaga/arriaga-resumen-poster.jpg" muted loop playsinline preload="none" data-autoplay
             aria-label="Arriaga Bizi Da — Vídeo resumen de la experiencia musical"></video>
-          <button class="case-video__play" type="button" data-video-sound aria-label="Ver el vídeo resumen con sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 8.75v22.5L30.5 20z" /></svg></button>
+          <button class="case-video__play" type="button" data-video-sound aria-label="Ver el vídeo resumen con sonido"><span class="case-video__cursor" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 0.5v13L13 7z" /></svg>Play video</span></button>
         </div>
       </figure>
 
@@ -353,7 +352,7 @@
         <div class="case-reel__head" data-reveal>
           <span class="case-reel__hint" aria-hidden="true">Arrastra<span class="msi">arrow_forward</span></span>
         </div>
-        <div class="case-reel__viewport" data-reel data-reel-dir="-1" tabindex="0" aria-roledescription="carrusel"
+        <div class="case-reel__viewport" data-reel tabindex="0" aria-roledescription="carrusel"
           aria-label="Imágenes del aniversario de Arriaga; usa las flechas para desplazarte">
           <div class="case-reel__track" data-reel-track>
             <figure class="case-reel__item"><img src="./assets/case-arriaga/contexto-01.jpg" width="2466" height="1386" alt="Imágenes del aniversario de Arriaga 1" decoding="async" draggable="false" /></figure>
@@ -368,7 +367,7 @@
       <!-- ===================================================================
            3. LA SOLUCIÓN — La tecnología al servicio de la narrativa
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-solucion">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-solucion">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">La solución</span>
         </div>
@@ -420,7 +419,7 @@
       <!-- ===================================================================
            6. LAS SEIS ESCENAS — piezas completas del espectáculo
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-escenas">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-escenas">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">Las piezas</span>
         </div>
@@ -441,7 +440,7 @@
           <video src="./assets/case-arriaga/escena-01.mp4" poster="./assets/case-arriaga/escena-01-poster.jpg"
             muted loop playsinline preload="none" data-autoplay data-chapter-video
             aria-label="Escena 01 — 200 años sin Arriaga. Apertura."></video>
-          <button class="case-video__play" type="button" data-video-sound aria-label="Ver la escena con sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 8.75v22.5L30.5 20z" /></svg></button>
+          <button class="case-video__play" type="button" data-video-sound aria-label="Ver la escena con sonido"><span class="case-video__cursor" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 0.5v13L13 7z" /></svg>Play video</span></button>
         </div>
         <ol class="case-chapters__list" aria-label="Capítulos: elige una escena">
           <li>
@@ -498,7 +497,7 @@
       <!-- ===================================================================
            7. RESOLUCIÓN — Una experiencia escénica que ha dado que hablar
            =================================================================== -->
-      <section class="case-block" data-theme="light" aria-labelledby="case-resolucion">
+      <section class="case-block w-medium" data-theme="light" aria-labelledby="case-resolucion">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">Resolución</span>
         </div>
@@ -512,7 +511,7 @@
         </div>
       </section>
 
-      <figure class="case-media case-media--last case-media--bleed" data-theme="light" data-reveal>
+      <figure class="case-media case-media--last w-medium" data-theme="light" data-reveal>
         <div class="case-media__frame" style="--ar: 2464 / 1386;">
           <img src="./assets/case-arriaga/ia-09.jpg" width="2464" height="1386"
             alt="Arriaga Bizi Da — Euskadiko Orkestra, cierre audiovisual" loading="lazy" decoding="async" />
@@ -525,7 +524,7 @@
               entrar en pantalla (data-count, js/caso.js).
               DATOS FICTICIOS
            =================================================================== -->
-      <section class="case-block case-results" data-theme="light" data-tint aria-labelledby="case-resultados">
+      <section class="case-block case-results w-medium" data-theme="light" data-tint aria-labelledby="case-resultados">
         <div class="case-block__head" data-reveal>
           <span class="case-block__label">Resultados</span>
         </div>
@@ -552,8 +551,9 @@
          9. MÁS PROYECTOS — titular sticky + una fila 5·4·3 de la home
          =================================================================== -->
     <section class="work case-related" data-theme="light" aria-labelledby="related-title">
-      <div class="page-head related-head">
-        <h2 class="section-title" id="related-title">Más proyectos</h2>
+      <!-- Separador de sección (css/sistema-05.css · .sec-rule), sin titular -->
+      <div class="sec-rule sec-rule--over">
+        <h2 class="sec-rule__label" id="related-title">Proyectos relacionados</h2>
       </div>
       <div class="work__grid" data-related></div>
       <a class="circle-btn" href="./proyectos.html"><span>Todos los proyectos</span></a>

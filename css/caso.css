@@ -35,16 +35,9 @@
   user-select: none;
 }
 
-.case-next__arrow.msi {
-  font-size: var(--t-next-arrow);
-  vertical-align: middle;
-  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 48;
-}
-
 /* Etiqueta de bloque: el lenguaje de la nav (16 / 500 / MAYÚSCULAS / −0.02em) */
-.case-block__label,
-.case-next__label {
-  font-size: var(--t-label);
+.case-block__label {
+  font-size: var(--fs-small);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: var(--track-tight);
@@ -55,37 +48,37 @@
    1. CABECERA
    ========================================================================= */
 .case-hero {
-  padding-top: 168px;
+  padding-top: var(--sp-160);
 }
 
 @media (max-width: 1023px) {
   .case-hero {
-    padding-top: 120px;
+    padding-top: var(--sp-120);
   }
 }
 
 @media (max-width: 809px) {
   .case-hero {
-    padding-top: 96px;
+    padding-top: var(--sp-96);
   }
 }
-/* Marca: 14vw (máx. 240 px, mín. 64 px), alineada a la izquierda. js compensa el aire
+/* Marca: 9.5vw (máx. 160 px, mín. 48 px), alineada a la izquierda. js compensa el aire
    lateral de la primera letra para que la tinta quede en el margen.
    Si la marca supera el 75% del viewport, js la escala (transform) desde su línea base:
    la caja conserva el alto de Brutus, así que el suelo de la marca, el hueco de la
    imagen y la entradilla quedan exactamente en el mismo sitio */
 .case-hero__title {
-  margin-top: 24px;
+  margin-top: var(--sp-24);
 }
 
 .case-hero__client {
   display: block;
   width: max-content;
   max-width: none;
-  font-size: clamp(64px, 14vw, 240px);
+  font-size: clamp(48px, 9.5vw, 160px);
   font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.045em;
+  line-height: 0.85;
+  letter-spacing: var(--track-serif);
   text-transform: uppercase;
   white-space: nowrap;
   /* El remate de las mayúsculas sin descendentes: recorta el aire de abajo */
@@ -115,7 +108,7 @@
 /* Titular a la izquierda (col. 1–6); ficha desde el centro (col. 7), como el cuerpo de los bloques */
 .case-hero__headline {
   grid-column: 1 / 7;
-  font-size: var(--t-case-head);
+  font-size: var(--fs-title-l);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: var(--track-tight);
@@ -125,7 +118,7 @@
 .case-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px 80px;
+  gap: var(--sp-24) var(--sp-80);
   margin: 0;
 }
 
@@ -136,14 +129,14 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  font-size: var(--t-case-body);
+  font-size: var(--fs-text);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: var(--track-ui);
 }
 
 .case-facts dt {
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-8);
   color: var(--c-black);
 }
 
@@ -168,7 +161,7 @@ a.case-fact:focus-visible {
   }
 
   .case-facts {
-    gap: 20px 40px;
+    gap: var(--sp-20) var(--sp-40);
   }
 }
 
@@ -182,6 +175,7 @@ a.case-fact:focus-visible {
 .case-media__frame {
   position: relative;
   overflow: hidden;
+  border-radius: var(--radius);
   background: var(--c-fill);
   aspect-ratio: var(--ar, 16 / 9);
 }
@@ -196,8 +190,8 @@ a.case-fact:focus-visible {
 .case-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 40px;
-  row-gap: 40px;
+  column-gap: var(--sp-40);
+  row-gap: var(--sp-40);
   align-items: start;
   margin-top: var(--case-gap-s);
 }
@@ -217,13 +211,13 @@ a.case-fact:focus-visible {
 
 /* Par 6 + 6: la derecha arranca más abajo (composición en escalera) */
 .case-media--offset {
-  margin-top: 160px !important;
+  margin-top: var(--sp-160) !important;
 }
 
 @media (max-width: 809px) {
   .case-grid {
     grid-template-columns: 1fr;
-    row-gap: 16px;
+    row-gap: var(--sp-16);
   }
 
   .case-col-6,
@@ -243,7 +237,7 @@ a.case-fact:focus-visible {
 .case-block {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 40px;
+  column-gap: var(--sp-40);
   align-items: start;
   margin-top: var(--case-gap);
 }
@@ -252,14 +246,14 @@ a.case-fact:focus-visible {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 72px;
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-80);
 }
 
 /* Eyebrow (El reto / La solución / Resolución): a tamaño de tarjeta 24/500 (20 tablet · 16 móvil).
    El número de la píldora se queda en 16 */
 .case-block__head .case-block__label {
-  font-size: var(--t-h3);
+  font-size: var(--fs-text);
   line-height: 1.2;
   letter-spacing: var(--track-ui);
 }
@@ -270,22 +264,22 @@ a.case-fact:focus-visible {
   justify-content: center;
   min-width: 46px;
   height: 46px;
-  padding: 0 12px;
-  border-radius: 999px;
+  padding: 0 var(--sp-12);
+  border-radius: var(--radius-pill);
   background: var(--c-black);
   color: var(--c-white);
-  font-size: var(--t-label);
+  font-size: var(--fs-small);
   font-weight: 500;
   letter-spacing: var(--track-tight);
 }
 
 .case-block__title {
   grid-column: 1 / 7;
-  padding-right: 24px;
-  font-size: var(--t-case-title);
+  padding-right: var(--sp-24);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--track-ui);
   text-wrap: balance;
 }
 
@@ -295,7 +289,7 @@ a.case-fact:focus-visible {
 
 .case-block__body p {
   max-width: 34em;
-  font-size: var(--t-case-body);
+  font-size: var(--fs-text);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: var(--track-ui);
@@ -314,7 +308,7 @@ a.case-fact:focus-visible {
 @media (max-width: 809px) {
   .case-block {
     grid-template-columns: 1fr;
-    row-gap: 24px;
+    row-gap: var(--sp-24);
   }
 
   .case-block__title {
@@ -322,7 +316,7 @@ a.case-fact:focus-visible {
   }
 
   .case-block__head {
-    margin-bottom: 16px;
+    margin-bottom: var(--sp-16);
   }
 
   .case-block__title,
@@ -336,6 +330,105 @@ a.case-fact:focus-visible {
   }
 }
 
+/* Bloque en el contenedor medium (.w-medium: 12 · 10 · 10 columnas, máx. --w-max): titular
+   arriba y descripción debajo, los dos a todo el ancho del medium. El separador
+   (cabecera con filete) se sale al contenedor large (las 12 columnas)
+   (en móvil, sin cambios: el medium y el large son el 100%).
+   Como en la home (.sec-rule--over), el filete va ENCIMA de la etiqueta */
+.case-block.w-medium .case-block__head {
+  width: var(--w-large);
+  max-width: none;
+  margin-inline: calc((100% - var(--w-large)) / 2);
+  padding-bottom: 0;
+  border-bottom: 0;
+  padding-top: var(--sp-24);
+  border-top: 1px solid var(--c-line);
+}
+
+@media (max-width: 809px) {
+  .case-block.w-medium .case-block__head {
+    padding-top: var(--sp-16);
+  }
+}
+
+/* Texto como el de las noticias (.nx-article__body, css/noticia.css): una columna
+   centrada (6 columnas en escritorio), cuerpo --fs-text en regular (400) a 1.3 y párrafos
+   separados por una línea en blanco. El titular, en esa misma columna, a --fs-title-l
+   en la serif display. La cita (.case-quote) conserva su ancho */
+.case-block.w-medium {
+  row-gap: 0;
+}
+
+/* Ancho: 6 columnas en escritorio; en tablet, el medium (10); en móvil, todo */
+@media (min-width: 1200px) {
+  .case-block.w-medium {
+    max-width: var(--span-6);
+  }
+}
+
+.case-block.w-medium .case-block__head {
+  margin-bottom: var(--sp-80);
+}
+
+html[data-typo] .case-block.w-medium .case-block__title,
+.case-block.w-medium .case-block__title {
+  grid-column: 1 / -1;
+  padding-right: 0;
+  margin-bottom: var(--sp-40);
+  /* Serif display: solo Regular 400 */
+  font-family: var(--font-display);
+  font-size: var(--fs-title-l);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+/* Titular de bloque: 48 px en escritorio · 40 tablet · 32 móvil */
+@media (max-width: 1199px) {
+  html[data-typo] .case-block.w-medium .case-block__title,
+  .case-block.w-medium .case-block__title {
+    margin-bottom: var(--sp-32);
+  }
+}
+
+@media (max-width: 809px) {
+  html[data-typo] .case-block.w-medium .case-block__title,
+  .case-block.w-medium .case-block__title {
+    margin-bottom: var(--sp-24);
+  }
+}
+
+/* Resultados: en el contenedor large (las 12 columnas), no en el de texto.
+   El aire hasta las cifras se mantiene */
+.case-block.w-medium.case-results {
+  max-width: var(--w-large);
+}
+
+.case-block.w-medium.case-results .case-block__title {
+  text-align: center;
+  margin-bottom: var(--case-gap-s);
+}
+
+.case-block.w-medium .case-block__body {
+  grid-column: 1 / -1;
+}
+
+.case-block.w-medium .case-block__body p {
+  max-width: none;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.case-block.w-medium .case-block__body p+p {
+  margin-top: 1.3em;
+}
+
+@media (max-width: 809px) {
+  .case-block.w-medium .case-block__head {
+    margin-bottom: var(--sp-32);
+  }
+}
+
 /* =========================================================================
    4. CITA / PLATAFORMA — statement 64/600 (el del manifiesto); al leerla la
       página entera se tiñe con el color claro del sector (--page-tint, js)
@@ -344,7 +437,7 @@ a.case-fact:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: var(--sp-48);
   padding: var(--case-gap) 0;
   text-align: center;
 }
@@ -355,7 +448,7 @@ a.case-fact:focus-visible {
 }
 
 .case-quote__text p {
-  font-size: var(--t-statement);
+  font-size: var(--fs-display);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: var(--track-statement);
@@ -370,7 +463,7 @@ a.case-fact:focus-visible {
 
 @media (max-width: 809px) {
   .case-quote {
-    gap: 24px;
+    gap: var(--sp-24);
   }
 
   .case-quote__text p {
@@ -390,14 +483,14 @@ a.case-fact:focus-visible {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--sp-24);
 }
 
 .case-reel__hint {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: var(--t-label);
+  gap: var(--sp-8);
+  font-size: var(--fs-small);
   font-weight: 500;
   letter-spacing: var(--track-tight);
   text-transform: uppercase;
@@ -431,7 +524,7 @@ a.case-fact:focus-visible {
 
 .case-reel__track {
   display: flex;
-  gap: 40px;
+  gap: var(--sp-40);
   width: max-content;
   padding-left: var(--pad);
   will-change: transform;
@@ -443,6 +536,7 @@ a.case-fact:focus-visible {
   height: clamp(220px, 40vw, 640px);
   background: var(--c-fill);
   overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .case-reel__item img,
@@ -468,13 +562,13 @@ a.case-fact:focus-visible {
   justify-content: center;
   width: 120px;
   height: 120px;
-  margin: -60px 0 0 -60px;
+  margin: calc(-1 * var(--sp-64)) 0 0 calc(-1 * var(--sp-64));
   border-radius: 50%;
   background: var(--c-veil);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   color: var(--c-veil-ink);
-  font-size: var(--t-label);
+  font-size: var(--fs-small);
   font-weight: 500;
   letter-spacing: var(--track-tight);
   pointer-events: none;
@@ -499,11 +593,11 @@ a.case-fact:focus-visible {
 
 @media (max-width: 809px) {
   .case-reel__track {
-    gap: 16px;
+    gap: var(--sp-16);
   }
 
   .case-reel__head {
-    margin-bottom: 24px;
+    margin-bottom: var(--sp-24);
   }
 }
 
@@ -531,13 +625,15 @@ a.case-fact:focus-visible {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  gap: var(--sp-40);
 }
 
 .case-kpi {
   display: flex;
   flex-direction: column;
+  align-items: center;
   margin: 0;
+  text-align: center;
 }
 
 .case-kpi dd {
@@ -546,9 +642,9 @@ a.case-fact:focus-visible {
 
 .case-kpi__num {
   order: -1;
-  margin-bottom: 24px !important;
+  margin-bottom: var(--sp-24) !important;
   font-family: var(--font-display);
-  font-size: calc(var(--t-section) * 1.6);
+  font-size: calc(var(--fs-section) * 1.6);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: var(--track-ui);
@@ -557,7 +653,7 @@ a.case-fact:focus-visible {
 }
 
 .case-kpi__label {
-  font-size: var(--t-case-body);
+  font-size: var(--fs-text);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: var(--track-ui);
@@ -565,158 +661,29 @@ a.case-fact:focus-visible {
 /* Tablet: la fila de tres se mantiene; la cifra baja un punto para caber */
 @media (max-width: 1199px) {
   .case-kpi__num {
-    font-size: calc(var(--t-section) * 1.25);
+    font-size: calc(var(--fs-section) * 1.25);
   }
 }
 
 /* Móvil: las tres cifras se apilan */
 @media (max-width: 809px) {
   .case-results .case-block__title {
-    margin-bottom: 16px;
+    margin-bottom: var(--sp-16);
   }
 
   .case-kpis {
     grid-template-columns: 1fr;
-    gap: 48px;
-    margin-top: 32px;
+    gap: var(--sp-48);
+    margin-top: var(--sp-32);
   }
 
   .case-kpi__num {
-    font-size: calc(var(--t-section) * 1.8);
-    margin-bottom: 12px !important;
+    font-size: calc(var(--fs-section) * 1.8);
+    margin-bottom: var(--sp-12) !important;
   }
 
   .case-kpi__label {
-    font-size: var(--t-label);
-  }}
-
-/* =========================================================================
-   6. SIGUIENTE PROYECTO — franja negra a todo el ancho; en hover asoma la
-      imagen del caso y la flecha avanza
-   ========================================================================= */
-.case-next {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 40px;
-  padding: 120px var(--pad);
-  background: var(--c-black);
-  color: var(--c-white);
-  text-decoration: none;
-}
-
-.case-next[hidden] {
-  display: none;
-}
-
-.case-next__media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-out);
-}
-
-.case-next__media img,
-.case-next__media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.5);
-  scale: 1.08;
-  transition: scale 1.2s var(--ease-out);
-}
-
-.case-next:hover .case-next__media,
-.case-next:focus-visible .case-next__media {
-  opacity: 1;
-}
-
-.case-next:hover .case-next__media img,
-.case-next:hover .case-next__media video {
-  scale: 1;
-}
-
-/* Tipo frase (sin mayúsculas forzadas). Etiqueta al cuerpo del copy (24 / 22 / 18);
-   cliente y proyecto al del titular de la cabecera (64 / 48 / 32). El proyecto va
-   al 50% de blanco: gris sobre negro y translúcido sobre la imagen del hover.
-   En hover no cambia ningún tamaño */
-.case-next__label {
-  grid-column: 1 / -1;
-  margin-bottom: 40px;
-  font-size: var(--t-case-body);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: var(--track-ui);
-  text-transform: none;
-  color: var(--c-meta-inv);
-}
-
-/* Cliente + proyecto en un solo bloque, centrado en vertical con la flecha;
-   medium e interlineado apretado (1) */
-.case-next__names {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-}
-
-.case-next__client,
-.case-next__project {
-  display: block;
-  font-size: var(--t-case-head);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: var(--track-tight);
-  text-wrap: balance;
-}
-
-.case-next__project {
-  color: var(--c-meta-inv);
-}
-
-/* Flecha: Material Symbols (Google Fonts) a ~200 px (140 tablet · 72 móvil) */
-:root {
-  --t-next-arrow: 200px;
-}
-
-@media (max-width: 1199px) {
-  :root {
-    --t-next-arrow: 140px;
-  }
-}
-
-@media (max-width: 809px) {
-  :root {
-    --t-next-arrow: 72px;
-  }
-}
-
-.case-next__arrow {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: center;
-  margin-right: -0.08em;
-  /* el icono trae aire propio: la punta queda en el margen */
-  font-size: var(--t-next-arrow);
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.case-next:hover .case-next__arrow {
-  transform: translateX(24px);
-}
-
-@media (max-width: 809px) {
-  .case-next {
-    padding: 72px var(--pad);
-  }
-
-  .case-next__label {
-    margin-bottom: 24px;
+    font-size: var(--fs-small);
   }
 }
 
@@ -724,22 +691,28 @@ a.case-fact:focus-visible {
    7. MÁS PROYECTOS — .work de la home; 4 tarjetas iguales (3 col.) en 4:3
    ========================================================================= */
 .case-related {
-  padding-bottom: 160px;
+  padding-bottom: var(--sp-160);
 }
 
 /* Titular: el de Nosotros (.page-head). Queda quieto en su posición y, cuando las tarjetas
    lo alcanzan, lo empujan hacia arriba. El hueco titular → tarjetas (160 / 80) lo da el ::after */
 .related-head {
-  --page-head-gap: 160px;
+  --page-head-gap: var(--sp-160);
 }
 
 .case-related .work__grid {
   margin-top: 0;
 }
 
+/* En las fichas de caso, solo el separador «Proyectos relacionados» (.sec-rule), sin
+   titular: el h2 hereda la letra de la fila (sin el 1,5em / negrita del navegador) */
+.case-related .sec-rule__label {
+  font: inherit;
+}
+
 @media (max-width: 809px) {
   .related-head {
-    --page-head-gap: 80px;
+    --page-head-gap: var(--sp-80);
   }
 }
 
